@@ -1645,7 +1645,7 @@ function edges(m, thresh=25){ m.add(new THREE.LineSegments(new THREE.EdgesGeomet
 const M = c => new THREE.MeshStandardMaterial({color:c, roughness:.9});
 const mats = {
   lawn:M(0x6f8f52), lawn2:texMat('lawn',40,36,0xc9d1c0), concrete:texMat('concrete',3,3), brickpath:M(0x8f5340), asphalt:M(0x6f7275), frame:M(0xf4f4f2),
-  carpet:M(0xe3e0d9), tile:M(0xf2f2ef), wall:M(0xf7f6f2), brick:M(0xa95a3e), fence:M(0x4b5054), roof:M(0xd8b56a), shed:M(0xb8a77f), glass:new THREE.MeshStandardMaterial({color:0xa9cbd8, transparent:true, opacity:.45, roughness:.1})
+  carpet:M(0xe3e0d9), tile:M(0xf2f2ef), wall:M(0xf7f6f2), brick:M(0xa95a3e), fence:M(0x4b5054), roof:M(0xd8b56a), shed:M(0xb8a77f), glass:new THREE.MeshStandardMaterial({color:0xdcebf2, transparent:true, opacity:.14, roughness:.05, metalness:.1, depthWrite:false})
 };
 let ADD = scene, WHITE_ENDS = false; const WHITE_END = new THREE.MeshStandardMaterial({color:0xf6f5f1, roughness:.9});
 function slabT(x0,z0,x1,z1,y,h,kind,mpt,color){ return slab(x0,z0,x1,z1,y,h,texMat(kind,(x1-x0)/mpt,(z1-z0)/mpt,color),false); }
