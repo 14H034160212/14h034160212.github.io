@@ -1873,7 +1873,10 @@ sofa(grp(.12,2.0));
   cyl(g,0,1.36,0,.2,.3,0xf4efe4,{roughness:.95,emissive:0xffe6bf,emissiveIntensity:.25},.13); cyl(g,0,1.41,0,.03,.06,0xfff6e0,{emissive:0xfff0cc,emissiveIntensity:1}); }
 { const g = grp(.3,3.45); bx(g,0,0,0,.25,.55,.25,C.white); } // air purifier
 // Dining area — oak table, four spindle-back chairs, oak console, coat stand (photos 10–12, 15)
-{ const g = grp(1.55,5.55); bx(g,0,.5,0,.8,.03,.6,C.white); legs4(g,0,0,.8,.6,.5,C.white,.02); }   // white children's table (inspection video)
+{ const g = grp(1.6,5.95); bx(g,0,.71,0,1.25,.04,.8,C.oak); legs4(g,0,0,1.25,.8,.71,C.oakDk,.025);
+  cyl(g,0,.75,0,.05,.42,0xeeeeee,{transparent:true,opacity:.45,roughness:.1},.07);
+  for(let i=0;i<14;i++){ const a=rnd(0,6.3), r=rnd(0,.13); ball(g,Math.cos(a)*r,1.2+rnd(0,.22),Math.sin(a)*r,rnd(.025,.045),[0xf2b7c7,0xf6d2b8,0xe98fa6,0xfff1e6,0xd9a47c][i%5]); }
+  for(let i=0;i<8;i++){ const a=rnd(0,6.3); ball(g,Math.cos(a)*.1,1.15+rnd(0,.15),Math.sin(a)*.1,.03,0x6f8f55,.5); } }
 { const g = grp(0,0); const Y = .78;
   cyl(g,.28,Y,4.72,.06,.2,0xf6f6f4,null,.05); for(let i=0;i<9;i++){ const a=rnd(-.5,.5), b=rnd(-.5,.5), tip=[.28+Math.sin(a)*.18, Y+.55+rnd(0,.15), 4.72+Math.sin(b)*.2]; tube(g,[.28,Y+.18,4.72],tip,.004,0x8a7a6a); ball(g,...tip,.025,0xc9a9c9); }   // white vase, dried flowers
   { const f = bx(g,.2,Y,5.0,.02,.15,.12,C.oak); f.rotation.z = .12; bx(g,.212,Y+.02,5.0,.005,.11,.08,0xe8dcc8); }                             // small photo frame
@@ -1881,8 +1884,7 @@ sofa(grp(.12,2.0));
   cyl(g,.3,Y,5.28,.06,.14,0xdfe9ee,{transparent:true,opacity:.5,roughness:.05}); for(let i=0;i<7;i++) ball(g,.3+rnd(-.03,.03),Y+.03+rnd(0,.08),5.28+rnd(-.03,.03),.025,0xd9b896);   // jar of shells
   cyl(g,.3,Y,5.78,.05,.12,0xf0f0f0); cyl(g,.3,Y+.12,5.78,.09,.12,0xfafafa,null,.07); }                                                     // small table lamp
 { const g = grp(.35,6.55); cyl(g,0,0,0,.11,.22,0xf2f2f2,null,.13); for(let i=0;i<9;i++) ball(g,rnd(-.12,.12),.3+rnd(0,.2),rnd(-.12,.12),.07,0x4f8a3a,.6); }  // pot plant by the window (photo 11)
-function kidChair(g){ legs4(g,0,0,.3,.3,.29,C.white,.014); bx(g,0,.29,0,.32,.025,.32,C.white); [-.11,.11].forEach(z=>bx(g,-.14,.31,z,.03,.29,.03,C.white)); bx(g,-.14,.52,0,.035,.09,.3,C.white); }
-[[1.35,5.05,-Math.PI/2],[1.75,5.05,-Math.PI/2],[1.35,6.05,Math.PI/2],[1.75,6.05,Math.PI/2]].forEach(([x,z,r])=>kidChair(grp(x,z,r)));   // small white chairs
+[[1.28,5.3,-Math.PI/2],[1.92,5.3,-Math.PI/2],[1.28,6.6,Math.PI/2],[1.92,6.6,Math.PI/2]].forEach(([x,z,r])=>spindleChair(grp(x,z,r)));   // oak spindle-back chairs (listing photos 10–12)
 { const g = grp(1.375,.65,-25*Math.PI/180+Math.PI/2);   // teal armchair by the window corner (inspection video)
   bx(g,0,.12,0,.7,.3,.75,0x1f4f52); bx(g,-.28,.12,0,.18,.73,.75,0x1f4f52); [-1,1].forEach(s=>bx(g,0,.12,s*.32,.7,.5,.12,0x1f4f52)); bx(g,.06,.42,0,.55,.11,.52,0x2a6266); legs4(g,0,0,.7,.75,.12,C.oakDk,.016); }
 { const g = grp(.33,5.15,Math.PI); bx(g,0,.74,0,.4,.04,1.25,C.oak); bx(g,0,.52,0,.38,.22,1.22,C.oak); [-.4,0,.4].forEach(z=>{ bx(g,-.196,.55,z,.01,.16,.36,0xb8946a); bx(g,-.203,.62,z,.01,.012,.08,0xc9a640,{metalness:.8,roughness:.3}); });
@@ -2347,7 +2349,7 @@ const TOUR = [
  {stop:'kitchen', say:'站在门口，先看整个厨房', walk:[[6.45,4.35],[5.1,4.25]], look:[L(4.7,1.2,7.0)]},
  {say:'厨房细节：一边是灶台、烤箱和冰箱，另一边是抽屉和微波炉', walk:[[4.8,4.8]], look:[L(3.6,1.0,5.9),L(5.8,1.0,5.7)]},
  {stop:'dining', say:'开放式客餐厅：先整体扫视一圈', walk:[[4.8,4.35],[3.7,4.13],[3.0,4.1]], look:[L(1.2,1.2,7.0),L(-.5,1.2,4.0),L(1.4,1.2,-.8)]},
- {say:'餐厅：儿童桌椅、边柜和圆镜', walk:[[1.95,4.6]], look:[L(1.4,.7,6.6),L(.2,1.1,5.2)]},
+ {say:'餐厅：原木餐桌椅、边柜和圆镜', walk:[[1.95,4.6]], look:[L(1.6,.8,6.2),L(.2,1.1,5.2)]},
  {stop:'living', say:'坐在沙发上：电视墙和后院', walk:[[1.9,3.4],[1.2,2.3]], sit:{at:[.55,2.1], eye:1.08, look:L(3.1,1.0,2.35)}, look:[L(2.2,1.0,-1.5)], stand:true},
  {stop:'bed2', say:'从客厅推拉门旁的门进入次卧', walk:[[1.3,1.6],[2.3,1.1],[2.75,.72],[3.5,.72]], look:[L(4.4,1.1,3.6),L(5.9,1.05,2.6)]},
  {say:'次卧：单人床、窗下的书桌、玩具架、衣柜', look:[L(4.25,1.0,0),L(4.0,.9,2.7)]},
