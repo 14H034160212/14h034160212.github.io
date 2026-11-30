@@ -1885,8 +1885,6 @@ sofa(grp(.12,2.0));
   cyl(g,.3,Y,5.78,.05,.12,0xf0f0f0); cyl(g,.3,Y+.12,5.78,.09,.12,0xfafafa,null,.07); }                                                     // small table lamp
 { const g = grp(.35,6.55); cyl(g,0,0,0,.11,.22,0xf2f2f2,null,.13); for(let i=0;i<9;i++) ball(g,rnd(-.12,.12),.3+rnd(0,.2),rnd(-.12,.12),.07,0x4f8a3a,.6); }  // pot plant by the window (photo 11)
 [[1.28,5.3,-Math.PI/2],[1.92,5.3,-Math.PI/2],[1.28,6.6,Math.PI/2],[1.92,6.6,Math.PI/2]].forEach(([x,z,r])=>spindleChair(grp(x,z,r)));   // oak spindle-back chairs (listing photos 10–12)
-{ const g = grp(1.375,.65,-25*Math.PI/180+Math.PI/2);   // teal armchair by the window corner (inspection video)
-  bx(g,0,.12,0,.7,.3,.75,0x1f4f52); bx(g,-.28,.12,0,.18,.73,.75,0x1f4f52); [-1,1].forEach(s=>bx(g,0,.12,s*.32,.7,.5,.12,0x1f4f52)); bx(g,.06,.42,0,.55,.11,.52,0x2a6266); legs4(g,0,0,.7,.75,.12,C.oakDk,.016); }
 { const g = grp(.33,5.15,Math.PI); bx(g,0,.74,0,.4,.04,1.25,C.oak); bx(g,0,.52,0,.38,.22,1.22,C.oak); [-.4,0,.4].forEach(z=>{ bx(g,-.196,.55,z,.01,.16,.36,0xb8946a); bx(g,-.203,.62,z,.01,.012,.08,0xc9a640,{metalness:.8,roughness:.3}); });
   [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>bx(g,a*.17,0,b*.59,.04,.74,.04,C.oak)); bx(g,0,.1,0,.36,.03,1.18,C.oak); cyl(g,.12,.78,-.35,.06,.18,C.white); bx(g,.15,.78,.35,.04,.28,.22,C.oakDk); const mr=new THREE.Mesh(new THREE.TorusGeometry(.3,.03,8,32),fm(C.oak)); mr.position.set(.1,1.5,0); mr.rotation.y=Math.PI/2; g.add(mr); bx(g,-.03,.13,.2,.3,.24,.4,0xb7925c); bx(g,.0,.13,-.35,.22,.08,.3,0x3d5a8a); }
 { const g = grp(2.95,6.5); const K = 0x26282b; cyl(g,0,0,0,.16,.03,K,{roughness:.4,metalness:.3},.17); cyl(g,0,.03,0,.05,.05,K); tube(g,[0,.05,0],[0,1.8,0],.014,K); ball(g,0,1.82,0,.028,K);
