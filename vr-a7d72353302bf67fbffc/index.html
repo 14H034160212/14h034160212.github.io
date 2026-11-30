@@ -45,6 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hs{position:fixed;transform:translate(-50%,-50%);pointer-events:none;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);white-space:nowrap}
 .vbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-items:center;z-index:20;padding:max(16px,env(safe-area-inset-left,0px))}
 .vbox video{max-width:100%;max-height:86vh;border-radius:10px;background:#000}
+.vdirect{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:50%;transform:translateX(-50%);color:var(--ink);text-decoration:none;white-space:nowrap}
 .vclose{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(16px,env(safe-area-inset-right,0px))}
 .fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s}
 @media (max-width:640px){ #plan{width:130px} .tabs button{padding:8px 10px;font-size:12px} .strip button{width:88px} .strip img{height:50px} }
@@ -70,7 +71,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <svg id="plan" viewBox="0 0 170 150" aria-label="平面图"></svg>
 </div>
 <div class="strip" id="strip"></div>
-<div class="vbox" id="vbox" hidden><video id="video" src="video.mp4" controls playsinline preload="metadata"></video><button class="tool vclose" id="vclose">✕ 关闭</button></div>
+<div class="vbox" id="vbox" hidden><video id="video" src="video.mp4" poster="poster.jpg" controls playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" preload="metadata"></video><a class="tool vdirect" href="video.mp4" target="_blank" rel="noopener">无法播放？直接打开视频</a><button class="tool vclose" id="vclose">✕ 关闭</button></div>
 
 <script>
 /**
