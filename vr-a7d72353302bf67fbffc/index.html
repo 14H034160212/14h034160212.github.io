@@ -72,7 +72,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <svg id="plan" viewBox="0 0 170 150" aria-label="平面图"></svg>
 </div>
 <div class="strip" id="strip"></div>
-<div class="vbox" id="vbox" hidden><video id="video" poster="poster.jpg" muted autoplay loop controls playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" preload="metadata"></video><a class="tool vdirect" href="https://14h034160212.github.io/vr-a7d72353302bf67fbffc/video.mp4" target="_blank" rel="noopener">无法播放？直接打开视频</a><button class="tool vclose" id="vclose">✕ 关闭</button></div>
+<div class="vbox" id="vbox" hidden><video id="video" src="video.mp4" poster="poster.jpg" muted loop controls playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" preload="metadata"></video><a class="tool vdirect" href="https://14h034160212.github.io/vr-a7d72353302bf67fbffc/video.mp4" target="_blank" rel="noopener">无法播放？直接打开视频</a><button class="tool vclose" id="vclose">✕ 关闭</button></div>
 
 <script>
 /**
@@ -237,24 +237,7 @@ function startAuto(){ const ids = Object.keys(TOURS[tourKey].stops); document.ge
   const step = ()=>{ const i = ids.indexOf(cur); const nxt = ids[(i+1)%ids.length]; go(nxt); auto = setTimeout(step, 7000); }; auto = setTimeout(step, 6000); }
 document.getElementById('auto').addEventListener('click', ()=>{ auto ? stopAuto() : startAuto(); });
 const vbox = document.getElementById('vbox'), video = document.getElementById('video');
-let blobReady = null, blobPct = 0;   // play from a downloaded blob: iPhone Safari needs byte-range support from the host otherwise
-video.muted = true;                 // the video has no sound track; muted video may start without a direct tap on iPhone
-function loadVideoBlob(){
-  if(blobReady) return blobReady;
-  blobReady = (async ()=>{ const r = await fetch('video.mp4'); if(!r.ok) throw 0;
-    const total = +r.headers.get('content-length') || 0, rd = r.body && r.body.getReader ? r.body.getReader() : null;
-    if(!rd){ const b = await r.blob(); video.src = URL.createObjectURL(b); return; }
-    const parts = []; let got = 0;
-    for(;;){ const {done, value} = await rd.read(); if(done) break; parts.push(value); got += value.length; if(total) blobPct = Math.round(got/total*100); showPct(); }
-    video.src = URL.createObjectURL(new Blob(parts, {type:'video/mp4'})); })().catch(()=>{ video.src = 'video.mp4'; });
-  return blobReady;
-}
-const vmsg = document.createElement('div'); vmsg.className = 'tool vmsg'; vmsg.hidden = true; vbox.appendChild(vmsg);
-function showPct(){ if(!vbox.hidden) { vmsg.hidden = false; vmsg.textContent = '视频加载中 ' + blobPct + '%'; } }
-setTimeout(loadVideoBlob, 2500);    // start downloading in the background
-document.getElementById('vid').addEventListener('click', async ()=>{ stopAuto(); vbox.hidden = false; video.muted = true;
-  video.play().catch(()=>{}); showPct(); await loadVideoBlob(); vmsg.hidden = true;
-  video.currentTime = 0; video.muted = true; video.play().catch(()=>{}); });
+document.getElementById('vid').addEventListener('click', ()=>{ stopAuto(); vbox.hidden = false; video.muted = true; video.currentTime = 0; video.play().catch(()=>{}); });
 document.getElementById('vclose').addEventListener('click', ()=>{ video.pause(); vbox.hidden = true; });
 document.getElementById('fs').addEventListener('click', ()=>{ try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} });
 
