@@ -65,13 +65,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="room" id="room">前院</div>
 <div class="note" id="note" hidden>示例：其他房子的实拍 360° 照片，展示到现场拍摄后的效果</div>
 <div class="tools">
-  <button class="tool" id="vid">▶ 30 秒视频</button>
+  <button class="tool" id="vid">▶ 视频</button>
   <button class="tool" id="auto">▶ 自动漫游</button>
   <button class="tool" id="fs">⛶ 全屏</button>
   <svg id="plan" viewBox="0 0 170 150" aria-label="平面图"></svg>
 </div>
 <div class="strip" id="strip"></div>
-<div class="vbox" id="vbox" hidden><video id="video" src="video.mp4" poster="poster.jpg" controls playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" preload="metadata"></video><a class="tool vdirect" href="video.mp4" target="_blank" rel="noopener">无法播放？直接打开视频</a><button class="tool vclose" id="vclose">✕ 关闭</button></div>
+<div class="vbox" id="vbox" hidden><video id="video" poster="poster.jpg" controls playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" preload="metadata"></video><a class="tool vdirect" href="https://14h034160212.github.io/vr-a7d72353302bf67fbffc/video.mp4" target="_blank" rel="noopener">无法播放？直接打开视频</a><button class="tool vclose" id="vclose">✕ 关闭</button></div>
 
 <script>
 /**
@@ -236,7 +236,11 @@ function startAuto(){ const ids = Object.keys(TOURS[tourKey].stops); document.ge
   const step = ()=>{ const i = ids.indexOf(cur); const nxt = ids[(i+1)%ids.length]; go(nxt); auto = setTimeout(step, 7000); }; auto = setTimeout(step, 6000); }
 document.getElementById('auto').addEventListener('click', ()=>{ auto ? stopAuto() : startAuto(); });
 const vbox = document.getElementById('vbox'), video = document.getElementById('video');
-document.getElementById('vid').addEventListener('click', ()=>{ stopAuto(); vbox.hidden = false; video.currentTime = 0; video.play().catch(()=>{}); });
+let blobReady = null;   // play from a downloaded blob: iPhone Safari needs byte-range support from the host otherwise
+function loadVideoBlob(){ if(!blobReady) blobReady = fetch('video.mp4').then(r=>{ if(!r.ok) throw 0; return r.blob(); }).then(b=>{ video.src = URL.createObjectURL(b); }).catch(()=>{}); return blobReady; }
+document.getElementById('vid').addEventListener('click', async ()=>{ stopAuto(); vbox.hidden = false; const lbl = document.getElementById('vid');
+  if(!blobReady){ lbl.textContent = '视频加载中…'; } await loadVideoBlob(); lbl.textContent = '▶ 视频';
+  video.currentTime = 0; video.play().catch(()=>{}); });
 document.getElementById('vclose').addEventListener('click', ()=>{ video.pause(); vbox.hidden = true; });
 document.getElementById('fs').addEventListener('click', ()=>{ try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} });
 
