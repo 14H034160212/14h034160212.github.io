@@ -45,7 +45,9 @@ const up = new THREE.Vector3(...cams.up);
 const viewer = new GS.Viewer({ rootElement: document.getElementById('view'), cameraUp: cams.up,
   initialCameraPosition: cams.centres[0], initialCameraLookAt: cams.centres[0].map((v,i)=>v+cams.forward[0][i]),
   sharedMemoryForWorkers: false, gpuAcceleratedSort: false, dynamicScene: false, sphericalHarmonicsDegree: 0 });
-await viewer.addSplatScene('garden.splat', { showLoadingUI: false, progressiveLoad: false, splatAlphaRemovalThreshold: 8 });
+// download ourselves (hosts may gzip the file, which confuses the library's length-based loader), then hand over a blob URL
+const splatBlob = await (await fetch('garden.splat')).blob();
+await viewer.addSplatScene(URL.createObjectURL(splatBlob), { format: GS.SceneFormat.Splat, showLoadingUI: false, progressiveLoad: false, splatAlphaRemovalThreshold: 8 });
 viewer.start();
 document.getElementById('load').style.display = 'none';
 
