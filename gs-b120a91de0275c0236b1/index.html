@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>实景 3D · 4/545 Manukau Rd</title>
+<style>
+/* Layout: full-bleed Gaussian-splat viewer; title top-left, controls bottom. Single dark look. */
+:root{ --bg:#0d0f10; --panel:rgba(16,18,20,.72); --line:rgba(255,255,255,.14); --ink:#f3f1ec; --muted:#b9b5ac; --accent:#e2683c;
+  --f:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif; color-scheme:dark }
+html,body{height:100%} body{background:var(--bg);color:var(--ink);font-family:var(--f);overflow:hidden;margin:0}
+#view{position:fixed;inset:0} #view canvas{touch-action:none}
+.top{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;pointer-events:none;z-index:2}
+.top>*{pointer-events:auto}
+.card{background:var(--panel);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.card b{display:block;font-size:16px} .card span{font-size:12px;color:var(--muted)}
+.tag{font-size:12px;color:#ffd9c7;background:rgba(120,40,10,.55);border-radius:6px;padding:5px 10px;align-self:flex-start;max-width:340px}
+.bar{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));z-index:2}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);border-radius:8px;padding:9px 14px;font-size:13px}
+button.on{background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.load{position:fixed;inset:0;display:grid;place-items:center;font-size:14px;color:var(--muted);pointer-events:none;z-index:1}
+.prog{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 66px);width:min(80%,520px);height:4px;background:rgba(255,255,255,.18);border-radius:2px;z-index:2}
+.prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:2px}
+</style>
+
+<div id="view"></div>
+<div class="load" id="load">正在加载实景 3D…</div>
+<div class="top">
+  <div class="card"><b>4/545 Manukau Road · 后院实景 3D</b><span>由验房视频重建（高斯点云）· 拖动环顾 · 滚轮/双指缩放</span></div>
+  <div class="tag">测试版：用手机竖拍的验房视频重建，草坪和细椅子会有模糊；用横屏慢走重新拍摄会清晰很多</div>
+</div>
+<div class="prog"><i id="prog"></i></div>
+<div class="bar">
+  <button id="walk" class="on">❚❚ 暂停漫游</button>
+  <button id="free">自由查看</button>
+</div>
+
+<script type="importmap">{ "imports": {
+  "three": "./lib/three.module.js",
+  "@mkkellogg/gaussian-splats-3d": "./lib/gaussian-splats-3d.module.js" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import * as GS from '@mkkellogg/gaussian-splats-3d';
+
+const cams = await (await fetch('garden_cams.json')).json();
+const up = new THREE.Vector3(...cams.up);
+const viewer = new GS.Viewer({ rootElement: document.getElementById('view'), cameraUp: cams.up,
+  initialCameraPosition: cams.centres[0], initialCameraLookAt: cams.centres[0].map((v,i)=>v+cams.forward[0][i]),
+  sharedMemoryForWorkers: false, gpuAcceleratedSort: false, dynamicScene: false, sphericalHarmonicsDegree: 0 });
+await viewer.addSplatScene('garden.splat', { showLoadingUI: false, progressiveLoad: false, splatAlphaRemovalThreshold: 8 });
+viewer.start();
+document.getElementById('load').style.display = 'none';
+
+// smooth walk along the path the phone actually took
+const P = cams.centres.map(c=>new THREE.Vector3(...c)), Fw = cams.forward.map(f=>new THREE.Vector3(...f));
+const smooth = (arr, r)=>arr.map((_, i)=>{ const v = new THREE.Vector3(); let n = 0; for(let k=-r;k<=r;k++){ const j = Math.min(arr.length-1, Math.max(0, i+k)); v.add(arr[j]); n++; } return v.divideScalar(n); });
+const path = new THREE.CatmullRomCurve3(smooth(P, 4)), look = smooth(Fw, 6).map(v=>v.normalize());
+const DUR = 60;                     // seconds for one pass
+let walking = true, t0 = performance.now(), paused = 0;
+const prog = document.getElementById('prog'), walkBtn = document.getElementById('walk'), freeBtn = document.getElementById('free');
+function setWalk(on){ walking = on; viewer.controls.enabled = !on;
+  walkBtn.classList.toggle('on', on); walkBtn.textContent = on ? '❚❚ 暂停漫游' : '▶ 继续漫游'; freeBtn.classList.toggle('on', !on);
+  if(on) t0 = performance.now() - paused*DUR*1000; }
+walkBtn.onclick = ()=>setWalk(!walking);
+freeBtn.onclick = ()=>setWalk(false);
+viewer.renderer.domElement.addEventListener('pointerdown', ()=>{ if(walking) setWalk(false); });
+setWalk(true);
+function tick(now){
+  if(walking){
+    let u = ((((now - t0)/1000/DUR) % 1) + 1) % 1; paused = u;
+    const e = u, pos = path.getPointAt(e), idx = e*(look.length-1), a = Math.floor(idx), b = Math.min(look.length-1, a+1);
+    const dir = look[a].clone().lerp(look[b], idx-a).normalize();
+    viewer.camera.position.copy(pos); viewer.camera.up.copy(up);
+    const tgt = pos.clone().addScaledVector(dir, 1.5); viewer.controls.target.copy(tgt); viewer.camera.lookAt(tgt);
+    prog.style.width = (u*100)+'%';
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+
+</body></html>
