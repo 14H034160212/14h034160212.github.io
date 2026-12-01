@@ -424,6 +424,31 @@
 				</div>
         </section>
 		<section>
+			<h2>Open-Source Contributions</h2>
+			<p><strong>Merged</strong> (most recent first within each project)</p>
+			<ul class="tight">
+				<li><b>PyTorch</b>: <a href="https://github.com/pytorch/pytorch/pull/203941">pytorch/pytorch#203941</a> ONNX export of boolean <code>a + b</code> as <code>Or</code> instead of an invalid <code>Add</code>.</li>
+				<li><b>Hugging Face Transformers</b>: <a href="https://github.com/huggingface/transformers/pull/50688">huggingface/transformers#50688</a> LayoutLMv3 on SDPA and flex attention (a 2048-token training step goes from out-of-memory to 7 GiB); <a href="https://github.com/huggingface/transformers/pull/50455">huggingface/transformers#50455</a> first-subword label assignment in the LayoutXLM, LayoutLMv2 and MarkupLM tokenizers.</li>
+				<li><b>vLLM (Humming kernels)</b>: <a href="https://github.com/vllm-project/humming/pull/218">vllm-project/humming#218</a> data-parallel decode tiles for dense W4A16 on Ampere (SM80); <a href="https://github.com/vllm-project/humming/pull/225">vllm-project/humming#225</a> keep the SM80 evict-first hint with the decode tile.</li>
+				<li><b>Microsoft ONNX Runtime GenAI</b>: #2884 Gemma 3 RoPE, #2866 sliding window and #2943 the follow-up fix (the repository has returned 404 since 17 November 2026).</li>
+				<li><b>Microsoft Semantic Kernel</b>: <a href="https://github.com/microsoft/semantic-kernel/pull/14738">microsoft/semantic-kernel#14738</a>, <a href="https://github.com/microsoft/semantic-kernel/pull/14741">microsoft/semantic-kernel#14741</a>, <a href="https://github.com/microsoft/semantic-kernel/pull/14742">microsoft/semantic-kernel#14742</a> parameter-range fixes for the ONNX GenAI, Mistral AI and Google AI settings.</li>
+				<li><b>Microsoft PyRIT</b>: <a href="https://github.com/microsoft/PyRIT/pull/3960">microsoft/PyRIT#3960</a> static keyword-only parameter check; <a href="https://github.com/microsoft/PyRIT/pull/4240">microsoft/PyRIT#4240</a> migration of <code>pyrit.memory.analytics_sql</code>.</li>
+				<li><b>Microsoft PhiCookBook</b>: <a href="https://github.com/microsoft/PhiCookBook/pull/604">microsoft/PhiCookBook#604</a> deductive and abductive reasoning evaluation for Phi-4-mini-reasoning; <a href="https://github.com/microsoft/PhiCookBook/pull/605">microsoft/PhiCookBook#605</a> migration off the retired GitHub Models endpoint.</li>
+				<li><b>Microsoft courses</b>: ai-agents-for-beginners <a href="https://github.com/microsoft/ai-agents-for-beginners/pull/797">#797</a>, <a href="https://github.com/microsoft/ai-agents-for-beginners/pull/798">#798</a>; generative-ai-for-beginners <a href="https://github.com/microsoft/generative-ai-for-beginners/pull/1440">#1440</a>, <a href="https://github.com/microsoft/generative-ai-for-beginners/pull/1441">#1441</a>.</li>
+				<li><b>Azure SDK for Python</b>: <a href="https://github.com/Azure/azure-sdk-for-python/pull/49880">Azure/azure-sdk-for-python#49880</a> VoiceLive WebSocket close handling.</li>
+				<li><b>Benchmarks</b>: <a href="https://github.com/harbor-framework/terminal-bench-science/pull/2141">harbor-framework/terminal-bench-science#2141</a> Terminal-Bench Science 2.0 task (dual control under latent actuator degradation); OpenAI Evals <a href="https://github.com/openai/evals/pull/648">#648</a> and <a href="https://github.com/openai/evals/pull/651">#651</a>.</li>
+				<li><b>Alibaba ModelScope Cookbook</b>: <a href="https://github.com/modelscope/ms-cookbook/pull/12">modelscope/ms-cookbook#12</a> Mini AI Scientist chapter; <a href="https://github.com/modelscope/ms-cookbook/pull/33">modelscope/ms-cookbook#33</a> classroom notebook and task library.</li>
+				<li><b>The AI Alliance Tapestry</b>: <a href="https://github.com/The-AI-Alliance/tapestry/pull/163">#163</a> and <a href="https://github.com/The-AI-Alliance/tapestry/pull/164">#164</a> training components (logically grounded DPO/PPO explanation training; conflict-aware fusion).</li>
+				<li><b>ERNIE-Layout-Pytorch</b>: <a href="https://github.com/NormXU/ERNIE-Layout-Pytorch/pull/27">NormXU/ERNIE-Layout-Pytorch#27</a> keep image pixels in 0&ndash;255 for the visual backbone.</li>
+			</ul>
+			<p><strong>In review</strong></p>
+			<ul class="tight">
+				<li><b>vLLM</b>: <a href="https://github.com/vllm-project/vllm/pull/69177">vllm-project/vllm#69177</a> W8A16 for the FP8 draft lm_head on CUDA GPUs without FP8 GEMMs (approved by a community reviewer); <a href="https://github.com/vllm-project/vllm/pull/69242">vllm-project/vllm#69242</a> weight-only kernel table for online FP8 on such GPUs; <a href="https://github.com/vllm-project/vllm/pull/69231">vllm-project/vllm#69231</a> Marlin K-split cap for GEMMs with few output tiles; <a href="https://github.com/vllm-project/vllm/pull/67484">vllm-project/vllm#67484</a> static FP8 RMSNorm with non-unit innermost stride; <a href="https://github.com/vllm-project/vllm/pull/68804">vllm-project/vllm#68804</a> DocVQA benchmark dataset.</li>
+				<li><b>Microsoft UniLM</b>: <a href="https://github.com/microsoft/unilm/pull/1763">microsoft/unilm#1763</a> LayoutLMv3 continued pre-training code (MLM, MIM, WPA); <a href="https://github.com/microsoft/unilm/pull/1764">microsoft/unilm#1764</a> fine-tuning on whole pages longer than 512 tokens.</li>
+				<li><b>PyTorch</b>: <a href="https://github.com/pytorch/pytorch/pull/204040">pytorch/pytorch#204040</a> float64 epsilon in ONNX <code>rms_norm</code>.</li>
+			</ul>
+		</section>
+		<section>
 			<h2>Blog</h2>
 			<p><em>Note (18 November 2026): the microsoft/onnxruntime, onnxscript and onnxruntime-genai repositories have returned 404 since 17 November 2026, so links to them in the posts below don't work for now.</em></p>
 			<ul class="tight">
