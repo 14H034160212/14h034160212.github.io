@@ -1615,7 +1615,7 @@ const TEX = {
   asphalt: canvasTex(256,(g,s)=>{ g.fillStyle='#6e7174'; g.fillRect(0,0,s,s); speck(g,s,9000,.25,2); speck(g,s,3000,.2,1,'255,255,255'); }),
   concrete: canvasTex(256,(g,s)=>{ g.fillStyle='#cfccc4'; g.fillRect(0,0,s,s); speck(g,s,5000,.08,2); g.fillStyle='rgba(0,0,0,.12)'; g.fillRect(0,0,s,2); }),
   render: canvasTex(256,(g,s)=>{ g.fillStyle='#e7dcbd'; g.fillRect(0,0,s,s); speck(g,s,6000,.07,2); for(let i=0;i<14;i++){ g.fillStyle='rgba(120,100,60,'+rnd(.02,.06)+')'; g.fillRect(0,rnd(0,s),s,rnd(4,20)); } }),
-  boards: canvasTex(256,(g,s)=>{ g.fillStyle='#4b3b2e'; g.fillRect(0,0,s,s); for(let x=0;x<s;x+=32){ g.fillStyle='rgba(0,0,0,.45)'; g.fillRect(x,0,3,s); g.fillStyle='rgba(255,255,255,'+rnd(0,.06)+')'; g.fillRect(x+3,0,29,s); } }),
+  boards: canvasTex(256,(g,s)=>{ g.fillStyle='#cfcfcf'; g.fillRect(0,0,s,s); for(let x=0;x<s;x+=32){ g.fillStyle='rgba(0,0,0,.35)'; g.fillRect(x,0,3,s); g.fillStyle='rgba(255,255,255,'+rnd(0,.06)+')'; g.fillRect(x+3,0,29,s); } }),
   door: canvasTex(256,(g,s)=>{ g.fillStyle='#6b4a33'; g.fillRect(0,0,s,s); for(let x=0;x<s;x+=21){ g.fillStyle='rgba(0,0,0,.35)'; g.fillRect(x,0,2,s); g.fillStyle='rgba(255,230,200,'+rnd(0,.07)+')'; g.fillRect(x+2,0,19,s); } }),
   ivy: canvasTex(256,(g,s)=>{ g.fillStyle='#3f6a2f'; g.fillRect(0,0,s,s); for(let i=0;i<1600;i++){ g.fillStyle='hsl('+rnd(85,110)+','+rnd(35,55)+'%,'+rnd(22,45)+'%)'; g.beginPath(); g.arc(rnd(0,s),rnd(0,s),rnd(2,6),0,6.3); g.fill(); } }),
   roofing: canvasTex(128,(g,s)=>{ for(let x=0;x<s;x++){ const v = 175+Math.round(Math.cos(x/s*Math.PI*2*8)*28); g.fillStyle='rgb('+v+','+(v+3)+','+(v+6)+')'; g.fillRect(x,0,1,s); } }),
@@ -1886,7 +1886,7 @@ sofa(grp(.12,2.0));
 { const g = grp(.35,6.55); cyl(g,0,0,0,.11,.22,0xf2f2f2,null,.13); for(let i=0;i<9;i++) ball(g,rnd(-.12,.12),.3+rnd(0,.2),rnd(-.12,.12),.07,0x4f8a3a,.6); }  // pot plant by the window (photo 11)
 [[1.28,5.3,-Math.PI/2],[1.92,5.3,-Math.PI/2],[1.28,6.6,Math.PI/2],[1.92,6.6,Math.PI/2]].forEach(([x,z,r])=>spindleChair(grp(x,z,r)));   // oak spindle-back chairs (listing photos 10–12)
 { const g = grp(.33,5.15,Math.PI); bx(g,0,.74,0,.4,.04,1.25,C.oak); bx(g,0,.52,0,.38,.22,1.22,C.oak); [-.4,0,.4].forEach(z=>{ bx(g,-.196,.55,z,.01,.16,.36,0xb8946a); bx(g,-.203,.62,z,.01,.012,.08,0xc9a640,{metalness:.8,roughness:.3}); });
-  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>bx(g,a*.17,0,b*.59,.04,.74,.04,C.oak)); bx(g,0,.1,0,.36,.03,1.18,C.oak); cyl(g,.12,.78,-.35,.06,.18,C.white); bx(g,.15,.78,.35,.04,.28,.22,C.oakDk); const mr=new THREE.Mesh(new THREE.TorusGeometry(.3,.03,8,32),fm(C.oak)); mr.position.set(.1,1.5,0); mr.rotation.y=Math.PI/2; g.add(mr); bx(g,-.03,.13,.2,.3,.24,.4,0xb7925c); bx(g,.0,.13,-.35,.22,.08,.3,0x3d5a8a); }
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>bx(g,a*.17,0,b*.59,.04,.74,.04,C.oak)); bx(g,0,.1,0,.36,.03,1.18,C.oak); cyl(g,.12,.78,-.35,.06,.18,C.white); bx(g,.15,.78,.35,.04,.28,.22,C.oakDk); const mr=new THREE.Mesh(new THREE.TorusGeometry(.3,.014,8,64),fm(0xc9a050,{metalness:.7,roughness:.35})); mr.position.set(.1,1.5,0); mr.rotation.y=Math.PI/2; g.add(mr); bx(g,-.03,.13,.2,.3,.24,.4,0xb7925c); bx(g,.0,.13,-.35,.22,.08,.3,0x3d5a8a); }
 { const g = grp(2.95,6.5); const K = 0x26282b; cyl(g,0,0,0,.16,.03,K,{roughness:.4,metalness:.3},.17); cyl(g,0,.03,0,.05,.05,K); tube(g,[0,.05,0],[0,1.8,0],.014,K); ball(g,0,1.82,0,.028,K);
   [[1.66,0],[1.46,.39]].forEach(([y,off])=>{ for(let i=0;i<4;i++){ const a = off+i*Math.PI/2, ex = Math.cos(a)*.13, ez = Math.sin(a)*.13;
     tube(g,[0,y,0],[ex*.6,y-.04,ez*.6],.008,K); tube(g,[ex*.6,y-.04,ez*.6],[ex,y+.06,ez],.008,K); ball(g,ex,y+.07,ez,.014,K); } }); }
@@ -1942,12 +1942,14 @@ sofa(grp(.12,2.0));
   for(let i=-8;i<=8;i++){ const f = bx(g,-.45,.68,i*.11,.006,.12,.09,[0xd8e8e0,0xe8e2f2,0xf3f1e6][(i+9)%3]); f.rotation.x = .3; }                 // leaf bunting along the back rail
   ball(g,.38,1.02,.99,.1,0x1f8a74,1.1); ball(g,.38,1.16,.9,.07,0x1f8a74); ball(g,.38,.92,1.08,.05,0x1f8a74,1.3); }                                // plush dinosaur on the rail end
 { const g = grp(5.78,2.45); bx(g,0,0,0,.38,.95,.4,0x3a3f45); [0,1,2,3].forEach(i=>bx(g,-.195,.06+i*.22,0,.01,.18,.34,[0x5bc0eb,0xfde74c,0x9bc53d,0xe55934][i])); }   // plastic drawer tower
-{ const g = grp(5.75,1.6); bx(g,0,0,0,.4,1.3,1.1,C.oak); [.05,.35,.65,.95].forEach((y,i)=>[-.35,0,.35].forEach((z,j)=>bx(g,-.05,y+.04,z,.28,.22,.28,[0xd8574a,0xf0c24a,0x5b9bd5,0x6fbf73,0xe58fb3][(i+j)%5])));}
+{ const g = grp(5.78,1.6), PINE = 0xc89a62; [-.54,.54].forEach(z=>bx(g,0,0,z,.35,1.36,.025,PINE)); [.08,.4,.72,1.04,1.32].forEach(y=>bx(g,0,y,0,.35,.02,1.1,PINE));   // open pine toy shelves (photo 17)
+  [.1,.42,.74,1.06].forEach((y,i)=>{ let z = -.5; while(z < .42){ const w = rnd(.07,.16), h = rnd(.06,.22), c = [0xd8574a,0xf0c24a,0x5b9bd5,0x6fbf73,0xe58fb3,0xf4f4f4,0x222222,0xef7d2a][Math.floor(rnd(0,8))]; if(rnd(0,1)<.45) ball(g,rnd(-.08,.02),y+.02+Math.min(w,h)/2,z+w/2,Math.min(w,h)/2,c); else bx(g,rnd(-.08,.02),y+.02,z+w/2,rnd(.1,.2),h,w,c); z += w+rnd(.01,.04); } });
+  [[-.3,0xf4f4f4],[0,0xd8574a],[.3,0x6fbf73]].forEach(([z,c])=>{ ball(g,0,1.45,z,.11,c); ball(g,0,1.62,z,.075,c); }); }   // plush toys on top
 { const g = grp(5.69,3.2); bx(g,0,0,0,.6,2.36,.86,C.white); bx(g,-.303,1.82,0,.01,.01,.86,0xcccccc);   // full-height wardrobe with top cupboard (photo 20)
   bx(g,-.31,.95,.3,.02,.22,.02,C.black); bx(g,-.31,1.9,.3,.02,.18,.02,C.black); bx(g,-.303,0,0,.005,1.82,.005,0xcccccc); }
 { ADD = fullG; slab(2.4,.3,3.14,.34,.06,2.0,M(0xf7f7f4)); slab(2.48,.34,2.51,.37,1.0,.14,M(0x222222),false); ADD = scene; }   // bedroom door, swung open into the living room against the slider wall
 { const g = grp(4.25,.42); bx(g,0,.72,0,1.1,.03,.5,C.white); legs4(g,0,0,1.1,.5,.72,C.white,.016); bx(g,.38,.42,0,.3,.3,.46,C.white); cyl(g,-.3,.75,-.08,.07,.14,0xd9b9a0); bx(g,.1,.75,-.1,.22,.03,.16,0x5b9bd5); }   // desk under the window
-{ const g = grp(4.25,1.0,Math.PI/2); spindleChair(g); }   // desk chair, facing the window
+{ const g = grp(4.25,1.0), W = 0xebebe6; bx(g,0,.3,0,.32,.03,.3,W); [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>bx(g,a*.13,0,b*.12,.032,.3,.032,W)); [-.13,.13].forEach(x=>bx(g,x,.33,.128,.036,.29,.036,W)); bx(g,0,.5,.128,.3,.1,.035,W); }   // small white kids' chair at the desk (photo 17)
 // Primary bedroom — oak-headboard queen bed, floral duvet, navy throw, teal dresser with TV, floor mirror (photos 18, 19)
 { const g = grp(8.2,1.45,Math.PI);
   bx(g,0,.08,0,2.05,.35,1.6,C.oak); bx(g,0,.43,0,2.0,.18,1.55,0xe9eef6); bx(g,.2,.6,0,1.62,.06,1.62,0x6f86b3);
@@ -2340,28 +2342,26 @@ notes.addEventListener('input',()=>store.set('notes:'+notes.dataset.stop, notes.
 const P2 = (x,z)=>new THREE.Vector3(x,EYE,z), L = (x,y,z)=>new THREE.Vector3(x,y,z);
 const TOUR = [
  {stop:'front', say:'来到共用车道', at:[6.6,16.8], look:[L(3.6,1.3,7)]},
- {say:'前院草坪、红砖房子和储物间', look:[L(2.2,1.4,7),L(.6,1.2,12.4),L(7.6,1.4,7)]},
- {say:'沿着红砖小路走到前门', walk:[[6.8,13.6],[6.78,11.2],[6.78,8.8],[6.78,7.7]], look:[L(6.78,1.3,6.2)]},
+ {say:'前花园：房子前面的草坪和花坛', look:[L(2.2,1.0,9.5),L(-.5,1.0,8.6)]},
+ {stop:'carport', say:'储物间', walk:[[6.8,17.4],[4.6,13.8],[2.6,11.6],[.9,9.2]], look:[L(1.0,1.2,12.4),L(-.2,1.2,12.4)]},
+ {say:'红框标出的是这套房子的储物间', walk:[[.1,11.1]], look:[L(-.82,1.1,12.4)]},
+ {say:'穿过草坪，沿红砖小路走到前门', walk:[[2.6,9.4],[5.6,9.0],[6.78,8.4],[6.78,7.7]], look:[L(6.78,1.3,6.2)]},
  {say:'右手边是隔壁 3/545 的大门', look:[L(10.7,1.2,7.65)]},
  {say:'从前门进入玄关', walk:[[6.78,6.7],[6.78,5.3]]},
- {stop:'kitchen', say:'站在门口，先看整个厨房', walk:[[6.45,4.35],[5.1,4.25]], look:[L(4.7,1.2,7.0)]},
+ {stop:'living', say:'穿过走廊进入客厅：一进门，落地窗外先看到后花园', walk:[[6.45,4.35],[5.1,4.13],[3.7,4.13],[3.0,4.0]], look:[L(1.4,1.2,-.8),L(-.5,1.2,2.0)]},
+ {stop:'dining', say:'餐厅：原木餐桌和鲜花、边柜和圆镜', walk:[[1.95,4.6]], look:[L(1.6,.8,6.2),L(.2,1.1,5.2)]},
+ {say:'坐在沙发上：电视墙和后院', walk:[[1.9,3.4],[1.2,2.3]], sit:{at:[.55,2.1], eye:1.08, look:L(3.1,1.0,2.35)}, look:[L(2.2,1.0,-1.5)], stand:true},
+ {stop:'garden', say:'从推拉门走到后花园', walk:[[1.62,.7],[1.62,-.8]], look:[L(4.5,1.2,-4.2),L(8.5,1.2,-3.2),L(.5,1.2,-4.0)]},
+ {say:'后院：推拉门外的桌椅、花坛、格栅围栏', walk:[[.7,-1.7]], look:[L(2.6,.7,-2.45),L(8,1.1,-3.5)]},
+ {stop:'kitchen', say:'回到屋里，看厨房', walk:[[1.4,-1.2],[1.62,.2],[2.0,2.6],[2.9,4.0],[3.7,4.13],[5.1,4.25]], look:[L(4.7,1.2,7.0)]},
  {say:'厨房细节：一边是灶台、烤箱和冰箱，另一边是抽屉和微波炉', walk:[[4.8,4.8]], look:[L(3.6,1.0,5.9),L(5.8,1.0,5.7)]},
- {stop:'dining', say:'开放式客餐厅：先整体扫视一圈', walk:[[4.8,4.35],[3.7,4.13],[3.0,4.1]], look:[L(1.2,1.2,7.0),L(-.5,1.2,4.0),L(1.4,1.2,-.8)]},
- {say:'餐厅：原木餐桌椅、边柜和圆镜', walk:[[1.95,4.6]], look:[L(1.6,.8,6.2),L(.2,1.1,5.2)]},
- {stop:'living', say:'坐在沙发上：电视墙和后院', walk:[[1.9,3.4],[1.2,2.3]], sit:{at:[.55,2.1], eye:1.08, look:L(3.1,1.0,2.35)}, look:[L(2.2,1.0,-1.5)], stand:true},
- {stop:'bed2', say:'从客厅推拉门旁的门进入次卧', walk:[[1.3,1.6],[2.3,1.1],[2.75,.72],[3.5,.72]], look:[L(4.4,1.1,3.6),L(5.9,1.05,2.6)]},
+ {stop:'bed2', say:'从客厅推拉门旁的门进入次卧', walk:[[4.8,4.35],[3.7,4.13],[2.8,3.95],[2.2,3.2],[2.05,1.3],[2.75,.72],[3.5,.72]], look:[L(4.4,1.1,3.6),L(5.9,1.05,2.6)]},
  {say:'次卧：单人床、窗下的书桌、玩具架、衣柜', look:[L(4.25,1.0,0),L(4.0,.9,2.7)]},
  {stop:'primary', say:'站在门口，先看整个主卧', walk:[[3.6,.72],[2.6,.72],[2.05,1.3],[2.2,3.2],[2.8,3.95],[3.7,4.13],[6.67,4.08],[6.67,3.3]], look:[L(8.2,1.2,1.0),L(9.2,1.1,2.4),L(6.3,1.2,1.2)]},
  {say:'主卧细节：床、窗户、斗柜和电视、衣柜、落地镜', walk:[[6.9,2.4],[6.85,.7]], look:[L(7.6,1.1,0),L(7.9,1.1,3.5)]},
  {stop:'bath', say:'站在门口，先看整个浴室', walk:[[6.7,2.4],[6.7,4.1],[7.05,4.55]], look:[L(9.0,1.2,5.3),L(8.6,1.2,4.2),L(8.9,1.1,6.4)]},
  {say:'浴室细节：淋浴、洗手台、马桶、洗衣机', walk:[[7.75,4.6]], look:[L(9.3,1.1,4.6),L(8.9,1.0,6.6)]},
- {stop:'garden', say:'从客厅推拉门走到后院', walk:[[7.0,4.55],[5.2,4.13],[3.6,4.13],[2.9,4.0],[2.0,2.6],[1.62,.7],[1.62,-.8]], look:[L(4.5,1.2,-4.2),L(8.5,1.2,-3.2),L(.5,1.2,-4.0)]},
- {say:'后院：推拉门外的桌椅、花坛、格栅围栏', walk:[[.7,-1.7]], look:[L(2.6,.7,-2.45),L(8,1.1,-3.5)]},
- {say:'沿着房子侧面，穿过院门', walk:[[.6,-2.7],[-2.2,-1.0],[-2.2,3.0],[-1.7,6.2],[-.75,6.7],[-.75,7.6],[-.2,9.3]], look:[L(-.75,1.2,7.0)]},
- {stop:'carport', say:'储物间', walk:[[.9,9.2]], look:[L(1.0,1.2,12.4),L(-.2,1.2,12.4),L(2.4,1.2,12.4)]},
- {say:'红框标出的是这套房子的储物间', walk:[[.1,11.1]], look:[L(-.82,1.1,12.4)]},
- {say:'共用车棚', walk:[[2.6,11.6],[4.6,13.8],[6.8,17.4]], look:[L(.8,1.2,18.0),L(1.0,1.0,16.2),L(1.0,1.0,18.6)]},
- {stop:'area', say:'升到空中，看周边环境', fly:[[6,40,40],[4,0,9]]},
+ {stop:'area', say:'前后双花园 · 边套 · 独立储物间 · 安静安全 · 不临主路 · 双文法学区', fly:[[6,40,40],[4,0,9]]},
 ];
 const tour = {token:0, running:false, paused:false, look:new THREE.Vector3()}; let tourDriving = false;
 const nextFrame = ()=>new Promise(r=>{ let done = false; const f = ()=>{ if(!done){ done = true; r(); } }; requestAnimationFrame(f); setTimeout(f, 40); });   // timer fallback when frames are throttled
