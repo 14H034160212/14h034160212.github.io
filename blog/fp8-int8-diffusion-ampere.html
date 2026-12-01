@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FP8 halves the memory and slows diffusion down on an A100. Int8 does not | Qiming Bao</title>
+<meta name="description" content="On an A100, FP8 diffusion models in vLLM-Omni use half the weight memory but run 19-39% slower than BF16, because Ampere has no FP8 tensor cores and the weight-only Marlin path does not help compute-bound DiT GEMMs. Int8 saves the same memory and is 18-29% faster.">
+<link rel="canonical" href="https://14h034160212.github.io/blog/fp8-int8-diffusion-ampere.html">
+<link rel="alternate" hreflang="en" href="https://14h034160212.github.io/blog/fp8-int8-diffusion-ampere.html">
+<link rel="alternate" hreflang="zh-CN" href="https://14h034160212.github.io/blog/fp8-int8-diffusion-ampere-zh.html">
+<link rel="icon" type="image/jpeg" href="../qiming.jpg">
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --code:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --code:#161b22; --line:#3d444d; --link:#4493f8; } }
+body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; color:var(--fg); background:var(--bg); margin:0; line-height:1.65; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.9rem; line-height:1.25; margin: 0.4em 0 0.2em; }
+h2 { margin-top: 2em; border-bottom:1px solid var(--line); padding-bottom:.2em; }
+a { color: var(--link); }
+.meta { color: var(--muted); font-size: .92rem; }
+table { border-collapse: collapse; margin: 1em 0; display:block; overflow-x:auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; }
+th { background: var(--code); }
+pre { background: var(--code); padding: 12px; overflow-x: auto; border-radius: 6px; }
+code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-size: .92em; }
+pre code { padding: 0; }
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 1 December 2026 · English / <a href="fp8-int8-diffusion-ampere-zh.html">中文</a></p>
+<h1>FP8 halves the memory and slows diffusion down on an A100. Int8 does not</h1>
+<p>FP8 is the default answer to "my diffusion model does not fit": weights take half the memory of BF16. On an A100 it does fit, but it gets slower. I measured every quantization path of <a href="https://github.com/vllm-project/vllm-omni">vLLM-Omni</a> on one A100-SXM4-80GB with two image models, and Int8 turned out to be the better choice on this GPU.</p>
+
+<h2>Results</h2>
+<table>
+<thead><tr><th>model (1024×1024)</th><th>BF16</th><th><code>fp8</code></th><th><code>int8</code></th></tr></thead>
+<tbody>
+<tr><td>Qwen-Image-2.1-Turbo, 8 steps</td><td>5.03 s, ~42 GB</td><td>5.98 s (+19%), ~25 GB</td><td><strong>4.10 s (−18%)</strong>, ~25 GB</td></tr>
+<tr><td>Boogu-Image-0.1-Base, 28 steps, DiT quantized</td><td>20.5 s, 34.5 GiB</td><td>28.5 s (+39%), 25.1 GiB</td><td><strong>14.6 s (−29%)</strong>, 25.0 GiB</td></tr>
+</tbody>
+</table>
+<p>vLLM 0.34.0 built for SM80, each run started on an idle GPU, seed 42, two runs each (within 0.1 s of each other). Memory is peak GPU memory for Qwen-Image and the loaded weights for Boogu-Image. FP8 and Int8 save the same memory; FP8 costs time and Int8 saves it.</p>
+<p>Quality, as PSNR against the BF16 image of the same seed (one prompt per model, so treat it as a sanity check): FP8 27.6 dB and Int8 26.4 dB on Qwen-Image; FP8 32.9 dB and Int8 27.9 dB on Boogu-Image. All of them look like the BF16 image by eye. FP8 is a little closer to BF16; Int8 is the faster one.</p>
+
+<h2>Why FP8 is slower on Ampere</h2>
+<p>Ampere has no FP8 tensor cores. vLLM therefore runs FP8 layers weight-only (W8A16) through the Marlin kernel, and the log says so: "Weight-only FP8 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads." Marlin reads FP8 weights, converts them to BF16 inside the kernel, and multiplies in BF16. That is a good trade when a GEMM is memory-bound, as in LLM decode with a few tokens per step: half the bytes, nearly half the time.</p>
+<p>A diffusion transformer is the opposite case. A 1024×1024 image is 4,096 image tokens per denoising step, so every linear layer is a large, compute-bound GEMM. Reading fewer bytes saves nothing there, and the conversion adds work, so FP8 ends up slower than plain BF16. Int8 W8A8 quantizes the activations too and runs on Ampere's INT8 tensor cores, which have twice the peak throughput of its BF16 ones.</p>
+
+<h2>Other paths I checked</h2>
+<ul>
+<li>A pre-quantized TorchAO FP8 checkpoint (Boogu-Image-0.1-Base-fp8, weight-only) loads and runs: 22.2 s at 1024×1024, 26.1 dB. Its text encoder's FP8 weights are dequantized back to BF16 by Transformers on GPUs below compute capability 8.9, so that part saves no memory.</li>
+<li>Online per-block FP8, BitsAndBytes 4-bit (~22 GB, images still fine but the composition shifts), CPU offload (outputs identical to the non-offloaded run) and online serving with <code>vllm serve --omni --quantization fp8</code> all work.</li>
+<li>FP8 checkpoints with per-channel weight scales did not load on Ampere at all: <code>'ReplicatedLinear' object has no attribute 'orig_dtype'</code>. Marlin's weight preparation reads an attribute that vLLM's per-tensor FP8 scheme sets and the per-channel scheme does not. A ModelOpt checkpoint from the vLLM-Omni guide, <code>qwen-image-2512-modelopt-fp8-dynamic-all</code>, fails the same way. The one-line fix is in <a href="https://github.com/vllm-project/vllm/pull/59516">vllm#59516</a>; I confirmed there that it makes that checkpoint load and generate correctly, and proposed a workaround for vLLM-Omni's own per-channel config in <a href="https://github.com/vllm-project/vllm-omni/pull/11360">vllm-omni#11360</a>. The measurements above are in <a href="https://github.com/vllm-project/vllm-omni/pull/11371">vllm-omni#11371</a> as a note for the FP8 guide.</li>
+</ul>
+
+<h2>Takeaways</h2>
+<ul>
+<li>On Ampere, use Int8 for diffusion models when you need both the memory and the speed. Use FP8 when memory is the only problem and a slower step is acceptable.</li>
+<li>"Supported" in a hardware table can mean "runs on a fallback kernel". Read the log line that names the kernel.</li>
+<li>Weight-only quantization speeds up memory-bound work. Whether a model is memory-bound depends on the number of tokens per GEMM, not on the model's size.</li>
+</ul>
+
+<h2>Caveats</h2>
+<p>Two models, one GPU, one prompt for the quality check. The ratio will differ with resolution, step count and GPU; on GPUs with FP8 tensor cores, FP8 is the faster path.</p>
+<p><em>I used Claude (Anthropic) to run these measurements and draft this post. I checked the numbers against the logs.</em></p>
+</main>
+</body>
+</html>

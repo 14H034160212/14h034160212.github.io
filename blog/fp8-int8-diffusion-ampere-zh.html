@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在 A100 上，FP8 省一半显存却让扩散模型变慢，Int8 不会 | Qiming Bao</title>
+<meta name="description" content="在 A100 上，vLLM-Omni 的 FP8 扩散模型权重显存减半，但比 BF16 慢 19-39%：Ampere 没有 FP8 张量核心，只量化权重的 Marlin 路径帮不了受算力限制的 DiT 矩阵乘法。Int8 省同样的显存，还快 18-29%。">
+<link rel="canonical" href="https://14h034160212.github.io/blog/fp8-int8-diffusion-ampere-zh.html">
+<link rel="alternate" hreflang="en" href="https://14h034160212.github.io/blog/fp8-int8-diffusion-ampere.html">
+<link rel="alternate" hreflang="zh-CN" href="https://14h034160212.github.io/blog/fp8-int8-diffusion-ampere-zh.html">
+<link rel="icon" type="image/jpeg" href="../qiming.jpg">
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --code:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --code:#161b22; --line:#3d444d; --link:#4493f8; } }
+body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; color:var(--fg); background:var(--bg); margin:0; line-height:1.65; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.9rem; line-height:1.25; margin: 0.4em 0 0.2em; }
+h2 { margin-top: 2em; border-bottom:1px solid var(--line); padding-bottom:.2em; }
+a { color: var(--link); }
+.meta { color: var(--muted); font-size: .92rem; }
+table { border-collapse: collapse; margin: 1em 0; display:block; overflow-x:auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; }
+th { background: var(--code); }
+pre { background: var(--code); padding: 12px; overflow-x: auto; border-radius: 6px; }
+code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-size: .92em; }
+pre code { padding: 0; }
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="../index.html">包启明</a> · 博客 · 2026 年 12 月 1 日 · <a href="fp8-int8-diffusion-ampere.html">English</a> / 中文</p>
+<h1>在 A100 上，FP8 省一半显存却让扩散模型变慢，Int8 不会</h1>
+<p>扩散模型显存不够时，大家首先想到 FP8：权重只占 BF16 的一半。在 A100 上它确实省了显存，但反而变慢了。我在一张 A100-SXM4-80GB 上，用两个图像模型把 <a href="https://github.com/vllm-project/vllm-omni">vLLM-Omni</a> 的各种量化方式都测了一遍，结果在这张卡上 Int8 才是更好的选择。</p>
+
+<h2>结果</h2>
+<table>
+<thead><tr><th>模型（1024×1024）</th><th>BF16</th><th><code>fp8</code></th><th><code>int8</code></th></tr></thead>
+<tbody>
+<tr><td>Qwen-Image-2.1-Turbo，8 步</td><td>5.03 秒，约 42 GB</td><td>5.98 秒（+19%），约 25 GB</td><td><strong>4.10 秒（−18%）</strong>，约 25 GB</td></tr>
+<tr><td>Boogu-Image-0.1-Base，28 步，量化 DiT</td><td>20.5 秒，34.5 GiB</td><td>28.5 秒（+39%），25.1 GiB</td><td><strong>14.6 秒（−29%）</strong>，25.0 GiB</td></tr>
+</tbody>
+</table>
+<p>vLLM 0.34.0（为 SM80 编译），每次都在 GPU 空闲时开始，种子 42，每种跑两次（两次相差不到 0.1 秒）。Qwen-Image 的显存是峰值显存，Boogu-Image 是加载后的权重大小。FP8 和 Int8 省的显存一样多，但 FP8 更慢，Int8 更快。</p>
+<p>画质用同一种子下和 BF16 图片的 PSNR 来看（每个模型只用了一个提示词，只能算粗略检查）：Qwen-Image 上 FP8 27.6 dB、Int8 26.4 dB；Boogu-Image 上 FP8 32.9 dB、Int8 27.9 dB。肉眼看都和 BF16 差不多。FP8 稍微更接近 BF16，Int8 更快。</p>
+
+<h2>为什么 FP8 在 Ampere 上更慢</h2>
+<p>Ampere 没有 FP8 张量核心。所以 vLLM 只能把 FP8 层当作"只量化权重"（W8A16），交给 Marlin 内核来算，日志里也写着："Weight-only FP8 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads." Marlin 读入 FP8 权重，在内核里转成 BF16，再用 BF16 做乘法。如果矩阵乘法受内存带宽限制，比如大模型解码时每步只有几个 token，这样很划算：读的数据少一半，时间也差不多少一半。</p>
+<p>扩散 Transformer 正好相反。一张 1024×1024 的图每个去噪步有 4096 个图像 token，每个线性层都是受算力限制的大矩阵乘法。这时少读数据省不了时间，转换反而多了工作量，所以 FP8 比 BF16 还慢。Int8 W8A8 连激活也量化，用的是 Ampere 的 INT8 张量核心，峰值算力是 BF16 的两倍。</p>
+
+<h2>还测了哪些</h2>
+<ul>
+<li>预量化的 TorchAO FP8 模型（Boogu-Image-0.1-Base-fp8，只量化权重）能正常加载和出图：1024×1024 用时 22.2 秒，PSNR 26.1 dB。它的文本编码器是 FP8 权重，但在计算能力低于 8.9 的显卡上，Transformers 会把它还原成 BF16，所以这部分没省显存。</li>
+<li>在线分块 FP8、BitsAndBytes 4 位（约 22 GB，图依然好看，但构图有变化）、CPU offload（输出和不 offload 完全一样），以及 <code>vllm serve --omni --quantization fp8</code> 在线服务，都能正常工作。</li>
+<li>权重按通道缩放（per-channel）的 FP8 模型在 Ampere 上根本加载不了：<code>'ReplicatedLinear' object has no attribute 'orig_dtype'</code>。原因是 Marlin 准备权重时要读一个属性，vLLM 的按张量（per-tensor）FP8 方案会设置它，按通道方案却没有。vLLM-Omni 文档里列出的 ModelOpt 模型 <code>qwen-image-2512-modelopt-fp8-dynamic-all</code> 也是同样的错误。一行的修复在 <a href="https://github.com/vllm-project/vllm/pull/59516">vllm#59516</a> 里，我在那里确认了加上这行后这个模型能加载并正确出图；vLLM-Omni 自己的按通道配置，我在 <a href="https://github.com/vllm-project/vllm-omni/pull/11360">vllm-omni#11360</a> 里提了一个临时绕过办法。上面的测量结果放在 <a href="https://github.com/vllm-project/vllm-omni/pull/11371">vllm-omni#11371</a> 里，作为 FP8 文档的补充说明。</li>
+</ul>
+
+<h2>结论</h2>
+<ul>
+<li>在 Ampere 上跑扩散模型，既要省显存又要速度，就用 Int8；只缺显存、能接受变慢，再用 FP8。</li>
+<li>硬件支持表里的"支持"，可能只是"能在后备内核上跑"。要看日志里写的是哪个内核。</li>
+<li>只量化权重能加速受内存带宽限制的计算。一个模型是不是受带宽限制，取决于每次矩阵乘法有多少 token，而不是模型有多大。</li>
+</ul>
+
+<h2>局限</h2>
+<p>只有两个模型、一张显卡，画质检查只用了一个提示词。换分辨率、步数或显卡，比例会不一样；在有 FP8 张量核心的显卡上，FP8 才是更快的方式。</p>
+<p><em>我用 Claude（Anthropic）跑了这些测量并起草了本文，数字我对照日志核对过。</em></p>
+</main>
+</body>
+</html>
