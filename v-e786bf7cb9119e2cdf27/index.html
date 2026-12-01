@@ -1710,7 +1710,7 @@ wall(-3.4,-5.05,-3.4,12.6,1.8,.06,texMat('boards',30,1,0x7a6656),0);        // s
   [.35,1.45].forEach(y=>slab(-1.21,7.14,-1.17,8.06,y,.1,M(0x6f5b4b),false));       // ledges
   const br = new THREE.Mesh(new THREE.BoxGeometry(.035,.09,1.25), M(0x6f5b4b)); br.position.set(-1.16,.95,7.6); br.rotation.x = -.95; br.castShadow = true; scene.add(br);   // diagonal brace
   [.42,1.5].forEach(y=>slab(-1.2,7.12,-1.17,7.36,y,.04,M(0x222222),false));          // strap hinges
-  slab(-.32,7.1,-.24,7.15,1.05,.12,M(0x222222),false); }                           // latch on the post
+  }   // (latch removed: with the gate open it read as a floating grey box)
 slab(-3.35,-4.5,-2.85,12.4,.0,.04,M(0x231e1b),false);                       // black mulch bed along it (photo 27, 31)
 // carport block: parallelogram roof (aerial), dark timber back wall, ivy hedge at the east end (photo 32)
 { const pts = [[-1.4,12.2],[3.3,13.4],[3.1,23.4],[-1.4,21.6]];
