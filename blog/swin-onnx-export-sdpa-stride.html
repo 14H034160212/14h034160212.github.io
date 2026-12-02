@@ -29,7 +29,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 11 November 2026 · English / <a href="swin-onnx-export-sdpa-stride-zh.html">中文</a></p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 11 November 2026 · English / <a href="swin-onnx-export-sdpa-stride-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/swin-onnx-export-sdpa-stride/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/swin-onnx-export-sdpa-stride.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Why Swin and BEiT fail to export to ONNX: one tensor, two attention kernels</h1>
 <p>Hugging Face Swin (<code>microsoft/swin-tiny-patch4-window7-224</code>) and BEiT (<code>microsoft/beit-base-patch16-224</code>) cannot be exported with <code>torch.onnx.export(..., dynamo=True)</code> when they use their default SDPA attention. The export stops with an error that points at an innocent <code>reshape</code>. The cause is that CPU <code>scaled_dot_product_attention</code> picks a different kernel, with a different output layout, depending on whether the attention mask requires grad. I reported it as <a href="https://github.com/pytorch/pytorch/issues/204360">pytorch/pytorch#204360</a> with a one-line fix.</p>
 <p>I found it while exporting more than 40 Hugging Face models and comparing each against PyTorch. Every language model passed, ten of them also with dynamic shapes. Swin and BEiT were the only failures that came from the ONNX exporter itself.</p>
@@ -110,5 +110,6 @@ with fake_mode, dispatcher_mode, fx_traceback.preserve_node_meta():
 <hr />
 <p><em>Qiming Bao is an AI researcher in Auckland, New Zealand, working on LLM reasoning and model deployment. He received his PhD from the University of Auckland's Strong AI Lab and contributes to the PyTorch ONNX exporter, ONNX Runtime GenAI and Microsoft PyRIT.</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

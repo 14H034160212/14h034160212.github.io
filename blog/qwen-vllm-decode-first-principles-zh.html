@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · 博客 · 2026 年 11 月 23 日 · <a href="qwen-vllm-decode-first-principles.html">English</a> / 中文</p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · 博客 · 2026 年 11 月 23 日 · <a href="qwen-vllm-decode-first-principles.html">English</a> / 中文 · <a href="https://hits.sh/14h034160212.github.io/blog/qwen-vllm-decode-first-principles-zh/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/qwen-vllm-decode-first-principles-zh.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>从字节出发，让 Qwen3.5 在 vLLM 上解码更快</h1>
 <p>视觉语言模型从文档里抽取字段时，大部分时间花在一个 token 一个 token 地写答案上。每个解码步都要把模型的全部权重读一遍，所以在 GPU 上，每步时间约等于<em>权重字节数 ÷ 显存带宽</em>。我以此为起点，从配置一路往下查到内核：每步读了什么、哪些内核读得慢、怎样在不掉精度的前提下少读字节、少生成 token。</p>
 <p>实验设置：Qwen3.5-9B，用 vLLM 的在线 FP8 量化和它自带的 MTP 投机解码，跑在一张和其他任务共享的 A100 80GB 上。数据是公开的 <a href="https://huggingface.co/datasets/nanonets/nn-auto-bench-ds">nanonets/nn-auto-bench-ds</a> 全部 1000 份文档（发票、收据、银行流水、护照；MIT 许可）：输入图片，按要求的字段输出 JSON，用字段级 F1 评分。延迟取 50 个单请求的 p50；吞吐是 16 个并发请求跑完全部 1000 份。所有精度比较都是按文档做的配对 bootstrap。</p>
@@ -91,5 +91,6 @@ pre code { padding: 0; }
 
 <p>我用了 AI 编程助手（Claude）帮助写代码、跑实验和起草本文，结果由我自己核对。</p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

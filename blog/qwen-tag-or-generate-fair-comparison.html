@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 24 November 2026 · English / <a href="qwen-tag-or-generate-fair-comparison-zh.html">中文</a></p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 24 November 2026 · English / <a href="qwen-tag-or-generate-fair-comparison-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/qwen-tag-or-generate-fair-comparison/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/qwen-tag-or-generate-fair-comparison.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Tag or generate? Fine-tuning both on the same documents</h1>
 <p>In an <a href="qwen-document-extraction-vllm.html">earlier post</a> a fine-tuned Qwen3.5 token tagger beat zero-shot JSON generation by a wide margin. That comparison mixed two things: tagging versus generating, and trained versus untrained. Here both are fine-tuned on the same 801 documents and tested on the same 199. The tagger is no longer the most accurate, but it is still about ten times faster, and sending only its least confident documents to the generator keeps most of both.</p>
 <p>Data: the public <a href="https://huggingface.co/datasets/nanonets/nn-auto-bench-ds">nanonets/nn-auto-bench-ds</a> (invoices, receipts, bank statements, passports; MIT), 1000 documents, split 801 train / 199 test by document type with a fixed seed. Scoring is field-level F1 on the queried fields. For the tagger, each gold value was located in the dataset's OCR words by normalised string matching (95.5% of values were found; the rest stay untagged), giving word-level BIO tags over 54 field names. All runs are on one A100 shared with other jobs; accuracy differences are paired bootstraps over documents.</p>
@@ -92,5 +92,6 @@ pre code { padding: 0; }
 
 <p>I used an AI coding assistant (Claude) to help write the code, run the experiments and draft this post, and I checked the results myself.</p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

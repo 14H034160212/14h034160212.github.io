@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 23 November 2026 · English / <a href="qwen-vllm-decode-first-principles-zh.html">中文</a></p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 23 November 2026 · English / <a href="qwen-vllm-decode-first-principles-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/qwen-vllm-decode-first-principles/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/qwen-vllm-decode-first-principles.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Making Qwen3.5 decode faster on vLLM, starting from the bytes</h1>
 <p>When a vision-language model extracts fields from a document, most of the time goes into writing the answer, one token at a time. Each decode step reads every weight of the model once, so on a GPU the step time is close to <em>weight bytes ÷ memory bandwidth</em>. I used that as the starting point and worked down from the configuration to the kernels: what is read each step, which kernels read it slowly, and how to read fewer bytes or generate fewer tokens without losing accuracy.</p>
 <p>Setup: Qwen3.5-9B with vLLM's online FP8 quantization and its built-in MTP speculative decoding, on one A100 80GB shared with other jobs. Data: the 1000 documents of the public <a href="https://huggingface.co/datasets/nanonets/nn-auto-bench-ds">nanonets/nn-auto-bench-ds</a> (invoices, receipts, bank statements, passports; MIT), image in, requested fields out as JSON, scored with field-level F1. Latency is the p50 of 50 single requests; throughput runs all 1000 documents at 16 concurrent requests. Every accuracy comparison is a paired bootstrap over documents.</p>
@@ -91,5 +91,6 @@ pre code { padding: 0; }
 
 <p>I used an AI coding assistant (Claude) to help write the code, run the experiments and draft this post, and I checked the results myself.</p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

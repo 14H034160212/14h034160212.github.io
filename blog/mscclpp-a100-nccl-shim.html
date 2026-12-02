@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2 December 2026 · English / <a href="mscclpp-a100-nccl-shim-zh.html">中文</a></p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2 December 2026 · English / <a href="mscclpp-a100-nccl-shim-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/mscclpp-a100-nccl-shim/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/mscclpp-a100-nccl-shim.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Two days inside MSCCL++ on an A100: 5x allgather, 2.4x allreduce, and a deadlock that needs fewer than 128 SMs</h1>
 <p><a href="https://github.com/microsoft/mscclpp">MSCCL++</a> is Microsoft's GPU communication library. One way to use it is as a drop-in NCCL replacement: preload <code>libmscclpp_nccl.so</code> and every <code>ncclAllReduce</code> or <code>ncclAllGather</code> goes to MSCCL++ algorithms, with real NCCL as the fallback. Most of its tuning targets H100 and Blackwell. I ran it on two A100-SXM4-80GB GPUs connected by NVLink, compared it with NCCL 2.29 using NVIDIA's nccl-tests, and followed every number that looked wrong. That produced seven pull requests, all in review at the time of writing.</p>
 
@@ -95,5 +95,6 @@ pre code { padding: 0; }
 <p>Everything above was measured with 2 ranks on one pair of NVLink-connected A100s. Thresholds may move with 4 or 8 ranks, and PCIe-only GPUs are untested. Allreduce on buffers that are not 16-byte aligned is still an open question for the native paths (main already fails at ≤ 1 MB), and I asked the maintainers how they would like it handled. All seven PRs were still under review when this was written.</p>
 <p><em>I used Claude (Anthropic) to help investigate, write the patches and draft this post. I ran and checked the measurements myself.</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

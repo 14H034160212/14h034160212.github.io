@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 19 November 2026 · English / <a href="qwen-document-extraction-vllm-zh.html">中文</a></p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 19 November 2026 · English / <a href="qwen-document-extraction-vllm-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/qwen-document-extraction-vllm/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/qwen-document-extraction-vllm.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Qwen3.5 for document extraction on vLLM: classify, don't generate</h1>
 <p>Layout models such as ERNIE-Layout and LayoutLMv3 are small and fast. On an A100, ERNIE-Layout labels an invoice page in about 7.5 ms. Vision-language models such as Qwen3.5 read documents much better, but they are typically used generatively: you ask for the fields and they write JSON. I wanted to know how close Qwen3.5 can get to ERNIE-Layout's speed for key-information extraction, and what it takes.</p>
 <p>All experiments use the public <a href="https://github.com/IndicoDataSolutions/RealKIE">RealKIE</a> FCC invoices (CC BY-NC 4.0): 11 fields including 5 line-item fields, 368 test pages, scored with seqeval entity F1 over every word. Speeds are on one A100 shared with other jobs, with requests batched by vLLM.</p>
@@ -107,5 +107,6 @@ probs = out[0].outputs.data          # (num_tokens, num_labels)</code></pre>
 
 <p>I used an AI coding assistant (Claude) to help write the code, run the experiments and draft this post, and I checked the results myself.</p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

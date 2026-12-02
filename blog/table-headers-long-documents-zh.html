@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 19 日 · <a href="table-headers-long-documents.html">English</a> / 中文</p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 19 日 · <a href="table-headers-long-documents.html">English</a> / 中文 · <a href="https://hits.sh/14h034160212.github.io/blog/table-headers-long-documents-zh/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/table-headers-long-documents-zh.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>版面模型需要看到表头吗？一个负面结果</h1>
 <p>在<a href="long-documents-layoutlmv3-16gb-zh.html">《16 GB 显卡上用 LayoutLMv3 处理长文档》</a>里，有一个基线是把每页切成 512 token 的窗口。从明细表中间开始的窗口看不到表头，没有重复打印表头的续页也看不到。直觉上这应该会影响效果：如果模型从没看到“Rate”这个词，它怎么知道某一列是单价，而不是播出次数？</p>
 <p>我在 RealKIE FCC 发票（带长明细表的电视广告发票）上，用 LayoutLMv3 和 ERNIE-Layout 做了验证。结论是：<strong>模型能可靠地学会找表头，但把表头补给模型并没有带来提升。</strong>不给任何表头，模型在无表头片段上的明细行 F1 已经有约 86。</p>
@@ -75,5 +75,6 @@ pre code { padding: 0; }
 
 <p>代码编写、表头标注和实验运行借助了 AI 编程助手（Claude），结果由我本人核对。</p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 13 November 2026 · English / <a href="layout-model-silent-bugs-zh.html">中文</a></p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 13 November 2026 · English / <a href="layout-model-silent-bugs-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/layout-model-silent-bugs/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/layout-model-silent-bugs.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Three silent bugs in fine-tuning LayoutLMv3 and ERNIE-Layout</h1>
 <p>While adding long-document support to my <a href="https://github.com/14H034160212/layoutlmv3-pretraining">LayoutLMv3 pre-training repository</a>, I also brought in ERNIE-Layout through the community PyTorch port. Along the way I found three bugs. None of them raises an error or a warning, and each one quietly makes a model worse than it should be. I reported all three, with fixes.</p>
 
@@ -83,5 +83,6 @@ pre code { padding: 0; }
 <hr />
 <p><em>Qiming Bao is an AI researcher in Auckland, New Zealand, working on LLM reasoning and model deployment. He received his PhD from the University of Auckland's Strong AI Lab and contributes to the PyTorch ONNX exporter, ONNX Runtime, ONNX Runtime GenAI and Microsoft PyRIT.</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

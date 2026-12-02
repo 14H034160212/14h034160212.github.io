@@ -29,7 +29,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 11 日 · <a href="swin-onnx-export-sdpa-stride.html">English</a> / 中文</p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 11 日 · <a href="swin-onnx-export-sdpa-stride.html">English</a> / 中文 · <a href="https://hits.sh/14h034160212.github.io/blog/swin-onnx-export-sdpa-stride-zh/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/swin-onnx-export-sdpa-stride-zh.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Swin 和 BEiT 为什么导不出 ONNX：同一个张量，两种注意力内核</h1>
 <p>Hugging Face 的 Swin（<code>microsoft/swin-tiny-patch4-window7-224</code>）和 BEiT（<code>microsoft/beit-base-patch16-224</code>）在使用默认的 SDPA 注意力时，用 <code>torch.onnx.export(..., dynamo=True)</code> 导出会失败，报错指向一个看起来毫无问题的 <code>reshape</code>。根本原因是：CPU 上的 <code>scaled_dot_product_attention</code> 会根据 attention mask 是否需要梯度，选择不同的内核，而不同内核输出的内存布局不一样。我把它报告成了 <a href="https://github.com/pytorch/pytorch/issues/204360">pytorch/pytorch#204360</a>，并给出了一行的修复。</p>
 <p>这个 bug 是我在批量导出 40 多个 Hugging Face 模型、逐个和 PyTorch 对比时发现的。所有语言模型都通过了，其中 10 个还测了动态形状。Swin 和 BEiT 是仅有的两个由 ONNX 导出器本身导致的失败。</p>
@@ -110,5 +110,6 @@ with fake_mode, dispatcher_mode, fx_traceback.preserve_node_meta():
 <hr />
 <p><em>包启明，现居新西兰奥克兰的 AI 研究者，研究方向为大模型推理与模型部署。博士毕业于奥克兰大学 Strong AI Lab，参与 PyTorch ONNX 导出器、ONNX Runtime GenAI 和 Microsoft PyRIT 等开源项目的贡献。</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

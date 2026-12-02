@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 12 November 2026 · English / <a href="onnx-dynamic-shape-specialization-zh.html">中文</a></p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 12 November 2026 · English / <a href="onnx-dynamic-shape-specialization-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/onnx-dynamic-shape-specialization/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/onnx-dynamic-shape-specialization.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Your ONNX model says its inputs are dynamic. Some of them aren't</h1>
 <p class="meta"><em>Update, 18 November 2026: the microsoft/onnxscript repository has returned 404 since 17 November 2026, so the links to it in this post don't work for now.</em></p>
 <p>When you export with <code>dynamic_shapes</code>, the ONNX model's input axes come out symbolic, and it is natural to assume the model now works for any size. I tested that assumption op by op: export each op with every dimension dynamic, then run it at a <em>different</em> size and compare with PyTorch. Most ops passed. Two did not, and one of them breaks torchvision's VGG. I reported it as <a href="https://github.com/pytorch/pytorch/issues/204405">pytorch/pytorch#204405</a>.</p>
@@ -72,11 +72,12 @@ onnx_program = torch.onnx.export(M(), (x,), dynamic_shapes=dyn, dynamo=True)
 <ul>
 <li>After exporting with dynamic shapes, run the ONNX model at <strong>two or three sizes other than the example</strong> and compare with PyTorch. One run at the example size proves nothing about dynamic axes.</li>
 <li>If your model uses <code>AdaptiveAvgPool2d</code> with an output size other than 1, either export with static spatial sizes or check the exported <code>AveragePool</code> attributes. An output size of 1 passed my test.</li>
-<li>Follow <a href="https://github.com/pytorch/pytorch/issues/204405">pytorch/pytorch#204405</a> for the fix. I proposed a shape-dynamic torchlib implementation, built from <code>CumSum</code> and <code>Gather</code>, and a general check in the exporter. The implementation is now up for review as <a href="https://github.com/microsoft/onnxscript/pull/3201">microsoft/onnxscript#3201</a>. With it, VGG11 exported with dynamic height and width matches PyTorch at 224, 256 and 448.</li>
+<li>Follow <a href="https://github.com/pytorch/pytorch/issues/204405">pytorch/pytorch#204405</a> for the fix. I proposed a shape-dynamic torchlib implementation, built from <code>CumSum</code> and <code>Gather</code>, and a general check in the exporter. The implementation is now up for review as microsoft/onnxscript#3201. With it, VGG11 exported with dynamic height and width matches PyTorch at 224, 256 and 448.</li>
 </ul>
 <p><em>I used Claude (Anthropic) to help build the tests, investigate the findings and draft this post. I reviewed the results and ran the checks myself.</em></p>
 <hr />
 <p><em>Qiming Bao is an AI researcher in Auckland, New Zealand, working on LLM reasoning and model deployment. He received his PhD from the University of Auckland's Strong AI Lab and contributes to the PyTorch ONNX exporter, ONNX Runtime GenAI and Microsoft PyRIT.</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

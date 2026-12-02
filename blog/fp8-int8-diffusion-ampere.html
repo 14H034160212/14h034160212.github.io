@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 1 December 2026 · English / <a href="fp8-int8-diffusion-ampere-zh.html">中文</a></p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 1 December 2026 · English / <a href="fp8-int8-diffusion-ampere-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/fp8-int8-diffusion-ampere/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/fp8-int8-diffusion-ampere.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>FP8 halves the memory and slows diffusion down on an A100. Int8 does not</h1>
 <p>FP8 is the default answer to "my diffusion model does not fit": weights take half the memory of BF16. On an A100 it does fit, but it gets slower. I measured every quantization path of <a href="https://github.com/vllm-project/vllm-omni">vLLM-Omni</a> on one A100-SXM4-80GB with two image models, and Int8 turned out to be the better choice on this GPU.</p>
 
@@ -65,5 +65,6 @@ pre code { padding: 0; }
 <p>Two models, one GPU, one prompt for the quality check. The ratio will differ with resolution, step count and GPU; on GPUs with FP8 tensor cores, FP8 is the faster path.</p>
 <p><em>I used Claude (Anthropic) to run these measurements and draft this post. I checked the numbers against the logs.</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

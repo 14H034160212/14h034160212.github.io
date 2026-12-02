@@ -30,7 +30,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 13 日，11 月 15 日更新 · <a href="long-documents-layoutlmv3-16gb.html">English</a> / 中文</p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 13 日，11 月 15 日更新 · <a href="long-documents-layoutlmv3-16gb.html">English</a> / 中文 · <a href="https://hits.sh/14h034160212.github.io/blog/long-documents-layoutlmv3-16gb-zh/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/long-documents-layoutlmv3-16gb-zh.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>不用预训练，在 16GB 显卡上用 LayoutLMv3 处理长文档</h1>
 <p>LayoutLMv3 和 ERNIE-Layout 最多只能读 512 个文本 token。订单或者带很多明细行的发票，一页往往超过这个长度，第 512 个 token 之后的内容模型根本看不到。在下面三个真实数据集上，截断到 512 会让模型看不到 41% 到 58% 需要标注的词。</p>
 <p><strong>结论：</strong>不额外预训练，让模型读完整页，三个数据集上 F1 都提高 20 到 33 分。16GB 显卡就能跑：读 2048 个 token 推理只要 0.80 GB 显存，512 时是 0.69 GB。</p>
@@ -95,5 +95,6 @@ pre code { padding: 0; }
 <hr />
 <p><em>包启明，现居新西兰奥克兰的 AI 研究者，研究方向为大模型推理与模型部署。博士毕业于奥克兰大学 Strong AI Lab，参与 PyTorch ONNX 导出器、ONNX Runtime、ONNX Runtime GenAI 和 Microsoft PyRIT 等开源项目的贡献。</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

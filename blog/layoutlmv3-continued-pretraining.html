@@ -29,7 +29,7 @@ img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radiu
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 12 November 2026 · English / <a href="layoutlmv3-continued-pretraining-zh.html">中文</a></p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 12 November 2026 · English / <a href="layoutlmv3-continued-pretraining-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/layoutlmv3-continued-pretraining/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/layoutlmv3-continued-pretraining.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Re-implementing LayoutLMv3 pre-training: what continued pre-training did and did not buy</h1>
 <p>LayoutLMv3 is pre-trained with three objectives: masked language modelling (MLM), masked image modelling (MIM) and word-patch alignment (WPA). Microsoft released the fine-tuning code and the checkpoints, but not the pre-training code, and people keep asking for it (<a href="https://github.com/microsoft/unilm/issues/733">unilm#733</a>, <a href="https://github.com/microsoft/unilm/issues/1042">#1042</a>, <a href="https://github.com/microsoft/unilm/issues/1609">#1609</a> and others). I wrote a small, tested re-implementation on top of Hugging Face <code>transformers</code>: <a href="https://github.com/14H034160212/layoutlmv3-pretraining">14H034160212/layoutlmv3-pretraining</a>. It is an independent implementation from the paper, not Microsoft's code.</p>
 <p>This post is about what I learned from using it for <em>continued</em> pre-training of <code>microsoft/layoutlmv3-base</code> and <code>-large</code>. The short version: the released encoder is a strong starting point, my code builds on it correctly, and adding up to 400k more document pages gave at most a small gain on FUNSD and none on CORD.</p>
@@ -85,5 +85,6 @@ python scripts/pretrain.py --corpus idl --idl_shards 0-26 --exclude_funsd_test \
 <hr />
 <p><em>Qiming Bao is an AI researcher in Auckland, New Zealand, working on LLM reasoning and model deployment. He received his PhD from the University of Auckland's Strong AI Lab and contributes to the PyTorch ONNX exporter, ONNX Runtime, ONNX Runtime GenAI and Microsoft PyRIT.</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

@@ -29,7 +29,7 @@ img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radiu
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 12 日 · <a href="layoutlmv3-continued-pretraining.html">English</a> / 中文</p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 12 日 · <a href="layoutlmv3-continued-pretraining.html">English</a> / 中文 · <a href="https://hits.sh/14h034160212.github.io/blog/layoutlmv3-continued-pretraining-zh/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/layoutlmv3-continued-pretraining-zh.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>复现 LayoutLMv3 预训练：继续预训练带来了什么、没带来什么</h1>
 <p>LayoutLMv3 用三个目标做预训练：掩码语言建模（MLM）、掩码图像建模（MIM）和词-图块对齐（WPA）。微软发布了微调代码和模型权重，但没有发布预训练代码，社区里一直有人在问（<a href="https://github.com/microsoft/unilm/issues/733">unilm#733</a>、<a href="https://github.com/microsoft/unilm/issues/1042">#1042</a>、<a href="https://github.com/microsoft/unilm/issues/1609">#1609</a> 等）。我在 Hugging Face <code>transformers</code> 之上写了一个小而带测试的复现：<a href="https://github.com/14H034160212/layoutlmv3-pretraining">14H034160212/layoutlmv3-pretraining</a>。它是根据论文独立实现的，不是微软的原始代码。</p>
 <p>这篇文章讲的是用它对 <code>microsoft/layoutlmv3-base</code> 和 <code>-large</code> 做<em>继续</em>预训练时学到的东西。简单说：已发布的编码器是一个很强的起点，我的代码正确地在它的基础上训练，而额外加入最多 40 万页文档，只在 FUNSD 上带来很小的提升，在 CORD 上没有提升。</p>
@@ -85,5 +85,6 @@ python scripts/pretrain.py --corpus idl --idl_shards 0-26 --exclude_funsd_test \
 <hr />
 <p><em>包启明，现居新西兰奥克兰的 AI 研究者，研究方向为大模型推理与模型部署。博士毕业于奥克兰大学 Strong AI Lab，参与 PyTorch ONNX 导出器、ONNX Runtime、ONNX Runtime GenAI 和 Microsoft PyRIT 等开源项目的贡献。</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

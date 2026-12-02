@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">包启明</a> · 博客 · 2026 年 12 月 1 日 · <a href="fp8-int8-diffusion-ampere.html">English</a> / 中文</p>
+<p class="meta"><a href="../index.html">包启明</a> · 博客 · 2026 年 12 月 1 日 · <a href="fp8-int8-diffusion-ampere.html">English</a> / 中文 · <a href="https://hits.sh/14h034160212.github.io/blog/fp8-int8-diffusion-ampere-zh/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/fp8-int8-diffusion-ampere-zh.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>在 A100 上，FP8 省一半显存却让扩散模型变慢，Int8 不会</h1>
 <p>扩散模型显存不够时，大家首先想到 FP8：权重只占 BF16 的一半。在 A100 上它确实省了显存，但反而变慢了。我在一张 A100-SXM4-80GB 上，用两个图像模型把 <a href="https://github.com/vllm-project/vllm-omni">vLLM-Omni</a> 的各种量化方式都测了一遍，结果在这张卡上 Int8 才是更好的选择。</p>
 
@@ -65,5 +65,6 @@ pre code { padding: 0; }
 <p>只有两个模型、一张显卡，画质检查只用了一个提示词。换分辨率、步数或显卡，比例会不一样；在有 FP8 张量核心的显卡上，FP8 才是更快的方式。</p>
 <p><em>我用 Claude（Anthropic）跑了这些测量并起草了本文，数字我对照日志核对过。</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

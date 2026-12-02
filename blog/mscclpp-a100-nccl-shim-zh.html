@@ -26,7 +26,7 @@ code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-size:
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · 博客 · 2026 年 12 月 2 日 · <a href="mscclpp-a100-nccl-shim.html">English</a> / 中文</p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · 博客 · 2026 年 12 月 2 日 · <a href="mscclpp-a100-nccl-shim.html">English</a> / 中文 · <a href="https://hits.sh/14h034160212.github.io/blog/mscclpp-a100-nccl-shim-zh/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/mscclpp-a100-nccl-shim-zh.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>在 A100 上深挖 MSCCL++ 两天：allgather 快 5 倍、allreduce 快 2.4 倍，还有一个只在 SM 少于 128 个时出现的死锁</h1>
 <p><a href="https://github.com/microsoft/mscclpp">MSCCL++</a> 是微软的 GPU 通信库。它有一种用法是直接替代 NCCL：预加载 <code>libmscclpp_nccl.so</code> 之后，所有 <code>ncclAllReduce</code>、<code>ncclAllGather</code> 都会交给 MSCCL++ 的算法处理，真正的 NCCL 作为回退。它的大部分调优是针对 H100 和 Blackwell 做的。我在两张用 NVLink 连接的 A100-SXM4-80GB 上运行它，用 NVIDIA 的 nccl-tests 和 NCCL 2.29 对比，把每一个看起来不对劲的数字都追到底，最后提交了 7 个 PR，写作时都还在审查中。</p>
 
@@ -93,5 +93,6 @@ code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-size:
 <p>以上全部是 2 个 rank、一对用 NVLink 连接的 A100 上测的。换成 4 或 8 个 rank，门槛可能会变；只走 PCIe 的 GPU 没有测过。缓冲区不是 16 字节对齐时的 allreduce，对这些原生算法来说仍是一个开放问题（main 在 1 MB 以内本来就会失败），我已经问了维护者希望怎么处理。写作时 7 个 PR 都还在审查中。</p>
 <p><em>我用 Claude（Anthropic）协助排查问题、编写补丁和起草本文，测量数据由我自己运行和核对。</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

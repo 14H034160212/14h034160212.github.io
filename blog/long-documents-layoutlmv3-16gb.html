@@ -30,7 +30,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 13 November 2026, updated 15 November 2026 · English / <a href="long-documents-layoutlmv3-16gb-zh.html">中文</a></p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 13 November 2026, updated 15 November 2026 · English / <a href="long-documents-layoutlmv3-16gb-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/long-documents-layoutlmv3-16gb/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/long-documents-layoutlmv3-16gb.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Long documents with LayoutLMv3 on a 16 GB GPU, without pre-training</h1>
 <p>LayoutLMv3 and ERNIE-Layout read at most 512 text tokens. A page of an order form or an invoice with many line items is often longer, and everything after token 512 is never seen. On the three real datasets below, cutting pages at 512 tokens hides 41% to 58% of the words the model has to label.</p>
 <p><strong>In short:</strong> letting the models read the whole page, with no extra pre-training, gives 20 to 33 more F1 points on all three datasets. It runs on a 16 GB GPU: inference at 2048 tokens needs 0.80 GB, against 0.69 GB at 512.</p>
@@ -95,5 +95,6 @@ pre code { padding: 0; }
 <hr />
 <p><em>Qiming Bao is an AI researcher in Auckland, New Zealand, working on LLM reasoning and model deployment. He received his PhD from the University of Auckland's Strong AI Lab and contributes to the PyTorch ONNX exporter, ONNX Runtime, ONNX Runtime GenAI and Microsoft PyRIT.</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

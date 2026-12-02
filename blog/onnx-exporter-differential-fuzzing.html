@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 11 November 2026 · English / <a href="onnx-exporter-differential-fuzzing-zh.html">中文</a></p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 11 November 2026 · English / <a href="onnx-exporter-differential-fuzzing-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/onnx-exporter-differential-fuzzing/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/onnx-exporter-differential-fuzzing.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Finding ONNX exporter bugs with differential testing: what worked and what fooled me</h1>
 <p class="meta"><em>Update, 18 November 2026: the microsoft/onnxscript repository has returned 404 since 17 November 2026, so the links to it in this post don't work for now.</em></p>
 <p>The PyTorch ONNX exporter translates each ATen op through a function in onnxscript's torchlib. Those functions have unit tests, but the tests mostly feed ordinary random floats. I wanted to know what happens at the edges: NaN, infinity, signed zero, integer and boolean inputs, float16. So I wrote a small differential test that runs each op in PyTorch eager mode and through <code>torch.onnx.export(dynamo=True)</code> plus ONNX Runtime, and compares the two.</p>
@@ -51,10 +51,10 @@ compare(actual, expected)            # shape, dtype, values
 <table>
 <thead><tr><th>Finding</th><th>Effect</th><th>Status</th></tr></thead>
 <tbody>
-<tr><td><code>ceil</code>, <code>floor</code>, <code>round</code>, <code>trunc</code>, <code>isnan</code>, <code>isfinite</code> on integer inputs</td><td>Invalid ONNX model</td><td>My fix: <a href="https://github.com/microsoft/onnxscript/pull/3178">onnxscript#3178</a></td></tr>
-<tr><td><code>max(x, dim)</code> and <code>min(x, dim)</code> on bool</td><td>Invalid ONNX model</td><td>My fix: <a href="https://github.com/microsoft/onnxscript/pull/3179">onnxscript#3179</a></td></tr>
-<tr><td><code>heaviside(NaN, v)</code></td><td>Returns 1; PyTorch returns 0</td><td>My fix: <a href="https://github.com/microsoft/onnxscript/pull/3180">onnxscript#3180</a></td></tr>
-<tr><td><code>softmax</code>/<code>log_softmax</code> with <code>dtype=</code></td><td>Casts the output instead of the input: zeros or an invalid model for integer input</td><td>My fix: <a href="https://github.com/microsoft/onnxscript/pull/3196">onnxscript#3196</a></td></tr>
+<tr><td><code>ceil</code>, <code>floor</code>, <code>round</code>, <code>trunc</code>, <code>isnan</code>, <code>isfinite</code> on integer inputs</td><td>Invalid ONNX model</td><td>My fix: onnxscript#3178</td></tr>
+<tr><td><code>max(x, dim)</code> and <code>min(x, dim)</code> on bool</td><td>Invalid ONNX model</td><td>My fix: onnxscript#3179</td></tr>
+<tr><td><code>heaviside(NaN, v)</code></td><td>Returns 1; PyTorch returns 0</td><td>My fix: onnxscript#3180</td></tr>
+<tr><td><code>softmax</code>/<code>log_softmax</code> with <code>dtype=</code></td><td>Casts the output instead of the input: zeros or an invalid model for integer input</td><td>My fix: onnxscript#3196</td></tr>
 <tr><td><code>atan2</code> with signed zeros, infinities and NaN</td><td>Wrong angles</td><td>Already being fixed in onnxscript#3152</td></tr>
 <tr><td><code>cross_entropy(label_smoothing=...)</code></td><td>Wrong loss</td><td>Already being fixed in onnxscript#3069</td></tr>
 <tr><td><code>scatter_reduce(reduce="mean")</code></td><td>Overwrites instead of averaging</td><td>Already being fixed in onnxscript#3094</td></tr>
@@ -82,5 +82,6 @@ compare(actual, expected)            # shape, dtype, values
 <hr />
 <p><em>Qiming Bao is an AI researcher in Auckland, New Zealand, working on LLM reasoning and model deployment. He received his PhD from the University of Auckland's Strong AI Lab and contributes to the PyTorch ONNX exporter, ONNX Runtime GenAI and Microsoft PyRIT.</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

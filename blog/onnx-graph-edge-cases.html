@@ -28,20 +28,20 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 12 November 2026 · English / <a href="onnx-graph-edge-cases-zh.html">中文</a></p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 12 November 2026 · English / <a href="onnx-graph-edge-cases-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/onnx-graph-edge-cases/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/onnx-graph-edge-cases.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Three ONNX graph details that tools get wrong</h1>
 <p class="meta"><em>Update, 18 November 2026: the microsoft/onnxruntime and microsoft/onnxscript repositories have returned 404 since 17 November 2026, so the links to them in this post don't work for now.</em></p>
 <p>This week I fixed three bugs in ONNX tooling: two in ONNX Runtime's graph optimizer and one in my own exporter code. None of them crashed anything. A model ran a little slower than it should, or a test failed only in CI. All three come from small details of the ONNX format that are easy to miss when you write a graph pass or an exporter.</p>
 
 <h2>1. An empty optional input is not the same as an omitted one</h2>
 <p>ONNX lets you skip an optional input in two ways. You can leave it off the end of the input list, <code>Conv(x, w)</code>, or you can write it as an empty name, <code>Conv(x, w, "")</code>. Both mean "no bias", and both are valid.</p>
-<p>ONNX Runtime's Conv+BatchNormalization, Conv+Add and Conv+Mul fusions checked for a bias with <code>InputDefs().size() == 3</code>. With <code>""</code> the Conv has three input defs, so the fusion took the "has bias" path. It then asked whether the bias was a constant, got "no" for the empty input, and skipped the fusion at every optimization level (<a href="https://github.com/microsoft/onnxruntime/issues/34139">microsoft/onnxruntime#34139</a>). Treating it as "no bias" isn't enough either. The no-bias path appended the new bias with a helper that only adds an input at the end of the list, and slot 2 was already taken by <code>""</code>.</p>
-<p>The fix (<a href="https://github.com/microsoft/onnxruntime/pull/34141">microsoft/onnxruntime#34141</a>) checks <code>InputDefs()[2]-&gt;Exists()</code> as well and sets the new bias with a helper that fills an empty slot or an omitted one.</p>
+<p>ONNX Runtime's Conv+BatchNormalization, Conv+Add and Conv+Mul fusions checked for a bias with <code>InputDefs().size() == 3</code>. With <code>""</code> the Conv has three input defs, so the fusion took the "has bias" path. It then asked whether the bias was a constant, got "no" for the empty input, and skipped the fusion at every optimization level (microsoft/onnxruntime#34139). Treating it as "no bias" isn't enough either. The no-bias path appended the new bias with a helper that only adds an input at the end of the list, and slot 2 was already taken by <code>""</code>.</p>
+<p>The fix (microsoft/onnxruntime#34141) checks <code>InputDefs()[2]-&gt;Exists()</code> as well and sets the new bias with a helper that fills an empty slot or an omitted one.</p>
 <p><strong>Rule for graph passes:</strong> an optional input is present only if the slot exists <em>and</em> has a non-empty name. Counting inputs is not enough.</p>
 
 <h2>2. A sliced Shape only needs the dims it selects</h2>
 <p>Since opset 15, <code>Shape</code> takes <code>start</code> and <code>end</code>, so <code>Shape(x, start=1)</code> returns every dim except the first. Exported models do this a lot, usually to keep a symbolic batch dim out of a <code>Reshape</code>.</p>
-<p>ONNX Runtime's constant folding collected the values of <em>all</em> dims first and gave up at the first symbolic one, before it applied the slice. For <code>x: [N, 3]</code>, <code>Shape(x, start=1, end=2)</code> is always <code>[3]</code>, but it was not folded because of <code>N</code> (<a href="https://github.com/microsoft/onnxruntime/issues/34140">microsoft/onnxruntime#34140</a>). The fix (<a href="https://github.com/microsoft/onnxruntime/pull/34142">microsoft/onnxruntime#34142</a>) clamps <code>start</code>/<code>end</code> against the rank first and only requires the selected dims to be known:</p>
+<p>ONNX Runtime's constant folding collected the values of <em>all</em> dims first and gave up at the first symbolic one, before it applied the slice. For <code>x: [N, 3]</code>, <code>Shape(x, start=1, end=2)</code> is always <code>[3]</code>, but it was not folded because of <code>N</code> (microsoft/onnxruntime#34140). The fix (microsoft/onnxruntime#34142) clamps <code>start</code>/<code>end</code> against the rank first and only requires the selected dims to be known:</p>
 <table>
 <thead><tr><th>Input <code>[N, 3, 4, M]</code>, start, end</th><th>Before</th><th>After</th></tr></thead>
 <tbody>
@@ -53,7 +53,7 @@ pre code { padding: 0; }
 <p><strong>Rule for graph passes:</strong> apply an op's own attributes before you decide that its input is "not static enough".</p>
 
 <h2>3. onnx before 1.21 rejects <code>Constant(value_ints)</code> as Pad's pads</h2>
-<p>This one was my own bug. I wrote a torchlib implementation of <code>adaptive_avg_pool</code> for onnxscript (<a href="https://github.com/microsoft/onnxscript/pull/3201">microsoft/onnxscript#3201</a>), and it uses a <code>Pad</code> whose <code>pads</code> came from <code>op.Constant(value_ints=[...])</code>. All tests passed locally. In CI, almost every job failed with:</p>
+<p>This one was my own bug. I wrote a torchlib implementation of <code>adaptive_avg_pool</code> for onnxscript (microsoft/onnxscript#3201), and it uses a <code>Pad</code> whose <code>pads</code> came from <code>op.Constant(value_ints=[...])</code>. All tests passed locally. In CI, almost every job failed with:</p>
 <pre><code>[ShapeInferenceError] 'pads' input must be a 1D (shape: [2 * num_axes]) tensor of type int64</code></pre>
 <p>CI pins <code>onnx==1.18</code>, and I had onnx 1.23 locally. A minimal model with only a Pad shows the difference. The <code>pads</code> are the same six int64 values, built in two ways:</p>
 <table>
@@ -71,5 +71,6 @@ pre code { padding: 0; }
 <hr />
 <p><em>Qiming Bao is an AI researcher in Auckland, New Zealand, working on LLM reasoning and model deployment. He received his PhD from the University of Auckland's Strong AI Lab and contributes to the PyTorch ONNX exporter, ONNX Runtime, ONNX Runtime GenAI and Microsoft PyRIT.</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

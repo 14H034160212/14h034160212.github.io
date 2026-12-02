@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 17 日 · <a href="layoutlmv3-sdpa-transformers.html">English</a> / 中文</p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 17 日 · <a href="layoutlmv3-sdpa-transformers.html">English</a> / 中文 · <a href="https://hits.sh/14h034160212.github.io/blog/layoutlmv3-sdpa-transformers-zh/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/layoutlmv3-sdpa-transformers-zh.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Transformers 里的 LayoutLMv3 现在可以用 SDPA 了</h1>
 <p>到这周为止，Hugging Face Transformers 里的 LayoutLMv3 只有一个手写的 eager 注意力，而且每一层都要从头重建一遍相对位置偏置。我的 PR <a href="https://github.com/huggingface/transformers/pull/50688">huggingface/transformers#50688</a> 把它迁移到了库的注意力接口上，现在可以直接用 PyTorch 的 SDPA，也可以用 flex attention。这个 PR 同时关闭了一个提了很久的功能请求 <a href="https://github.com/huggingface/transformers/issues/35467">#35467</a>。PR 已于 2026 年 11 月 17 日合并，改动已经在 <code>main</code> 上，会随下一个版本发布。</p>
 <p>先看结果。用 <code>microsoft/layoutlmv3-base</code> 做 token 分类，A100，fp16 autocast：</p>
@@ -88,5 +88,6 @@ with torch.no_grad():
 
 <p>代码、测试和基准测试是我借助 AI 编程助手（Claude）完成的，结果由我本人核对。</p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

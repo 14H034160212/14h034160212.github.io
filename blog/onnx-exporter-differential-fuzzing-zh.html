@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 11 日 · <a href="onnx-exporter-differential-fuzzing.html">English</a> / 中文</p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 11 日 · <a href="onnx-exporter-differential-fuzzing.html">English</a> / 中文 · <a href="https://hits.sh/14h034160212.github.io/blog/onnx-exporter-differential-fuzzing-zh/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/onnx-exporter-differential-fuzzing-zh.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>用差分测试找 ONNX 导出器的 bug：哪些有效，哪些骗了我</h1>
 <p class="meta"><em>2026 年 11 月 18 日更新：microsoft/onnxscript 从 2026 年 11 月 17 日起无法访问（返回 404），本文中指向这些仓库的链接暂时打不开。</em></p>
 <p>PyTorch 的 ONNX 导出器会把每个 ATen 算子交给 onnxscript 的 torchlib 里对应的函数来翻译。这些函数都有单元测试，但测试大多只喂普通的随机浮点数。我想知道在边界情况下会发生什么：NaN、无穷大、带符号的零、整数和布尔输入、float16。于是我写了一个小的差分测试，让每个算子分别在 PyTorch eager 模式下运行，以及经过 <code>torch.onnx.export(dynamo=True)</code> 再用 ONNX Runtime 运行，然后对比两边的结果。</p>
@@ -51,10 +51,10 @@ compare(actual, expected)            # 形状、dtype、数值
 <table>
 <thead><tr><th>问题</th><th>后果</th><th>状态</th></tr></thead>
 <tbody>
-<tr><td><code>ceil</code>、<code>floor</code>、<code>round</code>、<code>trunc</code>、<code>isnan</code>、<code>isfinite</code> 的整数输入</td><td>导出非法的 ONNX 模型</td><td>我的修复：<a href="https://github.com/microsoft/onnxscript/pull/3178">onnxscript#3178</a></td></tr>
-<tr><td>bool 输入的 <code>max(x, dim)</code> 和 <code>min(x, dim)</code></td><td>导出非法的 ONNX 模型</td><td>我的修复：<a href="https://github.com/microsoft/onnxscript/pull/3179">onnxscript#3179</a></td></tr>
-<tr><td><code>heaviside(NaN, v)</code></td><td>返回 1，PyTorch 返回 0</td><td>我的修复：<a href="https://github.com/microsoft/onnxscript/pull/3180">onnxscript#3180</a></td></tr>
-<tr><td>带 <code>dtype=</code> 的 <code>softmax</code>/<code>log_softmax</code></td><td>转换的是输出而不是输入：整数输入得到全 0 或非法模型</td><td>我的修复：<a href="https://github.com/microsoft/onnxscript/pull/3196">onnxscript#3196</a></td></tr>
+<tr><td><code>ceil</code>、<code>floor</code>、<code>round</code>、<code>trunc</code>、<code>isnan</code>、<code>isfinite</code> 的整数输入</td><td>导出非法的 ONNX 模型</td><td>我的修复：onnxscript#3178</td></tr>
+<tr><td>bool 输入的 <code>max(x, dim)</code> 和 <code>min(x, dim)</code></td><td>导出非法的 ONNX 模型</td><td>我的修复：onnxscript#3179</td></tr>
+<tr><td><code>heaviside(NaN, v)</code></td><td>返回 1，PyTorch 返回 0</td><td>我的修复：onnxscript#3180</td></tr>
+<tr><td>带 <code>dtype=</code> 的 <code>softmax</code>/<code>log_softmax</code></td><td>转换的是输出而不是输入：整数输入得到全 0 或非法模型</td><td>我的修复：onnxscript#3196</td></tr>
 <tr><td><code>atan2</code> 遇到带符号的零、无穷大和 NaN</td><td>角度算错</td><td>已有人在修：onnxscript#3152</td></tr>
 <tr><td><code>cross_entropy(label_smoothing=...)</code></td><td>损失算错</td><td>已有人在修：onnxscript#3069</td></tr>
 <tr><td><code>scatter_reduce(reduce="mean")</code></td><td>直接覆盖，没有求平均</td><td>已有人在修：onnxscript#3094</td></tr>
@@ -82,5 +82,6 @@ compare(actual, expected)            # 形状、dtype、数值
 <hr />
 <p><em>包启明，现居新西兰奥克兰的 AI 研究者，研究方向为大模型推理与模型部署。博士毕业于奥克兰大学 Strong AI Lab，参与 PyTorch ONNX 导出器、ONNX Runtime GenAI 和 Microsoft PyRIT 等开源项目的贡献。</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

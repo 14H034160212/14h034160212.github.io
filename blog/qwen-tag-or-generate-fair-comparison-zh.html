@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · 博客 · 2026 年 11 月 24 日 · <a href="qwen-tag-or-generate-fair-comparison.html">English</a> / 中文</p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · 博客 · 2026 年 11 月 24 日 · <a href="qwen-tag-or-generate-fair-comparison.html">English</a> / 中文 · <a href="https://hits.sh/14h034160212.github.io/blog/qwen-tag-or-generate-fair-comparison-zh/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/qwen-tag-or-generate-fair-comparison-zh.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>标注还是生成？在同一批文档上把两者都微调</h1>
 <p>在<a href="qwen-document-extraction-vllm-zh.html">之前一篇文章</a>里，微调过的 Qwen3.5 词级标注模型远远好于零样本的 JSON 生成。但那个比较混了两件事：标注对生成，以及训练过对没训练过。这次两者都在同样的 801 份文档上微调，在同样的 199 份文档上测试。结果是标注模型不再是最准的，但仍然快了约十倍；只把它最没把握的文档交给生成模型，可以兼得大部分好处。</p>
 <p>数据是公开的 <a href="https://huggingface.co/datasets/nanonets/nn-auto-bench-ds">nanonets/nn-auto-bench-ds</a>（发票、收据、银行流水、护照；MIT 许可），共 1000 份，按文档类型用固定随机种子分成 801 份训练、199 份测试。评分是被询问字段的字段级 F1。标注模型的标签来自把每个标准答案在数据集自带的 OCR 词里做归一化字符串匹配（95.5% 的值能找到，其余不标），得到 54 种字段名的词级 BIO 标签。所有实验都在一张和其他任务共享的 A100 上；精度差异都是按文档做的配对 bootstrap。</p>
@@ -92,5 +92,6 @@ pre code { padding: 0; }
 
 <p>我用了 AI 编程助手（Claude）帮助写代码、跑实验和起草本文，结果由我自己核对。</p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

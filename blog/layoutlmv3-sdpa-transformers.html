@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 17 November 2026 · English / <a href="layoutlmv3-sdpa-transformers-zh.html">中文</a></p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 17 November 2026 · English / <a href="layoutlmv3-sdpa-transformers-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/layoutlmv3-sdpa-transformers/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/layoutlmv3-sdpa-transformers.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>LayoutLMv3 now runs on SDPA in Transformers</h1>
 <p>Until this week, LayoutLMv3 in Hugging Face Transformers only had a hand-written eager attention, and every layer rebuilt its relative position biases from scratch. My PR <a href="https://github.com/huggingface/transformers/pull/50688">huggingface/transformers#50688</a> moved it to the library's attention interface, so it now runs on PyTorch's SDPA and on flex attention. The same PR closed the long-standing request for it, <a href="https://github.com/huggingface/transformers/issues/35467">#35467</a>. The PR was merged on 17 November 2026, so the change is on <code>main</code> and will ship in the next release.</p>
 <p>The short version, for token classification with <code>microsoft/layoutlmv3-base</code> on an A100 with fp16 autocast:</p>
@@ -88,5 +88,6 @@ with torch.no_grad():
 
 <p>I used an AI coding assistant (Claude) to help write the code, tests and benchmarks, and I checked the results myself.</p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

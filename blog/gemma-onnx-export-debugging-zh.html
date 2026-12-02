@@ -29,10 +29,10 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 11 日 · <a href="gemma-onnx-export-debugging.html">English</a> / 中文</p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 11 日 · <a href="gemma-onnx-export-debugging.html">English</a> / 中文 · <a href="https://hits.sh/14h034160212.github.io/blog/gemma-onnx-export-debugging-zh/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/gemma-onnx-export-debugging-zh.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>一个“乱码”报告背后的三个 bug：排查 Gemma 在 ONNX Runtime GenAI 中的导出问题</h1>
 <p class="meta"><em>2026 年 11 月 18 日更新：microsoft/onnxruntime-genai 从 2026 年 11 月 17 日起无法访问（返回 404），本文中指向这些仓库的链接暂时打不开。</em></p>
-<p>用 ONNX Runtime GenAI 的 model builder 导出 Gemma 3 4B 之后，问它一个波斯语问题，它回答的是空字符串；同一个 checkpoint 放在 transformers 里却回答得好好的。这个问题（<a href="https://github.com/microsoft/onnxruntime-genai/issues/2277">microsoft/onnxruntime-genai#2277</a>）从今年 7 月起一直没人解决。顺着它查下去，我在 builder 里找到了三个独立的 bug。比起具体的修复，找到它们的方法更值得分享。</p>
+<p>用 ONNX Runtime GenAI 的 model builder 导出 Gemma 3 4B 之后，问它一个波斯语问题，它回答的是空字符串；同一个 checkpoint 放在 transformers 里却回答得好好的。这个问题（microsoft/onnxruntime-genai#2277）从今年 7 月起一直没人解决。顺着它查下去，我在 builder 里找到了三个独立的 bug。比起具体的修复，找到它们的方法更值得分享。</p>
 <p>这篇文章讲三件事：怎么和 transformers 逐 token 对比；怎么用一个对照实验证明根因；以及怎么区分“真的有数值 bug”和“模型本身对数值敏感”。下文所有数字都来自 CPU 上的 fp32 构建和贪心解码。</p>
 
 <h2>测试方法：和 transformers 逐 token 对比</h2>
@@ -63,7 +63,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tr><td>修复后的 <code>main</code> builder</td><td style="text-align: right;">0.0008 – 0.0023</td><td>5/5</td></tr>
 </tbody>
 </table>
-<p>在 0.14.1 上只打这一行补丁，结果就和 <code>main</code> 完全一样，说明旧 builder 里没有别的因素在起作用。修复是 <a href="https://github.com/microsoft/onnxruntime-genai/pull/2884">#2884</a>：按层类型读取 <code>rope_parameters</code>，构建局部 cache 时不再带上全局缩放。我还用 4 个尺寸真实的 <code>config.json</code>，把 builder 生成的 RoPE cache 和 transformers 的 <code>Gemma3RotaryEmbedding</code> 逐个位置对比（1B 共 32768 个位置，其余各 131072 个），最大差值都是 0。</p>
+<p>在 0.14.1 上只打这一行补丁，结果就和 <code>main</code> 完全一样，说明旧 builder 里没有别的因素在起作用。修复是 #2884：按层类型读取 <code>rope_parameters</code>，构建局部 cache 时不再带上全局缩放。我还用 4 个尺寸真实的 <code>config.json</code>，把 builder 生成的 RoPE cache 和 transformers 的 <code>Gemma3RotaryEmbedding</code> 逐个位置对比（1B 共 32768 个位置，其余各 131072 个），最大差值都是 0。</p>
 
 <h2>Bug 2 和 3：文字是对的，但 logits 偏了 0.1</h2>
 <p>修好 Bug 1 之后，所有 Gemma 导出模型的贪心生成结果都和 transformers 一致了，但 logits 还是对不上。Gemma 2 2B 和 Gemma 3 1B 差了 0.04 到 0.24，Gemma 3 270M 最多差 0.44。而同一套流程里，Qwen3、Granite、LFM2 和 SmolLM2 的误差都在 0.0001 以内。</p>
@@ -104,10 +104,10 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tr><th>编号</th><th>内容</th><th>状态（2026 年 11 月 11 日）</th></tr>
 </thead>
 <tbody>
-<tr><td><a href="https://github.com/microsoft/onnxruntime-genai/pull/2884">#2884</a></td><td>Gemma 3 RoPE：支持 transformers 5 的参数格式，局部 cache 不再带缩放</td><td>已合并</td></tr>
-<tr><td><a href="https://github.com/microsoft/onnxruntime-genai/issues/2277">#2277</a></td><td>Gemma 3 4B 输出乱码</td><td>根因已由 #2884 修复，验证结果已发布</td></tr>
-<tr><td><a href="https://github.com/microsoft/onnxruntime-genai/pull/2939">#2939</a></td><td>Gemma RMSNorm 偏移改在 fp32 下计算，嵌入缩放用精确值</td><td>审查中</td></tr>
-<tr><td><a href="https://github.com/microsoft/onnxruntime-genai/issues/2938">#2938</a></td><td>SmolLM3 导出崩溃（用同一套对比流程发现）</td><td>已报告</td></tr>
+<tr><td>#2884</td><td>Gemma 3 RoPE：支持 transformers 5 的参数格式，局部 cache 不再带缩放</td><td>已合并</td></tr>
+<tr><td>#2277</td><td>Gemma 3 4B 输出乱码</td><td>根因已由 #2884 修复，验证结果已发布</td></tr>
+<tr><td>#2939</td><td>Gemma RMSNorm 偏移改在 fp32 下计算，嵌入缩放用精确值</td><td>审查中</td></tr>
+<tr><td>#2938</td><td>SmolLM3 导出崩溃（用同一套对比流程发现）</td><td>已报告</td></tr>
 </tbody>
 </table>
 <p>这套对比流程用不到一百行 Python，只依赖 transformers 和 onnxruntime-genai。如果你在维护某个模型家族的导出流程，用同样的五条提示词和 transformers 对比一下，是成本很低的第一道检查。</p>
@@ -115,5 +115,6 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <hr />
 <p><em>包启明，现居新西兰奥克兰的 AI 研究者，研究方向为大模型推理与模型部署。博士毕业于奥克兰大学 Strong AI Lab，参与 PyTorch ONNX 导出器、ONNX Runtime GenAI 和 Microsoft PyRIT 等开源项目的贡献。</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

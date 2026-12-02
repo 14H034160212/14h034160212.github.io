@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 19 日 · <a href="qwen-document-extraction-vllm.html">English</a> / 中文</p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 19 日 · <a href="qwen-document-extraction-vllm.html">English</a> / 中文 · <a href="https://hits.sh/14h034160212.github.io/blog/qwen-document-extraction-vllm-zh/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/qwen-document-extraction-vllm-zh.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>用 vLLM 部署 Qwen3.5 做文档抽取：分类，而不是生成</h1>
 <p>ERNIE-Layout、LayoutLMv3 这类版面模型又小又快：在 A100 上，ERNIE-Layout 给一页发票打标签只要约 7.5 ms。Qwen3.5 这类视觉语言模型读文档的能力强得多，但通常是生成式用法：你问字段，它写出 JSON。我想知道在关键信息抽取上，Qwen3.5 能离 ERNIE-Layout 的速度多近，需要怎么做。</p>
 <p>所有实验都用公开的 <a href="https://github.com/IndicoDataSolutions/RealKIE">RealKIE</a> FCC 发票数据（CC BY-NC 4.0）：11 个字段（其中 5 个是明细行字段），368 个测试页，用 seqeval 对每个词算实体 F1。速度是在一张与其他任务共用的 A100 上测的，请求由 vLLM 批处理。</p>
@@ -107,5 +107,6 @@ probs = out[0].outputs.data          # (token 数, 标签数)</code></pre>
 
 <p>代码编写、实验运行和本文初稿借助了 AI 编程助手（Claude），结果由我本人核对。</p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

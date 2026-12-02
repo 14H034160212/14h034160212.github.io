@@ -28,20 +28,20 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 12 日 · <a href="onnx-graph-edge-cases.html">English</a> / 中文</p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2026 年 11 月 12 日 · <a href="onnx-graph-edge-cases.html">English</a> / 中文 · <a href="https://hits.sh/14h034160212.github.io/blog/onnx-graph-edge-cases-zh/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/onnx-graph-edge-cases-zh.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>ONNX 图里三个容易被工具忽略的细节</h1>
 <p class="meta"><em>2026 年 11 月 18 日更新：microsoft/onnxruntime 和 microsoft/onnxscript 从 2026 年 11 月 17 日起无法访问（返回 404），本文中指向这些仓库的链接暂时打不开。</em></p>
 <p>这周我修了 ONNX 工具链里的三个 bug：两个在 ONNX Runtime 的图优化器里，一个在我自己写的导出代码里。它们都没有让程序崩溃，只是让模型跑得比应有的慢一点，或者让测试只在 CI 上失败。三个问题都来自 ONNX 格式里一些很小、写图优化或导出器时容易忽略的细节。</p>
 
 <h2>1. 空名字的可选输入，不等于省略的输入</h2>
 <p>ONNX 里省略一个可选输入有两种写法：直接不写在输入列表末尾，<code>Conv(x, w)</code>；或者写成空名字，<code>Conv(x, w, "")</code>。两种都表示"没有 bias"，也都是合法的。</p>
-<p>ONNX Runtime 的 Conv+BatchNormalization、Conv+Add 和 Conv+Mul 融合用 <code>InputDefs().size() == 3</code> 判断有没有 bias。写成 <code>""</code> 时 Conv 有三个输入，于是走了"有 bias"的分支；接着检查 bias 是不是常量，空输入当然不是，融合就在所有优化级别下都被跳过了（<a href="https://github.com/microsoft/onnxruntime/issues/34139">microsoft/onnxruntime#34139</a>）。只把它当成"没有 bias"还不够：没有 bias 的分支用的辅助函数只能往输入列表末尾追加新 bias，而第 3 个位置已经被 <code>""</code> 占了。</p>
-<p>修复（<a href="https://github.com/microsoft/onnxruntime/pull/34141">microsoft/onnxruntime#34141</a>）同时检查 <code>InputDefs()[2]-&gt;Exists()</code>，并改用一个能填充空位置、也能处理省略情况的辅助函数来设置新的 bias。</p>
+<p>ONNX Runtime 的 Conv+BatchNormalization、Conv+Add 和 Conv+Mul 融合用 <code>InputDefs().size() == 3</code> 判断有没有 bias。写成 <code>""</code> 时 Conv 有三个输入，于是走了"有 bias"的分支；接着检查 bias 是不是常量，空输入当然不是，融合就在所有优化级别下都被跳过了（microsoft/onnxruntime#34139）。只把它当成"没有 bias"还不够：没有 bias 的分支用的辅助函数只能往输入列表末尾追加新 bias，而第 3 个位置已经被 <code>""</code> 占了。</p>
+<p>修复（microsoft/onnxruntime#34141）同时检查 <code>InputDefs()[2]-&gt;Exists()</code>，并改用一个能填充空位置、也能处理省略情况的辅助函数来设置新的 bias。</p>
 <p><strong>写图优化的规则</strong>：可选输入只有在位置存在<em>并且</em>名字非空时才算存在，只数输入个数是不够的。</p>
 
 <h2>2. 带切片的 Shape 只需要选中的维度已知</h2>
 <p>从 opset 15 开始，<code>Shape</code> 支持 <code>start</code> 和 <code>end</code>，比如 <code>Shape(x, start=1)</code> 返回除第一维以外的所有维度。导出的模型里经常这样用，通常是为了让符号化的 batch 维不进入 <code>Reshape</code>。</p>
-<p>ONNX Runtime 的常量折叠先收集<em>所有</em>维度的值，遇到第一个符号维度就放弃，然后才应用切片。对于 <code>x: [N, 3]</code>，<code>Shape(x, start=1, end=2)</code> 永远是 <code>[3]</code>，却因为 <code>N</code> 没有被折叠（<a href="https://github.com/microsoft/onnxruntime/issues/34140">microsoft/onnxruntime#34140</a>）。修复（<a href="https://github.com/microsoft/onnxruntime/pull/34142">microsoft/onnxruntime#34142</a>）先按秩对 <code>start</code>/<code>end</code> 做截断，再只要求选中的维度已知：</p>
+<p>ONNX Runtime 的常量折叠先收集<em>所有</em>维度的值，遇到第一个符号维度就放弃，然后才应用切片。对于 <code>x: [N, 3]</code>，<code>Shape(x, start=1, end=2)</code> 永远是 <code>[3]</code>，却因为 <code>N</code> 没有被折叠（microsoft/onnxruntime#34140）。修复（microsoft/onnxruntime#34142）先按秩对 <code>start</code>/<code>end</code> 做截断，再只要求选中的维度已知：</p>
 <table>
 <thead><tr><th>输入 <code>[N, 3, 4, M]</code>，start, end</th><th>修复前</th><th>修复后</th></tr></thead>
 <tbody>
@@ -53,7 +53,7 @@ pre code { padding: 0; }
 <p><strong>写图优化的规则</strong>：先应用算子自己的属性，再判断它的输入"是不是不够静态"。</p>
 
 <h2>3. onnx 1.21 之前不接受用 <code>Constant(value_ints)</code> 作为 Pad 的 pads</h2>
-<p>这个是我自己的 bug。我给 onnxscript 写了一个 <code>adaptive_avg_pool</code> 的 torchlib 实现（<a href="https://github.com/microsoft/onnxscript/pull/3201">microsoft/onnxscript#3201</a>），里面有一个 <code>Pad</code>，它的 <code>pads</code> 来自 <code>op.Constant(value_ints=[...])</code>。本地测试全部通过，CI 上几乎所有任务都失败了：</p>
+<p>这个是我自己的 bug。我给 onnxscript 写了一个 <code>adaptive_avg_pool</code> 的 torchlib 实现（microsoft/onnxscript#3201），里面有一个 <code>Pad</code>，它的 <code>pads</code> 来自 <code>op.Constant(value_ints=[...])</code>。本地测试全部通过，CI 上几乎所有任务都失败了：</p>
 <pre><code>[ShapeInferenceError] 'pads' input must be a 1D (shape: [2 * num_axes]) tensor of type int64</code></pre>
 <p>CI 固定使用 <code>onnx==1.18</code>，而我本地是 onnx 1.23。用一个只包含 Pad 的最小模型就能看出区别，<code>pads</code> 是同样的六个 int64 值，只是构造方式不同：</p>
 <table>
@@ -71,5 +71,6 @@ pre code { padding: 0; }
 <hr />
 <p><em>包启明，现居新西兰奥克兰的 AI 研究者，研究方向为大模型推理与模型部署。博士毕业于奥克兰大学 Strong AI Lab，参与 PyTorch ONNX 导出器、ONNX Runtime、ONNX Runtime GenAI 和 Microsoft PyRIT 等开源项目的贡献。</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

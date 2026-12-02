@@ -27,7 +27,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 4 November 2026</p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 4 November 2026 · <a href="https://hits.sh/14h034160212.github.io/blog/phi4-mini-reasoning-logical-reasoning/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/phi4-mini-reasoning-logical-reasoning.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Where does a 3.8B reasoning model break? Testing Phi-4-mini-reasoning on deduction and abduction</h1>
 <p>Small reasoning models are usually judged on math benchmarks. I wanted to know how Microsoft's <strong>Phi-4-mini-reasoning</strong> (3.8B parameters) handles plain <em>logical</em> reasoning: following rules to a conclusion (deduction), and working backwards from an observation to its cause (abduction). I also wanted to see how it compares with its non-reasoning sibling, <strong>Phi-4-mini-instruct</strong>.</p>
 <p>Short version: the reasoning model is far better at abduction (+24 points). On deduction, it is near chance as soon as the rules contain negation. And the length of its thinking turns out to be a useful warning sign.</p>
@@ -125,5 +125,6 @@ python reasoning_eval.py --model phi-4-mini-reasoning --base-url http://localhos
 <hr />
 <p><em>Qiming Bao is an AI Research Scientist at Xtracta in Auckland, working on LLM reasoning, multimodal document AI and agentic systems. He received his PhD from the University of Auckland's Strong AI Lab, where PARARULE-Plus and AbductionRules were built, and is a co-author of the frontier benchmarks <a href="https://arxiv.org/abs/2501.14249">Humanity's Last Exam</a> and <a href="https://arxiv.org/abs/2606.05405">Agents' Last Exam</a>.</em></p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

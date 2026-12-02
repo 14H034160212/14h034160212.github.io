@@ -28,7 +28,7 @@ pre code { padding: 0; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 19 November 2026 · English / <a href="table-headers-long-documents-zh.html">中文</a></p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 19 November 2026 · English / <a href="table-headers-long-documents-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/table-headers-long-documents/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/table-headers-long-documents.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Do layout models need the table header? A negative result</h1>
 <p>In <a href="long-documents-layoutlmv3-16gb.html">Long documents with LayoutLMv3 on a 16 GB GPU</a>, one of the baselines splits each page into 512-token windows. A window that starts in the middle of a line-item table cannot see the table's header. Neither can a continuation page where the header is not printed again. It seems obvious that this should hurt: how does the model know a column is the rate and not the number of spots, if it never sees the word "Rate"?</p>
 <p>I tested it on RealKIE FCC invoices (TV ad invoices with long line-item tables) with LayoutLMv3 and ERNIE-Layout. The short answer: <strong>the models learned to find the header reliably, and giving them the header did not help.</strong> Without any header, they already get about 86 line-item F1 on headerless chunks.</p>
@@ -75,5 +75,6 @@ pre code { padding: 0; }
 
 <p>I used an AI coding assistant (Claude) to help write the code, label the header rows and run the experiments, and I checked the results myself.</p>
 </main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>
