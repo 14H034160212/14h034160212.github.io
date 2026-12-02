@@ -2016,7 +2016,7 @@ slab(8.85,13.6,9.4,20.6,0,.04,M(0x2a221d),false); flowerBed(8.9,13.7,9.35,20.5,.
 slab(9.5,24.65,23.5,25.3,0,.04,M(0x2a221d),false); flowerBed(9.6,24.7,23.4,25.25,.04,12);
 [[12,26.3],[15.5,26.5],[19,26.2],[22.3,26.4]].forEach(([x,z])=>tree(x,z,2.4,1.1,0xe9a9c6));
 shrub(9.2,21.6,.5); shrub(9.0,23.0,.45,0x5c8a44);
-// Carport — two parked cars (photo 32)
+// Carport — car model kept for reference but not placed (family preferred an empty carport)
 function car(x,z,c,rot=0){ const g = grp(x,z,rot);
   const RB = (w,h,d,r,mat,px,py,pz)=>{ const m = new THREE.Mesh(THREE.RoundedBoxGeometry ? new THREE.RoundedBoxGeometry(w,h,d,4,r) : new THREE.BoxGeometry(w,h,d), mat); m.position.set(px,py+h/2,pz); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
   const paint = fm(c,{metalness:.6,roughness:.28}), glass = fm(0x18222b,{metalness:.3,roughness:.08});
@@ -2028,7 +2028,7 @@ function car(x,z,c,rot=0){ const g = grp(x,z,rot);
   RB(1.6,.12,.06,.03,fm(0x2a2d30),0,.24,1.87);        // rear bumper strip
   [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{ const w = new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.22,24),fm(0x151515)); w.rotation.z = Math.PI/2; w.position.set(a*.78,.31,b*1.22); w.castShadow = true; g.add(w);
     const rim = new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.23,16),fm(0xb8bcc0,{metalness:.8,roughness:.3})); rim.rotation.z = Math.PI/2; rim.position.copy(w.position); g.add(rim); }); }
-car(.9,15.4,0xc6c9cc,Math.PI/2); car(.9,17.69,0xa9adb2,Math.PI/2);
+// no cars in the carport (family preference)
 
 /* door architraves and soft contact shadows */
 { ADD = fullG; const tr = mats.frame;
