@@ -1953,10 +1953,11 @@ sofa(grp(.12,2.0));
   [-.38,.38].forEach(z=>bx(g,-.82,.62,z,.32,.14,.6,0xf3f4f6)); bx(g,-.72,.6,0,.25,.25,.3,0x7ea2a0); ball(g,-.55,.78,.2,.09,0x3d6fc0); ball(g,-.55,.9,.2,.07,0x3d6fc0); [-1,1].forEach(s2=>ball(g,-.55,.95,.2+s2*.08,.04,0x3d6fc0,1.6)); }   // blue plush toy
 [2.55].forEach(z=>{ const g = grp(9.08,z); bx(g,0,0,0,.4,.55,.4,C.white); bx(g,-.2,.3,0,.01,.12,.3,C.oak); cyl(g,0,.55,0,.06,.25,C.white,null,.1); { const f = bx(g,-.05,.55,-.12,.02,.13,.17,0xf2f2f2); f.rotation.z = -.15; bx(g,-.062,.57,-.12,.005,.09,.13,0xd9b9a0); } bx(g,0,.08,0,.36,.02,.36,C.oak); bx(g,.02,.1,0,.22,.12,.28,0xe9e1d0); });
 { const g = grp(6.32,1.35); bx(g,0,0,0,.45,1.1,.8,C.teal); [.12,.31,.5,.69,.88].forEach(y=>{ bx(g,.226,y,0,.01,.16,.72,0x187075); [-.2,.2].forEach(z=>cyl(g,.24,y+.06,z,.018,.02,0xc9a640,{metalness:.8})); }); bx(g,0,1.1,0,.2,.04,.3,C.black); bx(g,0,1.14,0,.04,.5,.85,C.black); }
-slab(7.02,3.02,9.22,3.63,0,FH,mats.wall,false);                                  // built-in wardrobe: wall brought forward, one flush door
-{ const sm = M(0x8c8c8e); slab(7.38,3.012,7.386,3.02,.02,2.1,sm,false); slab(8.114,3.012,8.12,3.02,.02,2.1,sm,false); slab(7.38,3.012,8.12,3.02,2.114,.006,sm,false);
-  slab(7.45,2.998,7.47,3.016,.93,.4,M(0x111111),false); }
-{ const g = grp(8.7,2.99,Math.PI); bx(g,0,0,0,.5,1.65,.04,C.black); bx(g,0,.04,.022,.44,1.57,.01,0xe3ecf0,{metalness:.55,roughness:.04}); }
+{ const sm = M(0x8c8c8e);                                                          // built-in wardrobe flush with the wall face (z 3.625): one door, no box standing out
+  slab(7.386,3.604,8.114,3.62,.02,2.094,M(0xededeb),false);
+  slab(7.38,3.6,7.386,3.62,.02,2.1,sm,false); slab(8.114,3.6,8.12,3.62,.02,2.1,sm,false); slab(7.38,3.6,8.12,3.62,2.114,.006,sm,false);
+  slab(7.45,3.584,7.47,3.604,.93,.4,M(0x111111),false); }
+{ const g = grp(8.7,3.585,Math.PI); bx(g,0,0,0,.5,1.65,.04,C.black); bx(g,0,.04,.022,.44,1.57,.01,0xe3ecf0,{metalness:.55,roughness:.04}); }
 // Bathroom — frameless glass shower, timber vanity with backlit mirror, toilet, top-loader washer (photo 24)
 { const g = grp(0,0);
   bx(g,8.85,0,4.25,.85,.04,1.0,0xdfe6e8);
