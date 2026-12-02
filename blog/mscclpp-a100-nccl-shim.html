@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two days inside MSCCL++ on an A100: 5x allgather, 2.4x allreduce, and a deadlock that needs fewer than 128 SMs | Qiming Bao</title>
+<meta name="description" content="Running Microsoft's MSCCL++ as a drop-in NCCL replacement on two A100s: a per-call handle exchange that made small allgathers 7x slower than NCCL, native allreduce algorithms that were never selected on GPUs without NVLS, a grid-barrier deadlock that only appears on GPUs with fewer than 128 SMs, a context leak, and four ways to get silently wrong results.">
+<link rel="canonical" href="https://14h034160212.github.io/blog/mscclpp-a100-nccl-shim.html">
+<link rel="alternate" hreflang="en" href="https://14h034160212.github.io/blog/mscclpp-a100-nccl-shim.html">
+<link rel="alternate" hreflang="zh-CN" href="https://14h034160212.github.io/blog/mscclpp-a100-nccl-shim-zh.html">
+<link rel="icon" type="image/jpeg" href="../qiming.jpg">
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --code:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --code:#161b22; --line:#3d444d; --link:#4493f8; } }
+body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; color:var(--fg); background:var(--bg); margin:0; line-height:1.65; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.9rem; line-height:1.25; margin: 0.4em 0 0.2em; }
+h2 { margin-top: 2em; border-bottom:1px solid var(--line); padding-bottom:.2em; }
+a { color: var(--link); }
+.meta { color: var(--muted); font-size: .92rem; }
+table { border-collapse: collapse; margin: 1em 0; display:block; overflow-x:auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; }
+th { background: var(--code); }
+pre { background: var(--code); padding: 12px; overflow-x: auto; border-radius: 6px; }
+code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-size: .92em; }
+pre code { padding: 0; }
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 2 December 2026 · English / <a href="mscclpp-a100-nccl-shim-zh.html">中文</a></p>
+<h1>Two days inside MSCCL++ on an A100: 5x allgather, 2.4x allreduce, and a deadlock that needs fewer than 128 SMs</h1>
+<p><a href="https://github.com/microsoft/mscclpp">MSCCL++</a> is Microsoft's GPU communication library. One way to use it is as a drop-in NCCL replacement: preload <code>libmscclpp_nccl.so</code> and every <code>ncclAllReduce</code> or <code>ncclAllGather</code> goes to MSCCL++ algorithms, with real NCCL as the fallback. Most of its tuning targets H100 and Blackwell. I ran it on two A100-SXM4-80GB GPUs connected by NVLink, compared it with NCCL 2.29 using NVIDIA's nccl-tests, and followed every number that looked wrong. That produced seven pull requests, all in review at the time of writing.</p>
+
+<h2>Results</h2>
+<table>
+<thead><tr><th>change</th><th>before</th><th>after</th><th>PR</th></tr></thead>
+<tbody>
+<tr><td>allgather, 1 MB total, no CUDA graph</td><td>143 µs (NCCL: 20 µs)</td><td><strong>27 µs</strong></td><td><a href="https://github.com/microsoft/mscclpp/pull/990">#990</a></td></tr>
+<tr><td>allreduce, 2 MB, CUDA graph</td><td>50 µs (NCCL: 45 µs)</td><td><strong>19 µs</strong></td><td><a href="https://github.com/microsoft/mscclpp/pull/993">#993</a></td></tr>
+<tr><td>allreduce, 16 MB, CUDA graph</td><td>127 µs (NCCL: 124 µs)</td><td><strong>84 µs</strong></td><td>#993</td></tr>
+<tr><td>allreduce ≥ 64 MB, uint8 min</td><td>hangs</td><td>completes</td><td><a href="https://github.com/microsoft/mscclpp/pull/992">#992</a></td></tr>
+<tr><td>100k allreduce calls</td><td>+420 MB GPU, +870 MB host per rank</td><td>flat</td><td><a href="https://github.com/microsoft/mscclpp/pull/986">#986</a></td></tr>
+</tbody>
+</table>
+<p>bf16, 2 ranks, medians of 3 interleaved rounds of 500–1000 iterations, 0 wrong values. Every run was checked for other processes on the GPUs and repeated if any appeared (the machine is shared).</p>
+
+<h2>1. A fixed 135 µs in every small allgather</h2>
+<p>By default, the shim runs without "symmetric memory". The user's buffers can then change from call to call, so the default allgather algorithm (<code>fullmesh2</code>, zero-copy) registers both buffers and exchanges their IPC handles with every peer over the bootstrap network on every call. That puts a floor of about 135 µs under every allgather up to 32 MB, whatever the size: 8 KB and 8 MB took about the same time.</p>
+<p>The library already had a second allgather, <code>fullmesh</code>, which stages data through a buffer that is registered once. Selecting it for non-graph calls up to 16 MB gave 5.0–5.5x from 8 KB to 1 MB and 2.4x at 8 MB. Two details mattered more than the switch itself:</p>
+<ul>
+<li><strong>CUDA graphs reverse the trade-off.</strong> My first version also used <code>fullmesh</code> under graph capture, and small graph-mode allgathers became 2.5x slower. Under capture, the handle exchange happens once, and the zero-copy kernel is faster on every replay. The final version keeps <code>fullmesh2</code> under capture.</li>
+<li><strong>Every selection condition must be the same on all ranks.</strong> I first required 16-byte-aligned buffers. Copilot's review pointed out that alignment is per rank: with rank 0 aligned and rank 1 offset by two bytes, the ranks pick different algorithms and wait for each other forever. I reproduced that hang, then made the kernel alignment-agnostic (each rank picks 16/8/4/2/1-byte accesses for its own buffers, which does not change what goes over the wire). The same review found that the staging writes could be misread as ready flags by packet-based allreduce sharing the buffer. That reproduced too, as a wrong allreduce at iteration 5, and the fix was a dedicated staging buffer.</li>
+</ul>
+
+<h2>2. Fast allreduce algorithms that A100 never used</h2>
+<p>On GPUs without NVLS (A100, and most PCIe GPUs), the selector handed every allreduce above 1 MB to NCCL. Forcing each candidate algorithm with a small experiment switch showed that the algorithms Blackwell already uses are faster here too:</p>
+<table>
+<thead><tr><th>size</th><th>NCCL, graph</th><th><code>rsag_zero_copy</code>, graph</th><th>NCCL, no graph</th><th><code>rsag</code> / <code>rsag_pipeline</code>, no graph</th></tr></thead>
+<tbody>
+<tr><td>2 MB</td><td>45 µs</td><td><strong>19 µs</strong></td><td>59 µs</td><td><strong>41 µs</strong></td></tr>
+<tr><td>8 MB</td><td>79 µs</td><td><strong>47 µs</strong></td><td>87 µs</td><td><strong>69 µs</strong></td></tr>
+<tr><td>32 MB</td><td>224 µs</td><td><strong>158 µs</strong></td><td>220 µs</td><td><strong>201 µs</strong></td></tr>
+<tr><td>256 MB</td><td>1492 µs</td><td><strong>1204 µs</strong></td><td>1429 µs</td><td>1436 µs (left to NCCL)</td></tr>
+</tbody>
+</table>
+<p>#993 selects them on non-NVLS GPUs, with only rank-uniform conditions: size divisible into whole 16-byte vectors per rank, a supported rank count, and at most 16 ranks for the pipeline variant, whose stage must fit the 128 MB scratch buffer. Copilot raised all three of those during review, and each was a real out-of-bounds or invalid-configuration case.</p>
+
+<h2>3. A deadlock that needs fewer than 128 SMs</h2>
+<p>Testing #993 across data types, uint8 <code>min</code> at 64 MB hung. Sum at the same size was fine, and so was min at 48 MB. The zero-copy kernel synchronizes all of its blocks with a grid-wide barrier, so every block must be resident at once. From 64 MB up it launches 128 blocks of 1024 threads. <code>cuobjdump --dump-resource-usage</code> explained the rest:</p>
+<ul>
+<li>uint8 sum uses 32 registers per thread, so two 1024-thread blocks fit per SM: 216 resident blocks on an A100.</li>
+<li>uint8 min uses 36 registers, so one block fits per SM: 108 resident blocks. The other 20 never start, and the barrier never completes.</li>
+</ul>
+<p>H100 (132 SMs) and B200 (148 SMs) hold 128 blocks even at one per SM, which is why this had not been seen. The fix in #992 caps the grid with <code>cudaOccupancyMaxActiveBlocksPerMultiprocessor</code>. Copilot added one more requirement: the cap must be the same on every rank, because block <em>i</em> pairs with block <em>i</em> on each peer. The ranks now agree on the smallest SM count during initialization.</p>
+
+<h2>4. Leaks and silently wrong results</h2>
+<ul>
+<li><strong>Context leak (#986).</strong> Without symmetric memory, three algorithms created a fresh context on every call, and the shim cached each one forever. The fix releases them after their work completes, in batches of 256. A Microsoft maintainer reviewed it and asked for an API change, which I made.</li>
+<li><strong>Out-of-bounds write in <code>mscclpp::copy</code> (#989).</strong> A copy shorter than the distance to the next aligned address underflowed an unsigned count, so a 2-rank allgather of two fp16 values per rank crashed.</li>
+<li><strong>uint32 min was wrong (#991).</strong> The kernels reduce uint32 as int32. That is fine for sum but wrong for min: about half of the elements in each nccl-tests run were wrong, with no error reported.</li>
+<li><strong>Unsupported types and ops (#991).</strong> int8, int64 and float64 aborted the process even with NCCL available, and <code>max</code>/<code>prod</code> returned <code>invalid argument</code>. They now go to the fallback, and a CI step covers all 19 combinations.</li>
+</ul>
+
+<h2>What I would do again</h2>
+<ul>
+<li>Benchmark with and without CUDA graphs. In this library they change which algorithm wins.</li>
+<li>On a shared machine, verify the measurement environment, not just the code. Two of my sweeps were ruined by jobs that appeared mid-run; a wrapper that retries any run during which another process touched the GPUs fixed that.</li>
+<li>Treat any per-rank input to a collective decision (buffer addresses, SM counts) as a potential hang.</li>
+<li>A grid-wide barrier needs an occupancy check. A launch configuration that fits on the GPU you tuned on can deadlock on the next one.</li>
+<li>Automated review is worth reading closely: it found two hangs and three out-of-bounds cases in my own patches.</li>
+</ul>
+
+<h2>Caveats</h2>
+<p>Everything above was measured with 2 ranks on one pair of NVLink-connected A100s. Thresholds may move with 4 or 8 ranks, and PCIe-only GPUs are untested. Allreduce on buffers that are not 16-byte aligned is still an open question for the native paths (main already fails at ≤ 1 MB), and I asked the maintainers how they would like it handled. All seven PRs were still under review when this was written.</p>
+<p><em>I used Claude (Anthropic) to help investigate, write the patches and draft this post. I ran and checked the measurements myself.</em></p>
+</main>
+</body>
+</html>

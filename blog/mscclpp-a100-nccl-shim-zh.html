@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在 A100 上深挖 MSCCL++ 两天：allgather 快 5 倍、allreduce 快 2.4 倍，还有一个只在 SM 少于 128 个时出现的死锁 | Qiming Bao</title>
+<meta name="description" content="把微软的 MSCCL++ 当作 NCCL 的直接替代品在两张 A100 上运行：每次调用都交换句柄让小 allgather 比 NCCL 慢 7 倍；不支持 NVLS 的 GPU 上从未被选用的快速 allreduce 算法；只在 SM 少于 128 个的 GPU 上出现的全网格屏障死锁；context 泄漏；以及四种结果静默出错的情况。">
+<link rel="canonical" href="https://14h034160212.github.io/blog/mscclpp-a100-nccl-shim-zh.html">
+<link rel="alternate" hreflang="en" href="https://14h034160212.github.io/blog/mscclpp-a100-nccl-shim.html">
+<link rel="alternate" hreflang="zh-CN" href="https://14h034160212.github.io/blog/mscclpp-a100-nccl-shim-zh.html">
+<link rel="icon" type="image/jpeg" href="../qiming.jpg">
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --code:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --code:#161b22; --line:#3d444d; --link:#4493f8; } }
+body { font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif; color:var(--fg); background:var(--bg); margin:0; line-height:1.75; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8rem; line-height:1.3; margin: 0.4em 0 0.2em; }
+h2 { margin-top: 2em; border-bottom:1px solid var(--line); padding-bottom:.2em; }
+a { color: var(--link); }
+.meta { color: var(--muted); font-size: .92rem; }
+table { border-collapse: collapse; margin: 1em 0; display:block; overflow-x:auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; }
+th { background: var(--code); }
+code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-size: .92em; }
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · 博客 · 2026 年 12 月 2 日 · <a href="mscclpp-a100-nccl-shim.html">English</a> / 中文</p>
+<h1>在 A100 上深挖 MSCCL++ 两天：allgather 快 5 倍、allreduce 快 2.4 倍，还有一个只在 SM 少于 128 个时出现的死锁</h1>
+<p><a href="https://github.com/microsoft/mscclpp">MSCCL++</a> 是微软的 GPU 通信库。它有一种用法是直接替代 NCCL：预加载 <code>libmscclpp_nccl.so</code> 之后，所有 <code>ncclAllReduce</code>、<code>ncclAllGather</code> 都会交给 MSCCL++ 的算法处理，真正的 NCCL 作为回退。它的大部分调优是针对 H100 和 Blackwell 做的。我在两张用 NVLink 连接的 A100-SXM4-80GB 上运行它，用 NVIDIA 的 nccl-tests 和 NCCL 2.29 对比，把每一个看起来不对劲的数字都追到底，最后提交了 7 个 PR，写作时都还在审查中。</p>
+
+<h2>结果</h2>
+<table>
+<thead><tr><th>改动</th><th>之前</th><th>之后</th><th>PR</th></tr></thead>
+<tbody>
+<tr><td>allgather，总量 1 MB，不用 CUDA Graph</td><td>143 µs（NCCL：20 µs）</td><td><strong>27 µs</strong></td><td><a href="https://github.com/microsoft/mscclpp/pull/990">#990</a></td></tr>
+<tr><td>allreduce，2 MB，CUDA Graph</td><td>50 µs（NCCL：45 µs）</td><td><strong>19 µs</strong></td><td><a href="https://github.com/microsoft/mscclpp/pull/993">#993</a></td></tr>
+<tr><td>allreduce，16 MB，CUDA Graph</td><td>127 µs（NCCL：124 µs）</td><td><strong>84 µs</strong></td><td>#993</td></tr>
+<tr><td>allreduce ≥ 64 MB，uint8 求最小值</td><td>卡死</td><td>正常完成</td><td><a href="https://github.com/microsoft/mscclpp/pull/992">#992</a></td></tr>
+<tr><td>10 万次 allreduce 调用</td><td>每个 rank 显存 +420 MB，内存 +870 MB</td><td>不再增长</td><td><a href="https://github.com/microsoft/mscclpp/pull/986">#986</a></td></tr>
+</tbody>
+</table>
+<p>bf16，2 个 rank，3 轮交替测试取中位数，每轮 500–1000 次迭代，结果全部正确。机器是多人共用的，所以每次测试都会检查 GPU 上有没有其他进程，有就重测。</p>
+
+<h2>1. 每次小 allgather 都有固定的 135 µs</h2>
+<p>NCCL 兼容层默认不开"对称内存"。这时用户的缓冲区每次调用都可能不一样，所以默认的 allgather 算法（零拷贝的 <code>fullmesh2</code>）每次调用都要注册两块缓冲区，再通过 bootstrap 网络和每个对端交换 IPC 句柄。结果是 32 MB 以内的每次 allgather 都至少要 135 µs 左右，跟数据大小无关：8 KB 和 8 MB 耗时差不多。</p>
+<p>库里其实还有另一个 allgather 算法 <code>fullmesh</code>，它通过一块只注册一次的缓冲区中转数据。在不用 Graph、总量 16 MB 以内时改用它，8 KB 到 1 MB 快了 5.0–5.5 倍，8 MB 快了 2.4 倍。比切换算法本身更重要的是两个细节：</p>
+<ul>
+<li><strong>CUDA Graph 会让优劣反过来。</strong>第一版在 Graph 捕获时也用 <code>fullmesh</code>，结果 Graph 模式下的小 allgather 反而慢了 2.5 倍。原因是捕获时句柄只交换一次，之后每次回放时零拷贝内核都更快。最终版本在捕获时保留 <code>fullmesh2</code>。</li>
+<li><strong>选择算法的条件必须在所有 rank 上都一样。</strong>我一开始要求缓冲区 16 字节对齐，Copilot 审查时指出，对齐情况是每个 rank 各自的：rank 0 对齐、rank 1 偏移 2 字节时，两边会选到不同的算法，然后互相永远等待。我复现了这个卡死，然后让内核自己处理任意对齐：每个 rank 根据自己的缓冲区选 16/8/4/2/1 字节的读写宽度，不改变通信的内容。同一次审查还发现，中转时写入的数据会被共用这块缓冲区的 packet 版 allreduce 误当成"数据已就绪"的标志。这个问题也复现了，表现是第 5 轮 allreduce 结果出错，修法是给 allgather 单独分配一块中转缓冲区。</li>
+</ul>
+
+<h2>2. A100 从来没用上的快速 allreduce 算法</h2>
+<p>在不支持 NVLS 的 GPU 上（A100 和大多数 PCIe GPU），选择器会把所有大于 1 MB 的 allreduce 交给 NCCL。我加了一个小的实验开关，逐个强制使用候选算法，发现 Blackwell 上已经在用的算法在这里同样更快：</p>
+<table>
+<thead><tr><th>大小</th><th>NCCL，Graph</th><th><code>rsag_zero_copy</code>，Graph</th><th>NCCL，不用 Graph</th><th><code>rsag</code> / <code>rsag_pipeline</code>，不用 Graph</th></tr></thead>
+<tbody>
+<tr><td>2 MB</td><td>45 µs</td><td><strong>19 µs</strong></td><td>59 µs</td><td><strong>41 µs</strong></td></tr>
+<tr><td>8 MB</td><td>79 µs</td><td><strong>47 µs</strong></td><td>87 µs</td><td><strong>69 µs</strong></td></tr>
+<tr><td>32 MB</td><td>224 µs</td><td><strong>158 µs</strong></td><td>220 µs</td><td><strong>201 µs</strong></td></tr>
+<tr><td>256 MB</td><td>1492 µs</td><td><strong>1204 µs</strong></td><td>1429 µs</td><td>1436 µs（仍交给 NCCL）</td></tr>
+</tbody>
+</table>
+<p>#993 在不支持 NVLS 的 GPU 上选用这些算法，而且只用所有 rank 都一致的条件：数据能按每个 rank 整数个 16 字节向量切分；rank 数是算法支持的值；流水线版本最多 16 个 rank，因为它每个阶段要放进 128 MB 的 scratch。这三条都是 Copilot 在审查时提出的，每一条都对应一个真实的越界或非法配置。</p>
+
+<h2>3. 只在 SM 少于 128 个时出现的死锁</h2>
+<p>在多种数据类型上测试 #993 时，uint8 求最小值在 64 MB 卡住了。同样大小的求和没问题，48 MB 的求最小值也没问题。零拷贝内核用一个全网格屏障同步所有 block，所以所有 block 必须同时驻留在 GPU 上。从 64 MB 开始，它会启动 128 个 1024 线程的 block。<code>cuobjdump --dump-resource-usage</code> 解释了剩下的部分：</p>
+<ul>
+<li>uint8 求和每个线程用 32 个寄存器，每个 SM 能放下两个 1024 线程的 block，A100 上最多同时驻留 216 个。</li>
+<li>uint8 求最小值用 36 个寄存器，每个 SM 只能放一个 block，最多 108 个。剩下的 20 个永远启动不了，屏障也就永远等不齐。</li>
+</ul>
+<p>H100（132 个 SM）和 B200（148 个 SM）即使每个 SM 只放一个 block，也装得下 128 个，所以一直没人发现。#992 用 <code>cudaOccupancyMaxActiveBlocksPerMultiprocessor</code> 给 block 数设上限。Copilot 又补充了一个要求：这个上限必须在所有 rank 上一样，因为第 <em>i</em> 个 block 要和每个对端的第 <em>i</em> 个 block 配对。现在各 rank 会在初始化时约定用全组最小的 SM 数。</p>
+
+<h2>4. 泄漏和静默出错的结果</h2>
+<ul>
+<li><strong>context 泄漏（#986）。</strong>不开对称内存时，有三个算法每次调用都新建一个 context，NCCL 兼容层把每个都永久缓存了下来。修复后，它们会在 GPU 工作完成后以每 256 个一批释放。一位微软维护者审查了这个 PR，提出要改一处 API，我已经按他的意见改好。</li>
+<li><strong><code>mscclpp::copy</code> 越界写（#989）。</strong>拷贝长度比到下一个对齐地址的距离还短时，一个无符号计数会下溢，所以每个 rank 只有两个 fp16 的 2-rank allgather 会直接崩溃。</li>
+<li><strong>uint32 求最小值结果错误（#991）。</strong>内核把 uint32 当成 int32 来归约，求和没问题，求最小值就错了：每轮 nccl-tests 大约一半的元素是错的，而且没有任何报错。</li>
+<li><strong>不支持的类型和操作（#991）。</strong>即使有 NCCL 可用，int8、int64、float64 也会让整个进程崩溃，<code>max</code>/<code>prod</code> 会返回 <code>invalid argument</code>。现在它们都交给回退处理，CI 里新加了一步覆盖全部 19 种组合。</li>
+</ul>
+
+<h2>值得保留的做法</h2>
+<ul>
+<li>测速时有、无 CUDA Graph 都要测。在这个库里，它会改变哪个算法更快。</li>
+<li>在共用的机器上，不光要检查代码，还要检查测量环境。我有两轮扫描被中途出现的任务毁掉了，后来写了一个包装脚本：测试期间只要有别的进程碰过 GPU，就自动重测。</li>
+<li>集合通信里，任何按 rank 各自取值的输入（缓冲区地址、SM 数）都可能导致卡死，拿来做决策前要格外小心。</li>
+<li>全网格屏障一定要配合 occupancy 检查。在你调优的那张 GPU 上能放下的启动配置，换一张 GPU 就可能死锁。</li>
+<li>自动审查值得认真读：它在我自己的补丁里找出了两个卡死和三个越界。</li>
+</ul>
+
+<h2>局限</h2>
+<p>以上全部是 2 个 rank、一对用 NVLink 连接的 A100 上测的。换成 4 或 8 个 rank，门槛可能会变；只走 PCIe 的 GPU 没有测过。缓冲区不是 16 字节对齐时的 allreduce，对这些原生算法来说仍是一个开放问题（main 在 1 MB 以内本来就会失败），我已经问了维护者希望怎么处理。写作时 7 个 PR 都还在审查中。</p>
+<p><em>我用 Claude（Anthropic）协助排查问题、编写补丁和起草本文，测量数据由我自己运行和核对。</em></p>
+</main>
+</body>
+</html>
