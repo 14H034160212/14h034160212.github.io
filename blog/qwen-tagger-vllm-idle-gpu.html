@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The GPU sat idle 70% of the time: profiling a Qwen3.5 document tagger in vLLM | Qiming Bao</title>
+<meta name="description" content="Profiling fine-tuned Qwen3.5 token classifiers served with vLLM on an A100: CPU image resizing left the GPU idle 70% of the time; resizing on the client to the processor's exact target doubled throughput with bit-identical inputs. Plus INT8 W8A8, where the GPU time goes, and what a comparison with the hand-written llm.asm engine taught about small-batch GEMMs.">
+<link rel="canonical" href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu.html">
+<link rel="alternate" hreflang="en" href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu.html">
+<link rel="alternate" hreflang="zh-CN" href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu-zh.html">
+<link rel="icon" type="image/jpeg" href="../qiming.jpg">
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --code:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --code:#161b22; --line:#3d444d; --link:#4493f8; } }
+body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; color:var(--fg); background:var(--bg); margin:0; line-height:1.65; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.9rem; line-height:1.25; margin: 0.4em 0 0.2em; }
+h2 { margin-top: 2em; border-bottom:1px solid var(--line); padding-bottom:.2em; }
+a { color: var(--link); }
+.meta { color: var(--muted); font-size: .92rem; }
+table { border-collapse: collapse; margin: 1em 0; display:block; overflow-x:auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; }
+th { background: var(--code); }
+pre { background: var(--code); padding: 12px; overflow-x: auto; border-radius: 6px; }
+code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-size: .92em; }
+pre code { padding: 0; }
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 7 December 2026 · English / <a href="qwen-tagger-vllm-idle-gpu-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
+
+<h1>The GPU sat idle 70% of the time: profiling a Qwen3.5 document tagger in vLLM</h1>
+<p>In an <a href="qwen-document-extraction-vllm.html">earlier post</a> I fine-tuned Qwen3.5 as a one-pass token classifier for document extraction and served it with vLLM's pooling runner. This time I profiled it, prompted by <a href="https://github.com/alesha-pro/llm.asm">llm.asm</a>, a hand-written engine that reports faster single-stream decode than llama.cpp. I didn't take its assembly; I took its habit of timing every stage before changing anything. The biggest problem turned out not to be in the model at all.</p>
+
+<h2>Results</h2>
+<table>
+<thead><tr><th>tagger</th><th>before</th><th>after</th><th>F1</th></tr></thead>
+<tbody>
+<tr><td>Qwen3.5-0.8B, batch</td><td>28.7 docs/s</td><td><strong>56.5 docs/s</strong> (1.97x)</td><td>unchanged (0.8395)</td></tr>
+<tr><td>Qwen3.5-2B, batch</td><td>25.1 docs/s</td><td><strong>28.3 docs/s</strong>; 32.0 with INT8</td><td>unchanged (0.8629)</td></tr>
+<tr><td>Qwen3.5-2B, one document at a time</td><td>p50 71 ms, p95 93 ms</td><td><strong>p50 67 ms, p95 72 ms</strong></td><td>unchanged</td></tr>
+</tbody>
+</table>
+<p>Setup: the public <a href="https://huggingface.co/datasets/nanonets/nn-auto-bench-ds">nn-auto-bench</a> documents (199 test pages: invoices, receipts, bank statements, passports; many are 5&ndash;20 MP scans), taggers fine-tuned on the other 801, <code>max_pixels=1048576</code>, offline <code>LLM.encode</code> with <code>max_num_seqs=16</code>, one A100-SXM4-80GB. Each configuration was run at least twice; the repeats agreed within 1%.</p>
+
+<h2>1. A profile: the GPU was busy 30% of the time</h2>
+<p>nsys on the 0.8B tagger over the 199 pages: 2.97 s of kernel time in a 9.8 s span. 6.7 s were 21 gaps longer than 10 ms, each between two engine steps, while the engine waited for new requests. The documents arrive as full-resolution images, up to 19.5 MP, and the Qwen image processor resizes each one to about 1 MP on one CPU thread. That takes 20&ndash;120 ms per image, which adds up to the gaps.</p>
+<p>Two obvious fixes are out. vLLM refuses <code>mm_processor_kwargs={"device": "cuda"}</code> when the same instance runs the language model (on purpose: the transform would compete with the model for GPU time and unprofiled memory). And raising <code>max_num_seqs</code> to 32 made the batch slower, not faster.</p>
+
+<h2>2. Resize on the client, to exactly the processor's size</h2>
+<p>If the image already has the size the processor would pick, its resize does nothing. The target comes from <code>smart_resize</code>, and the resize must be the same op the processor uses (torchvision, uint8, bicubic, antialias):</p>
+<pre><code>def resize_like_processor(processor, image, max_pixels):
+    ip = processor.image_processor
+    h, w = smart_resize(image.height, image.width, factor=ip.patch_size * ip.merge_size,
+                        min_pixels=ip.size["shortest_edge"], max_pixels=max_pixels)
+    if (h, w) == (image.height, image.width):
+        return image
+    t = torch.from_numpy(np.asarray(image.convert("RGB"))).permute(2, 0, 1).contiguous()
+    t = tvF.resize(t, [h, w], interpolation=tvF.InterpolationMode.BICUBIC, antialias=True)
+    return Image.fromarray(t.permute(1, 2, 0).numpy())</code></pre>
+<p>With this, <code>pixel_values</code> are bit-identical to those of the original image (max difference 0, for the Qwen3.5 and Qwen2.5-VL processors at two sizes), so accuracy cannot move. My first version used Pillow's bicubic to the same size. That looks equivalent but isn't: it cost the 2B tagger 0.3 field-F1 points.</p>
+<p>The 0.8B tagger doubled, because it had been waiting on the CPU. The 2B tagger is mostly GPU-bound, so its batch only gained 13%, but its p95 latency dropped from 93 to 72 ms because large images no longer stall a request. The resize still costs CPU time, but on the sender, where it parallelizes freely. I documented the recipe in vLLM (<a href="https://github.com/vllm-project/vllm/pull/72129">vllm#72129</a>) and posted the data on the RFC about moving resize to the GPU (<a href="https://github.com/vllm-project/vllm/issues/71462">#71462</a>).</p>
+
+<h2>3. INT8 helps the batch, not the single request</h2>
+<p>I quantized the language-model linears to INT8 W8A8 (per-channel weights, dynamic per-token activations, data-free with llm-compressor; vision tower and classifier head kept in BF16). vLLM runs them with CUTLASS INT8 kernels.</p>
+<table>
+<thead><tr><th>after pre-resizing</th><th>BF16</th><th>INT8 W8A8</th></tr></thead>
+<tbody>
+<tr><td>0.8B batch*</td><td>55.4 docs/s</td><td>58.0 docs/s (+4.7%), field F1 &minus;0.15</td></tr>
+<tr><td>2B batch</td><td>28.3 docs/s</td><td>32.0 docs/s (+13%), field F1 +0.10</td></tr>
+<tr><td>2B single request p50 / p95</td><td>66 / 72 ms</td><td>72 / 78 ms (slower)</td></tr>
+</tbody>
+</table>
+<p>* Measured with the first, Pillow-based pre-resize; the 2B rows use the bit-identical one.</p>
+<p>Quantizing activations on every layer costs more than INT8 saves when one document's matrices are small. So INT8 is for throughput, and BF16 stays for latency.</p>
+
+<h2>4. Where the GPU time goes now</h2>
+<p>For the 0.8B tagger: the vision encoder takes about 38% (16% in its own attention over about 4,000 patches per page), language-model GEMMs about 33%, and the Gated DeltaNet layers about 15%. Further gains need kernel work. A rough FLOP count puts the ideal compute for these pages at about 1.6 s of A100 time against 2.97 s measured, so the kernels run at roughly 55% of peak.</p>
+
+<h2>5. Side trip: what llm.asm says about small batches</h2>
+<p>llm.asm reports 224 tok/s single-stream decode for Qwen3.5-35B-A3B on an RTX 3090 and 697 tok/s for Qwen3.5-0.8B. I didn't verify those numbers; its SASS targets SM86, SM70 and SM120, not the A100. On an A100, which has more than twice the 3090's memory bandwidth, vLLM gave 163 tok/s (35B-A3B, GPTQ 4-bit) and 471 tok/s (0.8B, BF16). nsys explained the gap:</p>
+<ul>
+<li>The GPU is busy the whole step, so launch overhead isn't the cause. vLLM runs about 1,000 kernels per token; llm.asm reports 515, after fusing projections and norms.</li>
+<li>cuBLAS reaches only 13&ndash;67% of the A100's bandwidth on the small decode GEMVs of these models. A naive Triton GEMV was 1.11&ndash;1.44x faster on every shape I tried. vLLM already has a table of per-GPU "skinny GEMM" plans for this, and several open PRs extend it to A100 (<a href="https://github.com/vllm-project/vllm/pull/68185">#68185</a>, <a href="https://github.com/vllm-project/vllm/pull/64636">#64636</a>), so I left it to them.</li>
+<li>A dead end: FlashAttention's split-KV cap under CUDA graphs (32, 8 or 1) made no difference at 16 or 4,000 tokens of context, because attention is only a few percent of a decode step for these hybrid models.</li>
+</ul>
+
+<h2>What I would do again</h2>
+<ul>
+<li>Look at the GPU timeline before touching kernels. Here, 70% of the run had no kernel at all.</li>
+<li>When you move work out of a library, match it bit for bit. A resize that is "basically the same" cost 0.3 F1.</li>
+<li>Measure batch and single-request separately. INT8 won one and lost the other.</li>
+</ul>
+
+<h2>Caveats</h2>
+<p>All numbers are from one A100 and one dataset. The gain from pre-resizing depends on how large the input images are and how much CPU the server has. Online serving can also spread resizing over several API processes (<code>--api-server-count</code>). The INT8 trade-off will differ on GPUs with a different INT8-to-BF16 throughput ratio.</p>
+<p><em>I used Claude (Anthropic) to help profile, run the experiments and draft this post. I checked the measurements myself.</em></p>
+
+</main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+</body>
+</html>
