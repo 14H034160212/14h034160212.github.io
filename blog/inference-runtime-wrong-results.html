@@ -60,7 +60,7 @@ pre code { padding: 0; }
 <tr><td>output of a Cast</td><td>correct</td><td><strong>all zeros</strong></td></tr>
 </tbody>
 </table>
-<p>So the bug is not about FP16. Any int8-path <code>MatMulNBits</code> on x64 with runtime scales or zero points returns zeros. That holds for 4-bit and 8-bit weights, and for versions 1.29, 1.30 and 1.31. The x64 int8 kernels read the scales from the pre-packed weights, and pre-packing can only use constant scales. ARM64 already declines to pre-pack in this situation, so the fix extends that existing check to x64 (onnxruntime#34224). An existing x64 test with dynamic scales had forced the FP32 path, which is why the int8 case was never covered.</p>
+<p>So the bug is not about FP16. Any int8-path <code>MatMulNBits</code> on x64 with runtime scales or zero points returns zeros. That holds for 4-bit and 8-bit weights, and for versions 1.29, 1.30 and 1.31. The x64 int8 kernels read the scales from the pre-packed weights, and pre-packing can only use constant scales. ARM64 already declines to pre-pack in this situation, so the fix extends that existing check to x64 (onnxruntime#34516). An existing x64 test with dynamic scales had forced the FP32 path, which is why the int8 case was never covered.</p>
 <p>One end-to-end check misled me at first. Running the issue's model with all optimizations passed even without my fix. With <code>ORT_ENABLE_ALL</code>, a later pass constant-folds the inserted Cast, so the scales are constant again. The issue used <code>ORT_ENABLE_EXTENDED</code>. At that level the model returns 0 on <code>main</code> and the correct 0.25 with the fix.</p>
 
 <h2>What helped</h2>
