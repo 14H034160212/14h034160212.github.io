@@ -93,6 +93,10 @@ a:active { color: var(--color-accent-2); }
 .profiles { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); font-size: var(--text-sm); }
 .counters { margin-top: var(--space-md); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); min-height: 28px; }
 .counters img { height: 20px; width: auto; }
+.ident { display: flex; align-items: flex-end; gap: var(--space-lg); }
+.ident h1 { font-size: var(--text-display-s); }
+.portrait { width: 112px; height: 140px; object-fit: cover; outline: var(--rule-hair) solid var(--color-rule-2); outline-offset: -1px; flex: none; }
+.roles { margin-top: var(--space-sm); color: var(--color-muted); max-width: 52ch; }
 .sheet { background: var(--color-sheet); border-top: var(--rule-bar) solid var(--color-ink); padding: var(--space-lg) var(--space-lg) var(--space-md); }
 .sheet h2 { font-size: var(--text-title); max-width: none; }
 .sheet .note { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); font-style: italic; }
@@ -102,7 +106,7 @@ td, th { text-align: left; vertical-align: top; padding: var(--space-xs) var(--s
 th[scope="row"] { font-weight: 500; color: var(--color-ink); width: 30%; }
 thead th { font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); border-top: 0; border-bottom: var(--rule-bar) solid var(--color-rule-2); }
 td.num { font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; width: 7.5rem; padding-top: 0.6rem; }
-.sheet td.num { width: auto; text-align: right; padding-right: 0; }
+.sheet td.num { width: 4.5rem; text-align: left; padding-right: var(--space-md); }
 .sheet th[scope="row"] { width: 44%; }
 section.part { padding-block: var(--space-2xl); border-top: var(--rule-bar) solid var(--color-rule-2); }
 .part-head { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); align-items: start; }
@@ -132,7 +136,11 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
 .footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); }
 @media (max-width: 60rem) {
   .hero, .part-head, .about, .band--ink .facts { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
-  .nav ul { display: none; }
+  .nav .container { flex-wrap: wrap; gap: 0; padding-block: var(--space-xs); }
+  .nav ul { width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: var(--space-md); padding-bottom: var(--space-2xs); }
+  .nav ul a { white-space: nowrap; }
+  .ident { gap: var(--space-md); }
+  .portrait { width: 88px; height: 110px; }
   th[scope="row"] { width: 40%; }
 }
 @media (max-width: 40rem) {
@@ -206,12 +214,14 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
   <div class="container">
     <a class="wordmark" href="./">Qiming Bao</a>
     <ul>
+      <li><a href="#about">About</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#open-source">Open source</a></li>
+      <li><a href="#experience">Work</a></li>
       <li><a href="#writing">Writing</a></li>
       <li><a href="#talks">Talks</a></li>
-      <li><a href="#service">Service</a></li>
       <li><a href="#awards">Awards</a></li>
+      <li><a href="#service">Service</a></li>
     </ul>
   </div>
 </nav>
@@ -219,8 +229,9 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
 <div class="container">
   <header class="hero">
     <div>
-      <h1>Qiming Bao</h1>
+      <div class="ident"><img class="portrait" src="./Qiming_bao.jpg" alt="Qiming Bao" width="112" height="140"><h1>Qiming Bao</h1></div>
       <p class="lead">AI research scientist and engineer on reasoning in language models and long documents.</p>
+      <p class="roles">AI researcher and engineer at <a href="https://xtracta.com/">Xtracta</a>. Research Fellow at <a href="https://www.ai-circle.org/">AI Circle</a>. PhD, <a href="https://www.ai.ac.nz/sail/">Strong AI Lab</a> and <a href="https://www.naoinstitute.auckland.ac.nz/">NAOInstitute</a>, University of Auckland.</p>
       <div class="actions">
         <a class="btn btn--primary" href="https://14h034160212.github.io/cv.html">Read the CV</a>
         <a class="btn" href="https://scholar.google.com/citations?user=t-PqsgcAAAAJ&amp;hl=en">Google Scholar</a>
@@ -238,17 +249,16 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
       <p class="counters"><a href="https://hits.sh/14h034160212.github.io/index/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/index.svg?label=visitors&amp;color=0969da" alt="visitors" width="90" height="20"></a><a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
     </div>
     <div class="sheet">
-      <h2>Now and before</h2>
+      <h2>Selected results</h2>
       <table>
         <tbody>
-          <tr><th scope="row"><a href="https://xtracta.com/">Xtracta</a>, Auckland</th><td>AI researcher and engineer</td><td class="num">since 2022</td></tr>
-          <tr><th scope="row"><a href="https://www.ai-circle.org/">AI Circle</a></th><td>Research Fellow</td><td class="num">since 2026</td></tr>
-          <tr><th scope="row"><a href="https://www.ai.ac.nz/sail/">Strong AI Lab</a> and <a href="https://www.naoinstitute.auckland.ac.nz/">NAOInstitute</a>, University of Auckland</th><td>PhD in Computer Science</td><td class="num">2020 to 2025</td></tr>
-          <tr><th scope="row">University of Auckland</th><td>BSc (Hons), first class</td><td class="num">2018 to 2019</td></tr>
-          <tr><th scope="row"><a href="https://www.aiit.org.cn/p_enPage">AIIT, Peking University</a></th><td>R&amp;D engineer</td><td class="num">2019 to 2020</td></tr>
+          <tr><td class="num">2026</td><td>1st place, <a href="https://www.codabench.org/competitions/17196/#/results-tab">MER2026 Challenge Track 2</a> at ACM Multimedia</td></tr>
+          <tr><td class="num">2026</td><td>NTCIR-19: 1st in both <a href="https://sciclaimeval.github.io/">SciClaimEval</a> subtasks and the Best Oral Presentation Award</td></tr>
+          <tr><td class="num">2023</td><td>#1 on the <a href="https://eval.ai/web/challenges/challenge-page/503/leaderboard/1347">ReClor</a> logical reasoning leaderboard, first above 90%</td></tr>
+          <tr><td class="num">2026</td><td>Merged fixes in <a href="#open-source">PyTorch, Transformers, vLLM and Microsoft projects</a></td></tr>
         </tbody>
       </table>
-      <p class="note">Earlier also with MSRA and Samsung AI UK.</p>
+      <p class="note">Invited talks at MSRA, Samsung AI Center Cambridge, MPI-SWS and the Vector Institute.</p>
     </div>
   </header>
 </div>
@@ -263,45 +273,12 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
       </div>
       <div>
         <h3>PhD research</h3>
-        <p>Supervised by <a href="https://profiles.auckland.ac.nz/m-witbrock">Michael Witbrock</a> and <a href="https://profiles.auckland.ac.nz/jiamou-liu">Jiamou Liu</a>. He built logic-driven data augmentation (AMR-LDA, #1 on ReClor) and the <a href="https://github.com/Strong-AI-Lab/PARARULE-Plus">PARARULE-Plus</a> and <a href="https://github.com/Strong-AI-Lab/AbductionRules">AbductionRules</a> datasets, used by <a href="https://github.com/openai/evals/pull/648">OpenAI Evals</a>, <a href="https://arxiv.org/abs/2501.14249">Humanity’s Last Exam</a> and <a href="https://arxiv.org/abs/2606.05405">Agents’ Last Exam</a>.</p>
+        <p>PhD 2020 to 2025 and BSc (Hons), first class, 2018 to 2019, University of Auckland. Supervised by <a href="https://profiles.auckland.ac.nz/m-witbrock">Michael Witbrock</a> and <a href="https://profiles.auckland.ac.nz/jiamou-liu">Jiamou Liu</a>. He built logic-driven data augmentation (AMR-LDA, #1 on ReClor) and the <a href="https://github.com/Strong-AI-Lab/PARARULE-Plus">PARARULE-Plus</a> and <a href="https://github.com/Strong-AI-Lab/AbductionRules">AbductionRules</a> datasets, used by <a href="https://github.com/openai/evals/pull/648">OpenAI Evals</a>, <a href="https://arxiv.org/abs/2501.14249">Humanity’s Last Exam</a> and <a href="https://arxiv.org/abs/2606.05405">Agents’ Last Exam</a>.</p>
       </div>
       <div>
         <h3>Also</h3>
         <p><a href="https://github.com/modelscope/ms-cookbook/blob/main/content/chapters/chapter-36.md">Mini AI Scientist</a>, a Qwen3 agent that proposes and tests hypotheses, is a chapter of the ModelScope Cookbook; its talk drew over 26,000 views. Earlier, medical AI with <a href="https://orionhealth.com/">Precision Driven Health and Orion Health</a>.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="part" id="experience" aria-labelledby="exp-h">
-  <div class="container">
-    <div class="part-head"><h2 id="exp-h">Work</h2><p>Four roles, most recent first.</p></div>
-    <div class="part-body">
-      <h3>Long multimodal documents, Xtracta <span class="venue">AI researcher and engineer, 07/2022 to present</span></h3>
-      <ul class="plain">
-        <li>Extended LayoutLMv3 and ERNIE-LayoutX from 512 to 4,096 tokens with sliding-window and global attention, raising F1 on XFUND, FUNSD and internal data.</li>
-        <li>Re-implemented LayoutLMv3 pre-training (MLM, MIM, WPA), which Microsoft never released: <a href="https://github.com/14H034160212/layoutlmv3-pretraining">layoutlmv3-pretraining</a>, proposed upstream in <a href="https://github.com/microsoft/unilm/pull/1763">unilm#1763</a>.</li>
-        <li>Cut training memory up to 50% with FlashAttention 2, added DeepSpeed and adapters, and added page embeddings that lift fields repeated on every page by over 15%.</li>
-        <li>Synthetic bounding boxes for line extraction, and an agent that found label issues in about 10% of 12,000 bank statements.</li>
-        <li>Won Callaghan Innovation R&amp;D Tax Incentive grants for 2022 and 2023 (a 15% tax credit).</li>
-      </ul>
-      <h3>Language models and logical reasoning, University of Auckland <span class="venue">PhD research lead, 02/2020 to 09/2025</span></h3>
-      <ul class="plain">
-        <li>Led the logical reasoning direction of the Strong AI Lab (Grant No. 5000675, NZD 9.6 million, Tertiary Education Commission).</li>
-        <li>AMR-LDA: #1 on the <a href="https://eval.ai/challenge/503/leaderboard/1347">ReClor leaderboard</a>, first above 90% on the hidden test set (<a href="https://aclanthology.org/2024.findings-acl.353/">paper</a>, <a href="https://github.com/Strong-AI-Lab/Logical-Equivalence-driven-AMR-Data-Augmentation-for-Representation-Learning">code</a>, <a href="https://huggingface.co/qbao775/AMR-LE-DeBERTa-V2-XXLarge-Contraposition">weights</a>).</li>
-        <li>Showed that LLMs drop sharply under small changes to reasoning tasks (<a href="http://arxiv.org/abs/2310.09430">LLM@IJCAI 2023</a>, <a href="https://arxiv.org/abs/2305.19555">IJCAI 2024</a>, cited over 100 times, <a href="https://github.com/Strong-AI-Lab/Logical-and-abstract-reasoning">code</a>).</li>
-        <li>IMA-GloVe-GA and PARARULE-Plus for deep multi-step reasoning (<a href="https://ceur-ws.org/Vol-3212/paper15.pdf">paper</a>); AbductionRules for abduction; iterative LLM explanation generation (<a href="https://ojs.aaai.org/index.php/AAAI/article/view/35164">AAAI 2025</a>).</li>
-        <li>Datasets merged into <a href="https://www.logitorch.ai/">LogiTorch</a>, <a href="https://github.com/FreedomIntelligence/ReasoningNLP">ReasoningNLP</a>, <a href="https://github.com/zjunlp/Prompt4ReasoningPapers">Prompt4ReasoningPapers</a>, <a href="https://github.com/openai/evals/pull/651">OpenAI Evals</a>, <a href="https://github.com/MLGroupJLU/LLM-eval-survey">an LLM evaluation survey</a> and <a href="https://github.com/spcl/x1">Reasoning Language Models: A Blueprint</a>. Reinforcement learning projects: <a href="https://github.com/14H034160212/Explanation-Generation">Explanation-Generation</a>, <a href="https://github.com/14H034160212/lemo">lemo</a>.</li>
-      </ul>
-      <h3>Summaries and dialogue, AIIT, Peking University <span class="venue">R&amp;D engineer, 11/2019 to 02/2020</span></h3>
-      <ul class="plain">
-        <li>Abstract extraction, text segmentation, theme prediction and multi-turn question answering for a robot, wrapped as an API for meeting records.</li>
-      </ul>
-      <h3>HHH, a medical chatbot, Precision Driven Health and Orion Health <span class="venue">Project lead, 11/2018 to 04/2019</span></h3>
-      <ul class="plain">
-        <li>HBAM, a medical text similarity model from a pre-trained language model and a knowledge graph, more accurate than BERT and MaLSTM (<a href="https://github.com/14H034160212/HHH-An-Online-Question-Answering-System-for-Medical-Questions">code</a>, 90+ stars; <a href="https://www.hinz.org.nz/news/461570/An-online-system-for-answering-medical-questions.htm">news</a>; <a href="https://arxiv.org/abs/2002.03140">paper</a>, 90+ citations).</li>
-        <li>Later, a medical PII redaction pipeline that won NZD 60,000 of AUT Venture investment and became <a href="https://www.custodianlabs.io/">Custodian Labs</a> (<a href="http://arxiv.org/abs/2608.03172">paper</a>, <a href="https://github.com/Custodian-Labs/guardian-layer-phi-benchmark">code</a>, <a href="https://custodianlabs.pages.dev/">demo</a>).</li>
-      </ul>
     </div>
   </div>
 </section>
@@ -372,6 +349,39 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
   </div>
 </section>
 
+<section class="part" id="experience" aria-labelledby="exp-h">
+  <div class="container">
+    <div class="part-head"><h2 id="exp-h">Work</h2><p>Four roles, most recent first.</p></div>
+    <div class="part-body">
+      <h3>Long multimodal documents, Xtracta <span class="venue">AI researcher and engineer, 07/2022 to present</span></h3>
+      <ul class="plain">
+        <li>Extended LayoutLMv3 and ERNIE-LayoutX from 512 to 4,096 tokens with sliding-window and global attention, raising F1 on XFUND, FUNSD and internal data.</li>
+        <li>Re-implemented LayoutLMv3 pre-training (MLM, MIM, WPA), which Microsoft never released: <a href="https://github.com/14H034160212/layoutlmv3-pretraining">layoutlmv3-pretraining</a>, proposed upstream in <a href="https://github.com/microsoft/unilm/pull/1763">unilm#1763</a>.</li>
+        <li>Cut training memory up to 50% with FlashAttention 2, added DeepSpeed and adapters, and added page embeddings that lift fields repeated on every page by over 15%.</li>
+        <li>Synthetic bounding boxes for line extraction, and an agent that found label issues in about 10% of 12,000 bank statements.</li>
+        <li>Won Callaghan Innovation R&amp;D Tax Incentive grants for 2022 and 2023 (a 15% tax credit).</li>
+      </ul>
+      <h3>Language models and logical reasoning, University of Auckland <span class="venue">PhD research lead, 02/2020 to 09/2025</span></h3>
+      <ul class="plain">
+        <li>Led the logical reasoning direction of the Strong AI Lab (Grant No. 5000675, NZD 9.6 million, Tertiary Education Commission).</li>
+        <li>AMR-LDA: #1 on the <a href="https://eval.ai/challenge/503/leaderboard/1347">ReClor leaderboard</a>, first above 90% on the hidden test set (<a href="https://aclanthology.org/2024.findings-acl.353/">paper</a>, <a href="https://github.com/Strong-AI-Lab/Logical-Equivalence-driven-AMR-Data-Augmentation-for-Representation-Learning">code</a>, <a href="https://huggingface.co/qbao775/AMR-LE-DeBERTa-V2-XXLarge-Contraposition">weights</a>).</li>
+        <li>Showed that LLMs drop sharply under small changes to reasoning tasks (<a href="http://arxiv.org/abs/2310.09430">LLM@IJCAI 2023</a>, <a href="https://arxiv.org/abs/2305.19555">IJCAI 2024</a>, cited over 100 times, <a href="https://github.com/Strong-AI-Lab/Logical-and-abstract-reasoning">code</a>).</li>
+        <li>IMA-GloVe-GA and PARARULE-Plus for deep multi-step reasoning (<a href="https://ceur-ws.org/Vol-3212/paper15.pdf">paper</a>); AbductionRules for abduction; iterative LLM explanation generation (<a href="https://ojs.aaai.org/index.php/AAAI/article/view/35164">AAAI 2025</a>).</li>
+        <li>Datasets merged into <a href="https://www.logitorch.ai/">LogiTorch</a>, <a href="https://github.com/FreedomIntelligence/ReasoningNLP">ReasoningNLP</a>, <a href="https://github.com/zjunlp/Prompt4ReasoningPapers">Prompt4ReasoningPapers</a>, <a href="https://github.com/openai/evals/pull/651">OpenAI Evals</a>, <a href="https://github.com/MLGroupJLU/LLM-eval-survey">an LLM evaluation survey</a> and <a href="https://github.com/spcl/x1">Reasoning Language Models: A Blueprint</a>. Reinforcement learning projects: <a href="https://github.com/14H034160212/Explanation-Generation">Explanation-Generation</a>, <a href="https://github.com/14H034160212/lemo">lemo</a>.</li>
+      </ul>
+      <h3>Summaries and dialogue, AIIT, Peking University <span class="venue">R&amp;D engineer, 11/2019 to 02/2020</span></h3>
+      <ul class="plain">
+        <li>Abstract extraction, text segmentation, theme prediction and multi-turn question answering for a robot, wrapped as an API for meeting records.</li>
+      </ul>
+      <h3>HHH, a medical chatbot, Precision Driven Health and Orion Health <span class="venue">Project lead, 11/2018 to 04/2019</span></h3>
+      <ul class="plain">
+        <li>HBAM, a medical text similarity model from a pre-trained language model and a knowledge graph, more accurate than BERT and MaLSTM (<a href="https://github.com/14H034160212/HHH-An-Online-Question-Answering-System-for-Medical-Questions">code</a>, 90+ stars; <a href="https://www.hinz.org.nz/news/461570/An-online-system-for-answering-medical-questions.htm">news</a>; <a href="https://arxiv.org/abs/2002.03140">paper</a>, 90+ citations).</li>
+        <li>Later, a medical PII redaction pipeline that won NZD 60,000 of AUT Venture investment and became <a href="https://www.custodianlabs.io/">Custodian Labs</a> (<a href="http://arxiv.org/abs/2608.03172">paper</a>, <a href="https://github.com/Custodian-Labs/guardian-layer-phi-benchmark">code</a>, <a href="https://custodianlabs.pages.dev/">demo</a>).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="part" id="writing" aria-labelledby="wr-h">
   <div class="container">
     <div class="part-head"><h2 id="wr-h">Writing</h2><p>Notes from the work above, most with a Chinese version.</p></div>
@@ -429,6 +439,29 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
   </div>
 </section>
 
+<section class="part" id="awards" aria-labelledby="aw-h">
+  <div class="container">
+    <div class="part-head"><h2 id="aw-h">Awards and grants</h2><p>Competitions, fellowships and funding.</p></div>
+    <div class="part-body">
+      <table><tbody>
+<tr><td class="num">2026</td><td>1st place and outstanding team, <a href="https://www.codabench.org/competitions/17196/#/results-tab">MER2026 Challenge Track 2</a> (fine-grained emotion recognition), ACM MM 2026 <a class="tag" href="acmmm_multimer.pdf">Certificate</a> <a class="tag" href="https://dl.acm.org/doi/abs/10.1145/3767308.3838611">Paper</a> <a class="tag" href="https://github.com/14H034160212/MultiMER">Code</a></td></tr>
+<tr><td class="num">2026</td><td>1st place in subtasks 1 and 2, <a href="https://sciclaimeval.github.io/">NTCIR-19 SciClaimEval</a>, team SciTrue <a class="tag" href="https://14h034160212.github.io/NTCIR19_SciClaimEval_Best_Performance_Certificate.jpg">Certificate</a> <a class="tag" href="https://arxiv.org/abs/2609.00654">Paper</a></td></tr>
+<tr><td class="num">2026</td><td>NTCIR-19 Best Oral Presentation Award, for SciTrue (with Neset Tan, Siyuan Wang, Mark Gahegan) <a class="tag" href="https://14h034160212.github.io/NTCIR19_Best_Oral_Presentation_Award.jpg">Certificate</a></td></tr>
+<tr><td class="num">2026</td><td>Research grant, <a href="https://openmined.org/research/grants/">OpenMined Ensembles and Routing</a>: US$2,000 stipend and up to US$5,000 of compute, 2026 to 2027 </td></tr>
+<tr><td class="num">2025</td><td><a href="https://www.daad.de/en/the-daad/postdocnet/fellows/fellows/#BaoQiming">DAAD AInet fellow</a> in natural language processing </td></tr>
+<tr><td class="num">2025</td><td>AAAI 2025 Travel Award </td></tr>
+<tr><td class="num"></td><td><a href="https://www.linkedin.com/posts/uoacompsci_introducing-qiming-bill-bao-phd-student-activity-7252066310753267713-JFKb?utm_source=share&amp;utm_medium=member_desktop">Outstanding PhD student</a>, Faculty of Science, University of Auckland </td></tr>
+<tr><td class="num"></td><td>1st place, <a href="https://eval.ai/web/challenges/challenge-page/503/leaderboard/1347">ReClor</a> logical reasoning leaderboard (National University of Singapore), first above 90% on the hidden test set </td></tr>
+<tr><td class="num"></td><td>Computer Science Graduate Student Travel Award 2023 and 2024; PhD Extension Award; PhD Research Project Scholarship, University of Auckland </td></tr>
+<tr><td class="num"></td><td>Outstanding PhD Mentor, School of Computer Science, University of Auckland <a class="tag" href="https://14h034160212.github.io/phd_mentor_certificate.jpg">Certificate</a></td></tr>
+<tr><td class="num"></td><td>Research and Development Tax Incentive grants (2022, 2023), Callaghan Innovation </td></tr>
+<tr><td class="num"></td><td>Precision Driven Health and Orion Health Summer Scholarship; First-Class Honours, University of Auckland </td></tr>
+<tr><td class="num">2018</td><td><a href="https://www.comap-math.org/mcm/2018Certs/85922.pdf">Honourable Mention</a>, Interdisciplinary Contest in Modeling (top 10%) </td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
 <section class="part" id="service" aria-labelledby="sv-h">
   <div class="container">
     <div class="part-head"><h2 id="sv-h">Service</h2><p>Reviewing, editing and mentoring.</p></div>
@@ -474,29 +507,6 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
   </div>
 </section>
 
-<section class="part" id="awards" aria-labelledby="aw-h">
-  <div class="container">
-    <div class="part-head"><h2 id="aw-h">Awards and grants</h2><p>Competitions, fellowships and funding.</p></div>
-    <div class="part-body">
-      <table><tbody>
-<tr><td class="num">2026</td><td>1st place and outstanding team, <a href="https://www.codabench.org/competitions/17196/#/results-tab">MER2026 Challenge Track 2</a> (fine-grained emotion recognition), ACM MM 2026 <a class="tag" href="acmmm_multimer.pdf">Certificate</a> <a class="tag" href="https://dl.acm.org/doi/abs/10.1145/3767308.3838611">Paper</a> <a class="tag" href="https://github.com/14H034160212/MultiMER">Code</a></td></tr>
-<tr><td class="num">2026</td><td>1st place in subtasks 1 and 2, <a href="https://sciclaimeval.github.io/">NTCIR-19 SciClaimEval</a>, team SciTrue <a class="tag" href="https://14h034160212.github.io/NTCIR19_SciClaimEval_Best_Performance_Certificate.jpg">Certificate</a> <a class="tag" href="https://arxiv.org/abs/2609.00654">Paper</a></td></tr>
-<tr><td class="num">2026</td><td>NTCIR-19 Best Oral Presentation Award, for SciTrue (with Neset Tan, Siyuan Wang, Mark Gahegan) <a class="tag" href="https://14h034160212.github.io/NTCIR19_Best_Oral_Presentation_Award.jpg">Certificate</a></td></tr>
-<tr><td class="num">2026</td><td>Research grant, <a href="https://openmined.org/research/grants/">OpenMined Ensembles and Routing</a>: US$2,000 stipend and up to US$5,000 of compute, 2026 to 2027 </td></tr>
-<tr><td class="num">2025</td><td><a href="https://www.daad.de/en/the-daad/postdocnet/fellows/fellows/#BaoQiming">DAAD AInet fellow</a> in natural language processing </td></tr>
-<tr><td class="num">2025</td><td>AAAI 2025 Travel Award </td></tr>
-<tr><td class="num"></td><td><a href="https://www.linkedin.com/posts/uoacompsci_introducing-qiming-bill-bao-phd-student-activity-7252066310753267713-JFKb?utm_source=share&amp;utm_medium=member_desktop">Outstanding PhD student</a>, Faculty of Science, University of Auckland </td></tr>
-<tr><td class="num"></td><td>1st place, <a href="https://eval.ai/web/challenges/challenge-page/503/leaderboard/1347">ReClor</a> logical reasoning leaderboard (National University of Singapore), first above 90% on the hidden test set </td></tr>
-<tr><td class="num"></td><td>Computer Science Graduate Student Travel Award 2023 and 2024; PhD Extension Award; PhD Research Project Scholarship, University of Auckland </td></tr>
-<tr><td class="num"></td><td>Outstanding PhD Mentor, School of Computer Science, University of Auckland <a class="tag" href="https://14h034160212.github.io/phd_mentor_certificate.jpg">Certificate</a></td></tr>
-<tr><td class="num"></td><td>Research and Development Tax Incentive grants (2022, 2023), Callaghan Innovation </td></tr>
-<tr><td class="num"></td><td>Precision Driven Health and Orion Health Summer Scholarship; First-Class Honours, University of Auckland </td></tr>
-<tr><td class="num">2018</td><td><a href="https://www.comap-math.org/mcm/2018Certs/85922.pdf">Honourable Mention</a>, Interdisciplinary Contest in Modeling (top 10%) </td></tr>
-      </tbody></table>
-    </div>
-  </div>
-</section>
-
 <section class="part" id="teaching" aria-labelledby="te-h">
   <div class="container">
     <div class="part-head"><h2 id="te-h">Teaching</h2><p>Tutoring, marking and supervision.</p></div>
@@ -508,6 +518,7 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
     </div>
   </div>
 </section>
+
 </main>
 
 <footer class="footer">
