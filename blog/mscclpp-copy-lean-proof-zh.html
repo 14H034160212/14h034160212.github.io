@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一行 GPU 修复：用 Lean 4 证明它对任意地址和长度都正确 | Qiming Bao</title>
+<meta name="description" content="用 Lean 4 证明 microsoft/mscclpp#989 对 mscclpp::copy 的修复在任意地址和长度下都只把每个字写一次，并与真实 C++ 源码比对。">
+<link rel="canonical" href="https://14h034160212.github.io/blog/mscclpp-copy-lean-proof-zh.html">
+<link rel="alternate" hreflang="en" href="https://14h034160212.github.io/blog/mscclpp-copy-lean-proof.html">
+<link rel="alternate" hreflang="zh-CN" href="https://14h034160212.github.io/blog/mscclpp-copy-lean-proof-zh.html">
+<link rel="icon" type="image/jpeg" href="../qiming.jpg">
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --code:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --code:#161b22; --line:#3d444d; --link:#4493f8; } }
+body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; color:var(--fg); background:var(--bg); margin:0; line-height:1.65; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.9rem; line-height:1.25; margin: 0.4em 0 0.2em; }
+h2 { margin-top: 2em; border-bottom:1px solid var(--line); padding-bottom:.2em; }
+a { color: var(--link); }
+.meta { color: var(--muted); font-size: .92rem; }
+table { border-collapse: collapse; margin: 1em 0; display:block; overflow-x:auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; }
+th { background: var(--code); }
+pre { background: var(--code); padding: 12px; overflow-x: auto; border-radius: 6px; }
+code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-size: .92em; }
+pre code { padding: 0; }
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="../index.html">包启明 Qiming Bao</a> · 博客 · 2026 年 12 月 12 日 · <a href="mscclpp-copy-lean-proof.html">English</a> / 中文</p>
+<h1>一行 GPU 修复：用 Lean 4 证明它对任意地址和长度都正确</h1>
+<p><a href="https://github.com/microsoft/mscclpp/pull/989">microsoft/mscclpp#989</a> 修复了 <code>mscclpp::copy</code> 的一个越界写。<code>mscclpp::copy</code> 是 MSCCL++ 在集合通信内部使用的拷贝函数，修复本身只有一行。PR 里的 GPU 测试覆盖了 0 到 12 字节的目标偏移和最多 32 个字的拷贝长度。我想确认这一行对所有地址、所有长度都对，于是把拷贝的下标计算写成 Lean 4 并做了证明。证明和检查脚本在 <a href="https://github.com/14H034160212/mscclpp-copy-proof">14H034160212/mscclpp-copy-proof</a>。</p>
+
+<h2>bug 是什么</h2>
+<p><code>copyHelper</code> 分三段拷贝：先按 4 字节逐个拷到下一个按元素大小对齐的地址（<code>longlong2</code> 是 16 字节），再按整个元素拷，最后拷剩下的字：</p>
+<pre><code>nFirstInt = (dstElem - dstPtr) / 4;              // 到下一个对齐地址的字数
+if (nFirstInt &gt; numInt) nFirstInt = numInt;      // #989 加的这一行
+copy&lt;int&gt;(dst, src, nFirstInt);                  // 开头
+nElem = (numInt - nFirstInt) / nIntPerElem;       // 中间
+nLastInt = (numInt - nFirstInt) % nIntPerElem;    // 结尾</code></pre>
+<p>没有这行时，如果拷贝长度比到下一个对齐地址的距离还短，会出两个错。第一，开头段一直写到对齐地址，越过了拷贝末尾。第二，<code>numInt - nFirstInt</code> 是 <code>uint64_t</code> 运算，减成负数后会绕回接近 2<sup>64</sup> 的数，中间段于是要拷大约 2<sup>62</sup> 个元素。只要往"16 字节边界后 4 字节"的地址拷 1 个字，就会触发。</p>
+
+<h2>证明了什么</h2>
+<p>模型以 4 字节为单位，用自然数描述。只用了 Lean 自带的功能，按元素大小（1、2 或 4 个字）分情况后，每个算术目标都由 <code>omega</code> 自动完成。</p>
+<table>
+<thead><tr><th>定理</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td><code>writes_exactly_once</code></td><td>加了这行之后，三段合起来正好把拷贝范围内的每个字写一次，范围外一个不写</td></tr>
+<tr><td><code>body_aligned</code></td><td>只要中间段有内容，它一定从对齐地址开始</td></tr>
+<tr><td><code>body_paired</code></td><td>源和目标的错位相同时（这是函数文档要求的前提），源的第 <i>s</i>+<i>j</i> 个字拷到目标的第 <i>d</i>+<i>j</i> 个字</td></tr>
+<tr><td><code>old_head_overflows</code> 和一个 <code>example</code></td><td>没有这行时，上面那个例子拷 1 个字却写了 3 个字，中间段的数量绕回成 (2<sup>64</sup> − 2) / 4</td></tr>
+<tr><td><code>clamp_is_noop_when_long</code></td><td>对于能拷到对齐地址的长拷贝，这行修复不改变任何行为</td></tr>
+<tr><td><code>branch16</code>、<code>branch4</code>、<code>or_mod_16</code></td><td>新加的 <code>copyAnyAlignment</code> 的每个分支，都满足它所调用的拷贝函数的前提</td></tr>
+</tbody>
+</table>
+<p><code>#print axioms</code> 只列出 Lean 的三条标准公理，没有 <code>sorry</code>。</p>
+
+<h2>模型和代码一致吗</h2>
+<p>对模型的证明，可靠程度取决于模型本身。所以仓库里还把 PR 中真实的 <code>copyHelper</code> 源码在主机上编译，用一个桩函数记录每次拷贝写了哪些字。在 3 种元素大小、40 个目标地址、0 到 69 个字的拷贝长度下，C++ 和 Lean 给出的三段长度在全部 8400 组输入上完全一致，并且每个字都只写一次。把修复那一行删掉后，同一个测试找到 160 组越界写。<code>./check.sh</code> 会同时跑证明和这项比对。</p>
+
+<h2>没有覆盖的部分</h2>
+<ul>
+<li>只证明了下标计算。线程、内存模型和硬件的对齐规则不在模型里，每个元素的设备端拷贝循环被当作正确。</li>
+<li><code>copyAnyAlignment</code> 里逐字节拷贝的分支只是一个普通循环，没有建模。</li>
+</ul>
+<p>两种检查互相补充：GPU 测试跑的是真实 kernel，但只覆盖小尺寸；证明覆盖所有尺寸，但对象是模型，而主机比对说明了模型和代码一致。</p>
+<p class="meta">Lean 模型和本文借助 AI 编程助手（Claude Code）完成，证明和比对结果由我本人检查。</p>
+</main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f43772ecd78438d9ade207fb7d7ffdf"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

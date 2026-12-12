@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A one-line GPU fix, proved for every address and size in Lean 4 | Qiming Bao</title>
+<meta name="description" content="A Lean 4 proof that the mscclpp::copy fix in microsoft/mscclpp#989 writes every word exactly once for every address and size, checked against the real C++ source.">
+<link rel="canonical" href="https://14h034160212.github.io/blog/mscclpp-copy-lean-proof.html">
+<link rel="alternate" hreflang="en" href="https://14h034160212.github.io/blog/mscclpp-copy-lean-proof.html">
+<link rel="alternate" hreflang="zh-CN" href="https://14h034160212.github.io/blog/mscclpp-copy-lean-proof-zh.html">
+<link rel="icon" type="image/jpeg" href="../qiming.jpg">
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --code:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --code:#161b22; --line:#3d444d; --link:#4493f8; } }
+body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; color:var(--fg); background:var(--bg); margin:0; line-height:1.65; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.9rem; line-height:1.25; margin: 0.4em 0 0.2em; }
+h2 { margin-top: 2em; border-bottom:1px solid var(--line); padding-bottom:.2em; }
+a { color: var(--link); }
+.meta { color: var(--muted); font-size: .92rem; }
+table { border-collapse: collapse; margin: 1em 0; display:block; overflow-x:auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; }
+th { background: var(--code); }
+pre { background: var(--code); padding: 12px; overflow-x: auto; border-radius: 6px; }
+code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-size: .92em; }
+pre code { padding: 0; }
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 12 December 2026 · English / <a href="mscclpp-copy-lean-proof-zh.html">中文</a></p>
+<h1>A one-line GPU fix, proved for every address and size in Lean 4</h1>
+<p><a href="https://github.com/microsoft/mscclpp/pull/989">microsoft/mscclpp#989</a> fixes an out-of-bounds write in <code>mscclpp::copy</code>, the copy routine MSCCL++ uses inside its collectives. The fix is one line. Its GPU test covers destination offsets of 0 to 12 bytes and copies of up to 32 words. I wanted to know that the line is right for every address and every size, so I wrote the copy's index arithmetic in Lean 4 and proved it. The proof and a checker are at <a href="https://github.com/14H034160212/mscclpp-copy-proof">14H034160212/mscclpp-copy-proof</a>.</p>
+
+<h2>The bug</h2>
+<p><code>copyHelper</code> copies in three parts. It first copies single 4-byte words up to the next address aligned to the element size (16 bytes for <code>longlong2</code>), then whole elements, then the leftover words:</p>
+<pre><code>nFirstInt = (dstElem - dstPtr) / 4;              // words to the next aligned address
+if (nFirstInt &gt; numInt) nFirstInt = numInt;      // the line #989 adds
+copy&lt;int&gt;(dst, src, nFirstInt);                  // head
+nElem = (numInt - nFirstInt) / nIntPerElem;       // body
+nLastInt = (numInt - nFirstInt) % nIntPerElem;    // tail</code></pre>
+<p>Without the clamp, a copy shorter than the distance to the next aligned address goes wrong twice. The head writes up to the aligned address, past the end of the copy. Then <code>numInt - nFirstInt</code> is <code>uint64_t</code> arithmetic, so it wraps to a number near 2<sup>64</sup>, and the body tries to copy about 2<sup>62</sup> elements. One 4-byte word copied to an address 4 bytes past a 16-byte boundary is enough to trigger it.</p>
+
+<h2>What the Lean proof says</h2>
+<p>The model counts everything in 4-byte words and uses natural numbers. It uses only core Lean: every arithmetic goal closes with <code>omega</code> after a case split on the element size (1, 2 or 4 words).</p>
+<table>
+<thead><tr><th>theorem</th><th>meaning</th></tr></thead>
+<tbody>
+<tr><td><code>writes_exactly_once</code></td><td>with the clamp, the three parts write every word of the copy exactly once and nothing else</td></tr>
+<tr><td><code>body_aligned</code></td><td>whenever the body copies anything, it starts on an aligned address</td></tr>
+<tr><td><code>body_paired</code></td><td>if source and destination have the same misalignment (the routine's documented precondition), source word <i>s</i>+<i>j</i> goes to destination word <i>d</i>+<i>j</i></td></tr>
+<tr><td><code>old_head_overflows</code>, an <code>example</code></td><td>without the clamp, the case above writes 3 words for a 1-word copy, and the body count wraps to (2<sup>64</sup> − 2) / 4</td></tr>
+<tr><td><code>clamp_is_noop_when_long</code></td><td>for copies that reach the aligned address, the fix changes nothing</td></tr>
+<tr><td><code>branch16</code>, <code>branch4</code>, <code>or_mod_16</code></td><td>each branch of the new <code>copyAnyAlignment</code> dispatch meets the preconditions of the copy it calls</td></tr>
+</tbody>
+</table>
+<p><code>#print axioms</code> lists only Lean's three standard axioms, and there is no <code>sorry</code>.</p>
+
+<h2>Is the model the code?</h2>
+<p>A proof about a model is only as good as the model. So the repository also compiles the real <code>copyHelper</code> source from the PR on the host, with a stub that records what each copy call writes. Over 3 element sizes, 40 destination addresses and copies of 0 to 69 words, the C++ and the Lean definitions give the same head, body and tail sizes in all 8,400 cases, and every word is written once. With the clamp line deleted, the same harness finds 160 cases that write past the end. <code>./check.sh</code> runs the proofs and this comparison.</p>
+
+<h2>What it does not cover</h2>
+<ul>
+<li>The index arithmetic only. Threads, the memory model and the hardware's alignment rules are outside the model, and the per-element device loop is taken as correct.</li>
+<li>The byte-by-byte branch of <code>copyAnyAlignment</code> is a plain loop and is not modelled.</li>
+</ul>
+<p>The two checks support each other. The GPU test runs the real kernel but only on small sizes. The proof covers every size, but only for a model, and the harness shows that the model matches the code.</p>
+<p class="meta">The Lean model and this post were written with an AI coding assistant (Claude Code). I checked the proofs and the comparison myself.</p>
+</main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f43772ecd78438d9ade207fb7d7ffdf"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
