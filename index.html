@@ -1,87 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Qiming Bao | AI Research Scientist / Research Engineer | LLMs, VLMs, Reasoning, Document AI</title>
-    <meta name="description" content="Qiming Bao is an AI Research Scientist and Engineer focused on LLMs, long-context VLMs, logical reasoning, multimodal document AI, and intelligent document processing. PhD in Computer Science from the University of Auckland.">
-    <link rel="canonical" href="https://14h034160212.github.io/">
-    <link rel="icon" type="image/jpeg" href="./qiming.jpg">
-    <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
-        .container { width: 80%; margin: 0 auto; }
-		.location{
-		  float:right;
-		  font-size: 10pt;
-		  color: #000;
-		}
-		.tight {
-		  list-style-type: disc;
-		  padding-left: 22px;
-		  margin-top: 6px;
-		}
-		.tight li {
-		  margin-bottom: 6px;
-		}
-		.date {
-		  font-family: 'Open Sans', sans-serif;
-		  float:right;
-		  font-size: 10pt;
-		  color:#878787;
-		}
-		.section_sub{
-		  margin-bottom:10px;
-		}
-		.activity_header {
-		  font-family: 'Open Sans', sans-serif;
-		  color: #666;
-		}
-		 .header-left {
-		  width: 36%;
-		  float:left;
-		}
-		.header-right {
-		  width: 42%;
-		  float:right;
-		  text-align: right;
-		}
-		.header-center {
-		  width: 22%;
-		  float:right;
-		}
-		.small-caps {
-		  font-variant: small-caps;
-		}
-		.activity_header strong {
-		  font-family: 'Open Sans', sans-serif;
-		  font-size: 12pt;
-		  /*font-weight: 600;*/
-		  color: #000; /*#761F1F;*/
-		}
-		.activity_header_sub {
-		  font-size: 10pt;
-		}
-		.section_sub ul {
-		  list-style-type: disc;
-		  padding-left: 22px;
-		  margin-top: 6px;
-		}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qiming Bao | AI Research Scientist / Research Engineer | LLMs, VLMs, Reasoning, Document AI</title>
+<meta name="description" content="Qiming Bao is an AI research scientist and engineer working on LLM reasoning, long-context vision-language models and document AI. PhD in Computer Science, University of Auckland.">
+<link rel="canonical" href="https://14h034160212.github.io/">
+<link rel="icon" type="image/jpeg" href="./qiming.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Index-First · genre: editorial · theme: Almanac (deal 1/3, seed personal-academic-homepage-research-9d10·38859595·2026-12-12·r0) · redesign: full
+ * hero: Split (statement left, the sheet of roles right) · nav: edge-aligned wordmark and section links · footer: links and the long version · imagery: none · signature: the record set as a reference book, every entry a ruled row with mono years
+ * axes: mid/grotesk-sans/chromatic-magenta · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V2 · weakest: R, long lists stay complete but are set as tables so they scan instead of read */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(84% 0.012 245); --color-paper-2: oklch(81% 0.012 245); --color-paper-3: oklch(77% 0.012 245);
+  --color-ink: oklch(16% 0.020 245); --color-ink-2: oklch(24% 0.018 245); --color-muted: oklch(38% 0.016 245);
+  --color-rule: oklch(73% 0.013 240); --color-rule-2: oklch(32% 0.018 240);
+  --color-accent: oklch(45% 0.180 350); --color-accent-2: oklch(37% 0.160 350); --color-accent-ink: oklch(97% 0.006 245); --color-focus: oklch(46% 0.190 350);
+  --color-sheet: oklch(93.5% 0.008 245);
+  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Newsreader", ui-serif, Georgia, serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-card: 0; --radius-pill: 2px; --rule-hair: 1px; --rule-bar: 2px; --shadow-card: none;
+  --tracking-display: -0.02em; --display-weight: 600;
+}
 
-		.section_sub li {
-		  margin-bottom: 6px;
-		}
-		header p {
-		  margin: 8px 0;
-		}
-        header { background-color: #f1f1f1; padding: 20px; text-align: center; }
-        section { margin: 20px 0; }
-        h2 { color: #333; }
-        ul { padding-left: 0; }
-        li { margin-bottom: 10px; }
-    </style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 700); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+.num, .figure, td.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-slot] { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--color-paper-2, var(--color-paper)), var(--color-paper-3, var(--color-paper))); }
+[data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+[data-slot]:has(> img) > :not(img):not([data-keep]) { display: none !important; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+/* photographs: muted */
+[data-slot] > img { filter: saturate(0.65) contrast(0.97); }
 
-    <!-- Knowledge Panel / JSON-LD structured data -->
-    <script type="application/ld+json">
+:root { --container: 1200px; }
+body { color: var(--color-ink-2); }
+h1, h2, h3 { color: var(--color-ink); }
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); background: var(--color-sheet); padding: var(--space-xs) var(--space-sm); z-index: var(--z-modal); }
+.skip:focus-visible { top: var(--space-md); }
+.nav { border-bottom: var(--rule-hair) solid var(--color-rule-2); background: var(--color-paper); position: sticky; top: 0; z-index: var(--z-sticky-nav); }
+.nav .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 56px; }
+.wordmark { font: 600 var(--text-md)/1 var(--font-display); color: var(--color-ink); text-decoration: none; letter-spacing: var(--tracking-display); }
+.nav ul { display: flex; flex-wrap: wrap; gap: var(--space-md); list-style: none; margin: 0; padding: 0; font: 500 var(--text-sm)/1 var(--font-display); }
+.nav ul a { text-decoration: none; color: var(--color-ink-2); padding-block: var(--space-xs); }
+.nav ul a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
+a { color: var(--color-ink); text-decoration-color: var(--color-accent); text-underline-offset: 0.15em; transition: text-decoration-thickness var(--dur-micro) var(--ease-out); }
+a:hover { text-decoration-thickness: 2px; }
+a:active { color: var(--color-accent-2); }
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: start; padding-block: var(--space-2xl) var(--space-3xl); }
+.hero h1 { letter-spacing: -0.035em; line-height: 0.95; }
+.hero .lead { margin-top: var(--space-lg); color: var(--color-ink-2); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+.btn { display: inline-flex; align-items: center; min-height: 44px; border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); padding: var(--space-sm) var(--space-lg); font: 500 var(--text-sm)/1 var(--font-display); color: var(--color-ink); background: transparent; text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-paper-2); }
+.btn:active { background: var(--color-paper-3); }
+.btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-2); }
+.btn--primary:active { background: var(--color-accent-2); color: var(--color-paper); }
+.profiles { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); font-size: var(--text-sm); }
+.counters { margin-top: var(--space-md); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); min-height: 28px; }
+.counters img { height: 20px; width: auto; }
+.sheet { background: var(--color-sheet); border-top: var(--rule-bar) solid var(--color-ink); padding: var(--space-lg) var(--space-lg) var(--space-md); }
+.sheet h2 { font-size: var(--text-title); max-width: none; }
+.sheet .note { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); font-style: italic; }
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; }
+td, th { text-align: left; vertical-align: top; padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+th[scope="row"] { font-weight: 500; color: var(--color-ink); width: 30%; }
+thead th { font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); border-top: 0; border-bottom: var(--rule-bar) solid var(--color-rule-2); }
+td.num { font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; width: 7.5rem; padding-top: 0.6rem; }
+.sheet td.num { width: auto; text-align: right; padding-right: 0; }
+.sheet th[scope="row"] { width: 44%; }
+section.part { padding-block: var(--space-2xl); border-top: var(--rule-bar) solid var(--color-rule-2); }
+.part-head { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); align-items: start; }
+.part-head > p { color: var(--color-muted); max-width: 52ch; }
+.part-body { margin-top: var(--space-xl); }
+.part h3 { margin: var(--space-xl) 0 var(--space-sm); font-size: var(--text-lg); }
+.part h3:first-child { margin-top: 0; }
+.about { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.about h3 { margin-top: 0; }
+.about p { margin-top: var(--space-xs); }
+.title { display: block; color: var(--color-ink); font-weight: 500; }
+.venue { display: block; font-family: var(--font-display); font-size: var(--text-md); font-weight: 500; color: var(--color-ink-2); }
+.authors { display: block; font-size: var(--text-sm); color: var(--color-muted); }
+.authors u { text-decoration-color: var(--color-muted); }
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); margin-top: var(--space-2xs); }
+a.tag { font-size: var(--text-sm); color: var(--color-muted); }
+a.tag:hover { color: var(--color-ink); }
+code { font-family: var(--font-outlier); font-size: 0.875em; }
+ul.plain { list-style: none; margin: 0; padding: 0; }
+ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); }
+.band--ink { background: var(--color-ink); color: var(--color-paper); padding-block: var(--space-2xl); }
+.band--ink h2 { color: var(--color-sheet); }
+.band--ink a { color: var(--color-sheet); }
+.band--ink .facts { margin-top: var(--space-lg); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.band--ink .facts p { color: var(--color-paper); }
+.footer { border-top: var(--rule-bar) solid var(--color-rule-2); padding-block: var(--space-xl) var(--space-2xl); font-size: var(--text-sm); color: var(--color-muted); }
+.footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); }
+@media (max-width: 60rem) {
+  .hero, .part-head, .about, .band--ink .facts { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .nav ul { display: none; }
+  th[scope="row"] { width: 40%; }
+}
+@media (max-width: 40rem) {
+  td.num { width: 4.5rem; }
+  .conf td:nth-child(4), .conf thead th:nth-child(4) { display: none; }
+}
+</style>
+<script type="application/ld+json">
 	{
 	  "@context": "https://schema.org",
 	  "@type": "ProfilePage",
@@ -142,463 +201,320 @@
 	</script>
 </head>
 <body>
-    <header>
-        <h1>Qiming Bao</h1>
-		<p><strong>AI Research Scientist / Research Engineer</strong></p>
-		<p>AI Research Scientist and Research Engineer specializing in LLMs, long-context VLMs, logical reasoning, multimodal document AI, and intelligent document processing. PhD in Computer Science, University of Auckland.</p>
-		<p>AI Researcher and Engineer @ <a href="https://xtracta.com/">Xtracta</a></p>
-		<p>Research Fellow @ <a href="https://www.ai-circle.org/">AI Circle</a></p>
-		<p>LLMs + Long-Context VLMs + Logical Reasoning + Intelligent Document Processing</p>
-		<p>Ex-<a href="https://www.aiit.org.cn/p_enPage">AIIT, Peking University</a>, MSRA, Samsung AI UK</p>
-		<p>PhD, Strong AI Lab & NAOInstitute, University of Auckland</p>
-		<a href="https://qiming-bao.pages.dev/" target="_blank" style="text-decoration: none;">
-			<img src="https://img.shields.io/badge/-Homepage-purple?style=flat-square&logo=homepage&logoColor=white" alt="Homepage">
-		</a>&nbsp;&nbsp;
-		
-		<a href="https://www.linkedin.com/in/qiming-bill-bao/" target="_blank" style="text-decoration: none;">
-			<img src="https://img.shields.io/badge/-LinkedIn-blue?style=flat-square&logo=Linkedin&logoColor=white" alt="LinkedIn">
-		</a>&nbsp;&nbsp;
-		
-		<a href="https://github.com/14H034160212" target="_blank" style="text-decoration: none;">
-			<img src="https://img.shields.io/badge/-GitHub-black?style=flat-square&logo=GitHub&logoColor=white" alt="GitHub">
-		</a>&nbsp;&nbsp;
-
-		<a href="mailto:bqmbill714@gmail.com" target="_blank" style="text-decoration: none;">
-			<img src="https://img.shields.io/badge/-Gmail-red?style=flat-square&logo=Gmail&logoColor=white" alt="Gmail">
-		</a>&nbsp;&nbsp;
-
-		<a href="https://scholar.google.com/citations?user=t-PqsgcAAAAJ&hl=en" target="_blank" style="text-decoration: none;">
-			<img src="https://img.shields.io/badge/-Google%20Scholar-blue?style=flat-square&logo=Google%20Scholar&logoColor=white" alt="Google Scholar">
-		</a>&nbsp;&nbsp;
-
-		<a href="https://www.researchgate.net/profile/Qiming-Bao" target="_blank" style="text-decoration: none;">
-    		<img src="https://img.shields.io/badge/-ResearchGate-00CCBB?style=flat-square&logo=ResearchGate&logoColor=white" alt="ResearchGate">
-		</a>&nbsp;&nbsp;
-		
-		<a href="https://dblp.org/pid/126/9037-1.html" target="_blank" style="text-decoration: none;">
-			<img src="https://img.shields.io/badge/-DBLP-yellow?style=flat-square&logo=DBLP&logoColor=white" alt="DBLP">
-		</a>&nbsp;&nbsp;
-
-	    <a href="https://orcid.org/0000-0002-1000-7383" target="_blank" style="text-decoration: none;">
-			<img src="https://img.shields.io/badge/-ORCID-green?style=flat-square&logo=ORCID&logoColor=white" alt="DBLP">
-		</a>&nbsp;&nbsp;
-
-		<a href="https://x.com/qiming_bao" target="_blank" style="text-decoration: none;">
-			<img src="https://img.shields.io/badge/-Twitter-blue?style=flat-square&logo=X&logoColor=white&link=https://x.com/qiming_bao" alt="Twitter">
-		</a>&nbsp;&nbsp;
-		
-		<a href="https://14h034160212.github.io/cv.html" target="_blank" style="text-decoration: none;">
-			<img src="https://img.shields.io/badge/-CV-brown?style=flat-square&logo=CV&logoColor=white" alt="CV">
-		</a>&nbsp;&nbsp;
-	    <!--
-		
-			<img src="https://img.shields.io/badge/-简历-purple?style=flat-square&logo=简历&logoColor=white" alt="简历">
-		-->
-		<p style="margin-top:10px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap"><a href="https://hits.sh/14h034160212.github.io/index/" style="display:inline-flex;line-height:0" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/index.svg?label=visitors&color=0969da" alt="visitors" style="display:block;height:20px"></a><a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
-    </header>
-    <div class="container">
-		<section>
-			<h2>Personal Details</h2>
-
-			<h3>Current Role</h3>
-			<p>
-				Qiming Bao is an AI Research Scientist and Engineer at <a href="https://xtracta.com/">Xtracta</a> in Auckland, New Zealand, working on multimodal document AI, intelligent document processing, and production-oriented vision-language model adaptation. His current work includes continual training and evaluation of models such as Qwen3.5, Gemma, InternVL, and Qwen-VL with PEFT/LoRA adapters, FlashAttention 2, and GPTQ int4 quantization, as well as long-context optimization for document understanding models such as LayoutLMv3 and ERNIE-LayoutX through efficient attention mechanisms, global attention masks, multimodal pre-training replication, and deployment-focused system improvements. Since December 2026 he is also a Research Fellow at <a href="https://www.ai-circle.org/">AI Circle</a>, a global research community working on post-training and model evaluation.
-			</p>
-
-			<h3>PhD &amp; Research</h3>
-			<p>
-				Qiming Bao received his PhD in Computer Science from the <a href="https://www.ai.ac.nz/sail/">Strong AI Lab</a> and <a href="https://www.naoinstitute.auckland.ac.nz/">NAOInstitute</a> at the University of Auckland, supervised by Professor <a href="https://profiles.auckland.ac.nz/m-witbrock">Michael Witbrock</a> and Associate Professor <a href="https://profiles.auckland.ac.nz/jiamou-liu">Jiamou Liu</a>. His research focuses on large language models, post-training and alignment, logical reasoning, neural-symbolic AI, multimodal document AI, and world-model-inspired cognitive architectures. His recent work includes Hybrid-DPO for balancing logical grounding and fluency in LLMs, Conflict-Aware Fusion for mitigating logic inertia under contradictory evidence, and AMR-based logic-driven data augmentation for robust deductive reasoning. Before joining Xtracta, he worked at <a href="https://www.aiit.org.cn/p_enPage">AIIT at Peking University</a> on automatic abstract generation and GPT-2 based dialogue systems, and also contributed to early medical AI research through projects with <a href="https://orionhealth.com/">Precision Driven Health &amp; Orion Health</a>.
-			</p>
-
-			<h3>Selected Achievements</h3>
-			<p>
-				Qiming has published in leading AI, NLP and multimedia venues including ACM Multimedia, ACL, AAAI, IJCAI, EACL, and IJCLR-NeSy. His AMR-LDA method achieved the #1 ranking on the <a href="https://eval.ai/web/challenges/challenge-page/503/leaderboard/1347">ReClor leaderboard</a>, becoming one of the first systems to exceed 90% accuracy on the hidden test set, and his datasets, including <a href="https://github.com/Strong-AI-Lab/PARARULE-Plus">PARARULE-Plus</a> and <a href="https://github.com/Strong-AI-Lab/AbductionRules">AbductionRules</a>, have been adopted by multiple reasoning benchmark projects such as OpenAI Evals (<a href="https://github.com/openai/evals/pull/648">openai/evals#648</a>, <a href="https://github.com/openai/evals/pull/651">openai/evals#651</a>), <a href="https://arxiv.org/abs/2501.14249">Humanity's Last Exam</a> and <a href="https://arxiv.org/abs/2606.05405">Agents' Last Exam</a>. He also contributed a benchmark task to <a href="https://github.com/harbor-framework/terminal-bench-science/pull/2141">Terminal-Bench Science 2.0</a>, focusing on dual control under latent actuator degradation. He has also developed <a href="https://github.com/modelscope/ms-cookbook/blob/main/content/chapters/chapter-36.md">Mini AI Scientist</a>, an open-source autonomous scientific discovery framework featured in Alibaba ModelScope's official Cookbook, enabling Qwen3-based agents to generate hypotheses, design experiments, execute Python-based evaluations, and verify discovered rules. His presentation on this work has attracted over 26,000 views. He has been awarded an <a href="https://openmined.org/research/grants/">OpenMined Research Grant — Ensembles & Routing (2026–2027)</a>, providing US$2,000 in research funding and up to US$5,000 in compute support for research on model ensembles, routing, and composition. He has delivered invited talks or academic visits at institutions including Microsoft Research Asia, Samsung AI Center Cambridge UK, Zhejiang University, the University of Melbourne, the Chinese Academy of Sciences, the University of Massachusetts Amherst, Penn State University, Tsinghua University, Max Planck Institute for Software Systems, Technical University of Munich, University of Waterloo and Vector Institute.
-			</p>
-		</section>
-        <section>
-			<h2>Education</h2>
-			<ul class="tight">
-				<li>Ph.D. in Computer Science, University of Auckland (2020–2025)</li>
-				<li>B.Sc. (Honours) in Computer Science, First Class, University of Auckland (2018–2019)</li>
-			</ul>
-		</section>
-        <section>
-			<h2>Research Interests</h2>
-			<p>Large Language Models (LLMs), Vision-Language Models (VLMs), Long-Context Modeling, Logical Reasoning, Neural-Symbolic AI, Multimodal Document AI, Intelligent Document Processing, Document Understanding, OCR, and Information Extraction.</p>
-		</section>
-        <section>
-            <h2>Publications</h2>
-			<ul class="tight">
-                <li><u>Qiming Bao</u>*, Chenyuan Zhang*, Libo Qin, Min Zhang. <em>MultiMER: Vocabulary-Aligned Multi-Model Ensemble for Fine-grained Emotion Recognition</em>, <b>Proceedings of the 34th ACM International Conference on Multimedia (ACM MM 2026) [<a href="https://dl.acm.org/doi/abs/10.1145/3767308.3838611">Paper link</a>] [<a href="https://github.com/14H034160212/MultiMER">Source code</a>] [<a href="acmmm_multimer.pdf">Award certificate</a>]</b> (1st Place, MER2026 Challenge Track 2; *equal contribution)</li>
-                <li><u>Qiming Bao</u>, Sherry J. H. Feng, Kim Chester Eugenio, Meng Fon. <em>Surrogate Substitution Preserves PHI Detectability: A Multi-Detector Equivalence Study</em>, <b><a href="https://ml4h.ahli.cc/">Proceedings of Machine Learning Research (PMLR) (2026)</a> [<a href="https://arxiv.org/abs/2608.03172">Paper link</a>] [<a href="https://github.com/Custodian-Labs/guardian-layer-phi-benchmark">Source code</a>]</b></li>
-				<li><u>Qiming Bao</u>. <em>Developing And Assessing Language Models For Logical Reasoning Over Natural Language</em> <b>[<a href="https://researchspace.auckland.ac.nz/items/c137d667-49c5-4fa4-9da0-c2e74e3d426f">PhD Thesis Link</a>] </b></li>
-				<li><u>Qiming Bao</u>, Juho Leinonen, Alex Yuxuan Peng, Wanjun Zhong, Tim Pistotti, Alice Huang, Paul Denny, Michael Witbrock, Jiamou Liu. <em>Exploring Iterative Enhancement for Improving Learnersourced Multiple-Choice Question Explanations with Large Language Models</em>, <b><a href="https://eaai-conf.github.io/year/eaai-25.html">Proceedings of the AAAI Conference on Artificial Intelligence (2025)</a> [<a href="https://ojs.aaai.org/index.php/AAAI/article/view/35164">Paper link</a>] [<a href="https://github.com/Strong-AI-Lab/Explanation-Generation">Source code</a>]</b></li>
-				<li><u>Qiming Bao</u>, Alex Peng, Zhenyun Deng, Wanjun Zhong, Gaël Gendron, Neşet Tan, Nathan Young, Yang Chen, Yonghua Zhu, Michael Witbrock, Jiamou Liu. <em>Abstract Meaning Representation-Based Logic-Driven Data Augmentation for Logical Reasoning.</em>, the Findings of <b><a href="https://2024.aclweb.org/">ACL-24</a> [<a href="https://eval.ai/web/challenges/challenge-page/503/leaderboard/1347">#1 on the ReClor Leaderboard</a>] [<a href="https://aclanthology.org/2024.findings-acl.353/">Paper link</a>] [<a href="https://github.com/Strong-AI-Lab/Logical-Equivalence-driven-AMR-Data-Augmentation-for-Representation-Learning">Source code</a>]</b></li>
-				<li><u>Qiming Bao</u>, Juho Leinonen, Alex Yuxuan Peng, Wanjun Zhong, Tim Pistotti, Alice Huang, Paul Denny, Michael Witbrock, Jiamou Liu. <em>Exploring Iterative Enhancement for Improving Learnersourced Multiple-Choice Question Explanations with Large Language Models</em>, <b><a href="https://agiworkshop.github.io/">AGI@ICLR 2024</a> [<a href="http://arxiv.org/abs/2309.10444">Paper link</a>] [<a href="https://github.com/Strong-AI-Lab/Explanation-Generation">Source code</a>]</b></li>
-				<li><u>Qiming Bao</u>, Gaël Gendron, Alex Peng, Neset Tan, Michael Witbrock, Jiamou Liu. <em>Assessing and Enhancing the Robustness of Large Language Models with Task Structure Variations for Logical Reasoning.</em>, <b>ICONIP-24 [<a href="https://arxiv.org/abs/2310.09430">Paper link</a>] [<a href="https://github.com/Strong-AI-Lab/Logical-and-abstract-reasoning">Source code</a>]</b></li>
-				<li><u>Qiming Bao</u>, Gaël Gendron, Alex Peng, Neset Tan, Michael Witbrock, Jiamou Liu. <em>A Systematic Evaluation of Large Language Models on Out-of-Distribution Logical Reasoning Tasks.</em>, <b><a href="https://bigmodel.ai/llm-ijcai23">LLM@IJCAI'23</a> [<a href="https://arxiv.org/abs/2310.09430">Paper link</a>] [<a href="https://github.com/Strong-AI-Lab/Logical-and-abstract-reasoning">Source code</a>]</b></li>
-				<li><u>Qiming Bao</u>, Alex Peng, Zhenyun Deng, Wanjun Zhong, Gaël Gendron, Neşet Tan, Nathan Young, Yang Chen, Yonghua Zhu, Michael Witbrock, Jiamou Liu. <em>Enhancing Logical Reasoning of Large Language Models through Logic-Driven Data Augmentation.</em>, <b><a href="https://bigmodel.ai/llm-ijcai23">LLM@IJCAI'23</a> [<a href="https://eval.ai/web/challenges/challenge-page/503/leaderboard/1347">#1 on the ReClor Leaderboard</a>] [<a href="https://arxiv.org/abs/2305.12599">Paper link</a>] [<a href="https://github.com/Strong-AI-Lab/Logical-Equivalence-driven-AMR-Data-Augmentation-for-Representation-Learning">Source code</a>]</b></li>
-				<!--<li><u>Qiming Bao</u>, Alex Peng, Zhenyun Deng, Wanjun Zhong, Neset Tan, Nathan Young, Yang Chen, Yonghua Zhu, Michael Witbrock, Jiamou Liu. <em>Contrastive Learning with Logic-driven Data Augmentation for Logical Reasoning over Text.</em>, <b>arXiv preprint arXiv:2305.12599 (2023)</b></li>-->
-				<li><u>Qiming Bao</u>, Alex Peng, Tim Hartill, Neset Tan, Zhenyun Deng, Michael Witbrock, Jiamou Liu. <em>Multi-Step Deductive Reasoning Over Natural Language: An Empirical Study on Out-of-Distribution Generalisation</em>, <b><a href="http://ceur-ws.org/Vol-3212/">IJCLR-NeSy-22</a> [<a href="https://arxiv.org/abs/2207.14000">Paper link</a>] [<a href="https://github.com/Strong-AI-Lab/Multi-Step-Deductive-Reasoning-Over-Natural-Language">Source code and dataset</a>] [<a href="http://ilp.doc.ic.ac.uk/ijclr22_videos/NeSy%20Session%205%20-%20Thursday%2029th%20-%2014_40%20-%2015_50%20(BST)%20includes%20NeSy%20Invited%20Talk%20William%20Cohen.mp4">Presentation recording</a>]</b></li>
-				<li>Nathan Young, <u>Qiming Bao</u>, Joshua Ljudo Bensemann, Michael J. Witbrock. <em>AbductionRules: Training Transformers to Explain Unexpected Inputs</em>, the Findings of <b><a href="https://2022.aclweb.org/">ACL-22</a> [<a href="https://aclanthology.org/2022.findings-acl.19/">Paper link</a>] [<a href="https://github.com/Strong-AI-Lab/AbductionRules">Source code</a>]</b></li>
-				<li>Gaël Gendron, <u>Qiming Bao</u>, Michael Witbrock, Gillian Dobbie. <em>Large Language Models Are Not Strong Abstract Reasoners</em>, <b><a href="https://ijcai24.org/">IJCAI 2024</a> [<a href="https://www.ijcai.org/proceedings/2024/693">Paper link</a>] [<a href="https://github.com/Strong-AI-Lab/Logical-and-abstract-reasoning">Source code and evaluation platform</a>]</b></li>
-				<li>Lin Ni, <u>Qiming Bao</u>, Xiaoxuan Li, Qianqian Qi, Paul Denny, Jim Warren, Michael Witbrock, Jiamou Liu. <em>DeepQR: Neural-based Quality Ratings for Learnersourced Multiple-Choice Questions</em>, <b><a href="https://aaai.org/conference/aaai/aaai-22/eaai-22/">Proceedings of the AAAI Conference on Artificial Intelligence (2022)</a> [<a href="https://ojs.aaai.org/index.php/AAAI/article/view/21562">Paper link</a>]</b></li>
-				<li>Qianqian Qi, <u>Qiming Bao</u>*, Alex Yuxuan Peng, Jiamou Liu, Michael Witbrock. <em>Enhancing Data Augmentation with Knowledge-Enriched Data Generation via Dynamic Prompt-Tuning Method</em>, <b><a href="https://ieeexplore.ieee.org/xpl/conhome/10649807/proceeding">IJCNN-24</a> [<a href="https://ieeexplore.ieee.org/abstract/document/10651072/">Paper link</a>]</b></li>
-					<li>Qianqian Qi, <u>Qiming Bao</u>*, Alex Yuxuan Peng, Jiamou Liu, Michael Witbrock. <em>A Dynamic Prompt-tuning Method for Data Augmentation with Associated Knowledge</em>, <b><a href="https://openreview.net/group?id=ICLR.cc/2023/TinyPapers">ICLR-23 TinyPapers</a> [<a href="https://openreview.net/forum?id=hli7A0ioiS_">Paper link</a>]</b></li>
-				<li>Gaël Gendron, <u>Qiming Bao</u>, Michael Witbrock, Gillian Dobbie. <em>Large Language Models Are Not Strong Abstract Reasoners Yet</em>, <b><a href="https://agiworkshop.github.io/">AGI@ICLR 2024</a> [<a href="https://openreview.net/forum?id=Pc0fPGip78&noteId=Pc0fPGip78">Paper link</a>] [<a href="https://github.com/Strong-AI-Lab/Logical-and-abstract-reasoning">Source code and evaluation platform</a>]</b></li>
-				<li><u>Qiming Bao</u>, Lin Ni, Jiamou Liu. <em>HHH: An Online Medical Chatbot System based on Knowledge Graph and Hierarchical Bi-Directional Attention</em>, <b><a href="https://acsw.core.edu.au/2020-acsw-home">ACSW-20</a> [<a href="https://arxiv.org/abs/2002.03140">Paper link</a>] [<a href="https://github.com/14H034160212/HHH-An-Online-Question-Answering-System-for-Medical-Questions">Source code</a>] [<a href="https://www.youtube.com/redirect?event=comments&redir_token=QUFFLUhqbWtqVHRmbzdQYVJFSW9odl9qZF9CWTdxUXdvQXxBQ3Jtc0ttQjRBdktkOFQ1enpvUGk1X0ZLT0hIb3g5WnhZWjVyVjFiVUQ1STdTeW9pMXdpYlJWSk9xeVA0Y01Qbm85bkQtRWxjdlk5TWdfY2I0OFNIazBhRkFoNEN6YmdjYTFaVnh3Ynkyel9LQjNhbkZ4WGxwQQ&q=https%3A%2F%2Fdocs.google.com%2Fpresentation%2Fd%2F15BfDM07IdUJiqONTAXAhIk3Y8a6oWn_2%2Fedit%3Fusp%3Dsharing%26ouid%3D116744487318855501460%26rtpof%3Dtrue%26sd%3Dtrue&stzid=UgxhkQ3dcho0vzjqWIV4AaABAg">Presentation slide</a>] [<a href="https://youtu.be/zTK3zZtxHs4">Recording</a>]</b></li>
-				<!--<li>Joshua Bensemann, <u>Qiming Bao</u>, Gaël Gendron, Tim Hartill, Michael Witbrock. <em>Relating Blindsight and AI: A Review</em>, <b>Journal of Artificial Intelligence and Consciousness (2021)</b></li>-->
-				<!--<li><u>Qiming Bao</u>, Michael Witbrock, Jiamou Liu. <em>From Symbolic Logic Reasoning to Soft Reasoning: A Neural-Symbolic Paradigm</em>, <b>NZAIR (2021) Workshop Poster</b></li>-->
-				<li>Zhongsheng Wang, Jiamou Liu, <u>Qiming Bao</u>, Hongfei Rong, Jingfeng Zhang. <em>ChatLogic: Integrating Logic Programming with Large Language Models for Multi-step Reasoning</em>, <b><a href="https://ieeexplore.ieee.org/xpl/conhome/10649807/proceeding">IJCNN 2024</a> [<a href="https://ieeexplore.ieee.org/document/10650138">Paper link</a>] [<a href="https://github.com/Strong-AI-Lab/ChatLogic">Source code</a>]</b></li>
-					<li>Zhongsheng Wang, Jiamou Liu, <u>Qiming Bao</u>, Hongfei Rong, Jingfeng Zhang. <em>ChatLogic: Integrating Logic Programming with Large Language Models for Multi-step Reasoning</em>, <b><a href="https://nuclear-workshop.github.io/">NucLeaR@AAAI 2024</a> [<a href="https://openreview.net/forum?id=AOqGF7Po7Z">Paper link</a>] [<a href="https://github.com/Strong-AI-Lab/ChatLogic">Source code</a>]</b></li>
-				<li>Neset TAN, Trung Nguyen, Josh Bensemann, Alex Peng, <u>Qiming Bao</u>, Yang Chen, Mark Gahegan, Michael Witbrock. <em>Multi2Claim: Generating Scientific Claims from Multi-Choice Questions for Scientific Fact-Checking</em>, <b><a href="https://2023.eacl.org/">EACL-23</a> [<a href="https://aclanthology.org/2023.eacl-main.194/">Paper link</a>]</b></li>
-				<li>Neset TAN, Alex Peng, Joshua Bensemann, <u>Qiming Bao</u>, Tim Hartill, Mark Gahegan, Michael Witbrock. <em>Input-length-shortening and text generation via attention values</em>, <b><a href="https://www.emc2-ai.org/aaai-23">AAAI-EMC^2-23</a> [<a href="https://arxiv.org/abs/2303.07585">Paper link</a>]</b></li>
-			</ul>
-        </section>
-		<section>
-            <h2>Work & Project Experience</h2>		
-				<div class="section_sub">
-				  <span class="activity_header"><strong>Enhancing Max Sequence Length in Large Multimodal Models</strong></span>
-				  <span class="location">Xtracta, Auckland, New Zealand</span><br />
-				  <span class="activity_header activity_header_sub">Artificial Intelligence Researcher/Engineer</span>
-				  <span class="date">07/2022 &ndash; Present</span>
-
-				  <ul class="tight">
-					<li>Investigated and implemented alternative attention mechanisms to extend the effective sequence length in multi-modal document processing models such as LayoutLMv3 and ERNIE-LayoutX.</li>
-					<li>Applied the sliding window technique and a global attention mask from Longformer to extend the maximum sequence length from 512 to 4096, enabling LayoutLMv3 and ERNIE-LayoutX to achieve higher F1 scores on XFUND, FUNSD, and internal datasets without significantly increasing GPU memory usage.</li>
-					<li>Implemented the multi-task, multimodal pre-training objectives of LayoutLMv3, whose pre-training code Microsoft did not release: masked language modeling, masked image modeling, and word-patch alignment. An independent, tested open-source re-implementation is available at <a href="https://github.com/14H034160212/layoutlmv3-pretraining">14H034160212/layoutlmv3-pretraining</a> and proposed upstream to Microsoft UniLM in <a href="https://github.com/microsoft/unilm/pull/1763">microsoft/unilm#1763</a>.</li>
-					<li>Integrated deepspeed and adapters into ERNIE-LayoutX and LayoutLMv3, which can reduce training costs, result in a smaller model size, and make it easier to deploy in the production environment.</li>
-					<li>Successfully applied for the Research & Development Tax Incentive (RDTI) grants from Callaghan Innovation (New Zealand's Innovation Agency) for both 2022 and 2023, each offering a tax credit equal to 15% of eligible R&D expenditure. This credit can be utilised to reduce the income tax payable by the company.</li>
-					<li>Integrated Flash-Attention 2 into Self-Attention can help ERNIE-LayoutX reduce maximum training GPU memory usage by up to 50% under FP16.</li>
-					<li>Applied affine transformations for data augmentation to train the model and improve the robustness of line alignment issues for document extraction.</li>
-					<li>By using the PEFT adapter, Flash-Attention 2 and GPTQ int4 quantization to continually train the Qwen3-VL-8B and make Qwen3-VL-8B training on 8*H200 GPUs.</li>
-					<li>Adding page embeddings to vision-language models (Qwen3-VL-8B and ERNIE-LayoutX) can improve their performance on fields that frequently appear on each page of a multi-page document (more than 15%), such as supplier names or bank names.</li>
-					<li>Developed a synthetic bounding box generation approach for automatic line extraction, enabling a 200M-parameter encoder model to extract columns with missing values in the first row of bank statements.</li>
-					<li>Developed an agent-based pipeline to automatically review ground-truth data quality, identifying labeling issues in approximately 10% of 12,000 bank statement documents.</li>  
-				  </ul>
-				</div>
-
-				<!-- Kerrio.ai (kept, not removed) 
-				<div class="section_sub">
-				  <span class="activity_header"><strong>Kerrio.ai &mdash; Cognitive ChatGPT Product MVP (GenAI)</strong></span>
-				  <span class="location">Kerrio.ai (Invested by the son of Otto Happel, a German billionaire and former CEO of GEA), Auckland, New Zealand</span><br />
-				  <span class="activity_header activity_header_sub">Hands-on MVP Builder</span>
-				  <span class="date">11/2025 &ndash; Present</span>
-
-				  <ul class="tight">
-					<li>Owned end-to-end delivery of a <strong>cognitive ChatGPT-style AI product MVP</strong>, from use-case definition and rapid prototyping to implementation and iteration based on user feedback.</li>
-					<li>Built a coaching-oriented conversational AI pipeline leveraging LLM prompting and structured training data to improve response quality and user outcomes, focusing on maintainability and fast experimentation.</li>
-					<li>Established an evaluation and iteration loop (data collection &rarr; prompt/logic refinement &rarr; regression checks) to deliver predictable quality improvements across MVP releases.</li>
-					<li>Collaborated with product and stakeholders to translate requirements into technical milestones, delivering in agile sprint cycles.</li>
-					<li>Project reference: <a href="https://github.com/14H034160212/gptcoaching_mi_training">github.com/14H034160212/gptcoaching_mi_training</a></li>
-					<li>Demo reference: <a href="http://gptcoaching-mi-training.pages.dev/">gptcoaching-mi-training.pages.dev</a></li>
-				  </ul>
-				</div>
-				-->
-
-			    <!--
-				<div class="section_sub">
-				  <span class="activity_header"><strong>Adjunct Associate Professor</strong></span>
-				  <span class="location">Beijing International Studies University (BISU), Beijing, China</span><br />
-				  <span class="activity_header activity_header_sub">Adjunct Associate Professor</span>
-				  <span class="date">2025 &ndash; Present</span>
-
-				  <ul class="tight">
-					<li>Adjunct appointment since 2025; involved in academic collaboration and mentoring on AI/NLP/multimodal systems.</li>
-					<li><strong>Research focus (BISU): Multimodal Experiments for Short Drama Translation</strong> (Subtitle Recognition + Translation + TTS).
-					  Built a multimodal subtitle translation system for short dramas, covering <strong>Subtitle Recognition (VLM/OCR)</strong>,
-					  <strong>Subtitle Translation (LoRA fine-tuning)</strong>, and <strong>Japanese TTS (zero-shot voice cloning)</strong>,
-					  with scripted evaluation and reproducible environments.
-					  Project reference: <a href="https://github.com/14H034160212/translation">github.com/14H034160212/translation</a>
-					</li>
-					<li>Subtitle recognition benchmarking across Qwen2-VL / Qwen3-VL / InternVL2 and traditional OCR baselines (EasyOCR, RapidOCR);
-					  ran <strong>FPS sensitivity ablation (1fps/2fps/5fps)</strong> and temporal deduplication to improve subtitle recall for fast-paced dialogue.</li>
-					<li>TTS comparison (GPT-SoVITS v3 / F5-TTS / EdgeTTS) using Whisper-based <strong>WER/CER</strong>;
-					  implemented <strong>Adaptive Fusion (ASR + OCR)</strong> to correct ASR hallucinations using visual context.</li>
-					<li><strong>Status:</strong> Manuscript is <strong>under submission</strong>. This achievement was used as supporting material for the 2026 application to the NSFC Young Scientists Fund.</li>
-				  </ul>
-				</div>
-			    -->
-
-				<!-- Optional: Applied AI projects (kept concise, with CI/CD keywords) 
-				<div class="section_sub">
-				  <span class="activity_header"><strong>Applied AI Systems &amp; Decision Optimisation (Selected Projects)</strong></span>
-				  <span class="location">Auckland, New Zealand</span><br />
-				  <span class="activity_header activity_header_sub">Personal / Mentored Engineering Projects</span>
-				  <span class="date">2025 &ndash; Present</span>
-
-				  <ul class="tight">
-					<li><strong>AlphaTrader</strong> — OpenClaw + DeepSeek stock prediction / signal + backtesting platform; includes <strong>Docker</strong>, <strong>GitHub Actions</strong>, <strong>unit tests</strong>, <strong>automated regression tests</strong>, and reproducible experiment pipelines.
-					  Project reference: <a href="https://github.com/14H034160212/AlphaTrader">github.com/14H034160212/AlphaTrader</a>
-					</li>
-					<li><strong>AuroraBid</strong> — RL + Bandit ad bidding / auction demo (OAG Career mentor); includes reproducible simulation runs with <strong>CI/CD automation</strong>, tests, and experiment tracking patterns.
-					  Project reference: github.com/14H034160212/AuroraBid
-					  Demo reference: <a href="https://aurorabid.pages.dev/">aurorabid.pages.dev</a>
-					</li>
-				  </ul>
-				</div>
-				-->
-
-				<div class="section_sub">
-				  <span class="activity_header"><strong>Large Language Model and Logical Reasoning (Ph.D. Main Topic)</strong></span>
-				  <span class="location">UoA, Auckland, New Zealand</span><br />
-				  <span class="activity_header activity_header_sub">Research &amp; Development Project Leader/Developer</span>
-				  <span class="date">02/2020 &ndash; 09/2025</span>
-
-				  <ul class="tight">
-					<li>Recipient of research funding for the project Strong AI Lab (Grant No. 5000675), awarded by the Tertiary Education Commission under the Entrepreneurial Research Funding program, with a total grant amount of NZD 9.6 million. Qiming Bao was primarily responsible for the logical reasoning research direction within this project.</li>
-					<li>We have developed an iterative enhancement framework based on LLM for generating explanations. The framework iteratively interacts between an explanation generation module ad an explanation evaluation module to enhance the quality of the generated explanations. Our paper has been accepted by AAAI Proceedings (2025) and AGI@ICLR (2024).
-					  <a href="https://ojs.aaai.org/index.php/AAAI/article/view/35164">paper</a> and <a href="https://github.com/Strong-AI-Lab/Explanation-Generation">source code</a>.
-					</li>
-					<li>Our method "AMR-LDA" (GPT-4 + AMR-LDA Prompt Augmentation) achieved #1 on the
-					  <a href="https://eval.ai/challenge/503/leaderboard/1347">ReClor leaderboard</a>.
-					  We are the first group scored above 90% on the hidden test set around the world. Our paper has been accepted by the Findings of ACL-24 and LLM@IJCAI'23 respectively.
-					  <a href="https://aclanthology.org/2024.findings-acl.353/">paper</a>,
-					  <a href="https://github.com/Strong-AI-Lab/Logical-Equivalence-driven-AMR-Data-Augmentation-for-Representation-Learning">source code</a>
-					  and <a href="https://huggingface.co/qbao775/AMR-LE-DeBERTa-V2-XXLarge-Contraposition">model weights</a>.
-					</li>
-					<li>We evaluated generative and discriminative large language models on out-of-distribution logical reasoning tasks. While these models perform well on standard benchmarks, even minor changes in the input lead to significant performance drops, highlighting their limited reasoning capabilities. Our paper was accepted at LLM@IJCAI'23
-					  <a href="http://arxiv.org/abs/2310.09430">paper</a> and IJCAI 2024
-					  <a href="https://arxiv.org/abs/2305.19555">paper</a> (cited over 100 times), and the corresponding
-					  <a href="https://github.com/Strong-AI-Lab/Logical-and-abstract-reasoning">source code</a> is available on GitHub.
-					</li>
-					<li>To address depth imbalance in multi-step reasoning datasets and enhance model performance, we created the IMA-GloVe-GA model, combining DeepLogic with Gated Attention. Additionally, we developed a larger dataset, PARARULE-Plus, for deep multi-step reasoning over natural language. We published the
-					  <a href="https://ceur-ws.org/Vol-3212/paper15.pdf">paper</a>,
-					  <a href="https://github.com/Strong-AI-Lab/Multi-Step-Deductive-Reasoning-Over-Natural-Language">code and data</a>
-					  and <a href="http://ilp.doc.ic.ac.uk/ijclr22_videos/NeSy%20Session%205%20-%20Thursday%2029th%20-%2014_40%20-%2015_50%20(BST)%20includes%20NeSy%20Invited%20Talk%20William%20Cohen.mp4">presentation recording</a>
-					  on IJCLR-NeSy-22.
-					</li>
-					<li>We built up a dataset called AbductionRules to increase the Transformer's performance on the tasks requiring abduction reasoning. We published the
-					  <a href="https://aclanthology.org/2022.findings-acl.19/">paper</a>,
-					  <a href="https://github.com/Strong-AI-Lab/AbductionRules">code and data</a>
-					  on the Findings of ACL-22.
-					</li>
-					<li>PARARULE Plus (Multi-step deductive reasoning) and AbductionRules (Abductive reasoning) datasets are collected and merged as part of
-					  <a href="https://www.logitorch.ai/">LogiTorch.ai</a>,
-					  <a href="https://github.com/FreedomIntelligence/ReasoningNLP">ReasoningNLP</a>,
-					  <a href="https://github.com/zjunlp/Prompt4ReasoningPapers">Prompt4ReasoningPapers</a>,
-					  <a href="https://github.com/openai/evals/pull/651">OpenAI/Evals</a>,
-					  <a href="https://github.com/MLGroupJLU/LLM-eval-survey">A Survey on Evaluation of Large Language Models</a>
-					  and <a href="https://github.com/spcl/x1">Reasoning Language Models: A Blueprint</a>.
-					</li>
-					<li>OpenAI Evals contributions:
-					  <a href="https://github.com/openai/evals/pull/648">github.com/openai/evals#648</a>,
-					  <a href="https://github.com/openai/evals/pull/651">github.com/openai/evals#651</a>.
-					</li>
-					<li>Additional reinforcement learning projects:
-					  <a href="https://github.com/14H034160212/Explanation-Generation">github.com/14H034160212/Explanation-Generation</a>
-					  and <a href="https://github.com/14H034160212/lemo">github.com/14H034160212/lemo</a>.
-					</li>
-				  </ul>
-				</div>
-
-				<div class="section_sub">
-				  <span class="activity_header"><strong>Abstract Extraction and Multi-Turn Dialogue System</strong></span>
-				  <span class="location">Advanced Institute of Information Technology, Peking University, Hangzhou, China</span><br />
-				  <span class="activity_header activity_header_sub">Research and Development Engineer</span>
-				  <span class="date">11/2019 &ndash; 02/2020</span>
-
-				  <ul class="tight">
-					<li>We developed and researched a robot-based system including automatic abstract extraction, text segmentation, theme prediction, and multi-turn question answering. <!--<a href="https://14h034160212.github.io/portofolio/aiit/index.html">Demo link</a>.--></li>
-					<li>Investigation and standard documentation of robot-related technologies.</li>
-					<li>We built a well-encapsulated API to implement meeting record document processing based on the abstract extraction, text segmentation, and theme prediction.</li>
-				  </ul>
-				</div>
-
-				<div class="section_sub">
-				  <span class="activity_header"><strong>HHH: An Online Medical Chatbot System</strong></span>
-				  <span class="location">Precision Driven Health &amp; Orion Health, Auckland, New Zealand</span><br />
-				  <span class="activity_header activity_header_sub">Research Project Leader and Developer</span>
-				  <span class="date">11/2018 &ndash; 04/2019</span>
-
-				  <ul class="tight">
-					<li>We developed a medical text similarity algorithm called HBAM using Pre-trained Language Model and Knowledge Graph.</li>
-					<li>Compared with BERT and MaLSTM models, HBAM performs higher test accuracy than the two Deep Learning models respectively
-					  <a href="https://github.com/14H034160212/HHH-An-Online-Question-Answering-System-for-Medical-Questions">code (#star: 90+)</a>,
-					  <a href="https://www.hinz.org.nz/news/461570/An-online-system-for-answering-medical-questions.htm">news</a>,
-					  <a href="https://youtu.be/zTK3zZtxHs4">recording</a>
-					  and <a href="https://arxiv.org/abs/2002.03140">published paper (#citation: 90+)</a> on ACSW-20.
-					</li>
-					<li>
-  					<strong>NEW:</strong> Built a medical <strong>PII detection and redaction</strong> pipeline using <strong>spaCy</strong> for privacy-preserving training and inference. The project has secured <strong>AUT Venture investment (NZD 60,000)</strong> and led to the establishment of <a href="https://www.custodianlabs.io/" target="_blank" rel="noopener noreferrer"><strong>Custodian Labs</strong></a>. We also developed a toolkit that helps users build their own <strong>large language models</strong> with built-in <strong>privacy protection</strong>, reducing privacy leakage while preserving data utility.
-					<a href="http://arxiv.org/abs/2608.03172">Paper</a>, <a href="https://github.com/Custodian-Labs/guardian-layer-phi-benchmark">Code</a> and <a href="https://custodianlabs.pages.dev/">Demo</a></li>
-				  </ul>
-				</div>
-        </section>
-		<section>
-			<h2>Open-Source Contributions</h2>
-			<p><strong>Merged</strong> (most recent first within each project)</p>
-			<ul class="tight">
-				<li><b>PyTorch</b>: <a href="https://github.com/pytorch/pytorch/pull/203941">pytorch/pytorch#203941</a> ONNX export of boolean <code>a + b</code> as <code>Or</code> instead of an invalid <code>Add</code>.</li>
-				<li><b>Hugging Face Transformers</b>: <a href="https://github.com/huggingface/transformers/pull/50688">huggingface/transformers#50688</a> LayoutLMv3 on SDPA and flex attention (a 2048-token training step goes from out-of-memory to 7 GiB); <a href="https://github.com/huggingface/transformers/pull/50455">huggingface/transformers#50455</a> first-subword label assignment in the LayoutXLM, LayoutLMv2 and MarkupLM tokenizers.</li>
-				<li><b>vLLM</b>: <a href="https://github.com/vllm-project/vllm/pull/70015">vllm-project/vllm#70015</a> vLLM main failed to import on Python 3.11 (Responses API input types).</li>
-				<li><b>vLLM (Humming kernels)</b>: <a href="https://github.com/vllm-project/humming/pull/225">vllm-project/humming#225</a> keep the SM80 evict-first hint with the decode tile.</li>
-				<li><b>Microsoft ONNX Runtime GenAI</b>: #2884 Gemma 3 RoPE, #2866 sliding window and #2943 the follow-up fix (the repository has returned 404 since 17 November 2026).</li>
-				<li><b>Microsoft MSCCL++</b>: <a href="https://github.com/microsoft/mscclpp/pull/991">microsoft/mscclpp#991</a> NCCL shim falls back instead of aborting or returning wrong results for unsupported data types and ops (adds a CI step covering all 19 combinations).</li>
-				<li><b>Microsoft Semantic Kernel</b>: <a href="https://github.com/microsoft/semantic-kernel/pull/14738">microsoft/semantic-kernel#14738</a>, <a href="https://github.com/microsoft/semantic-kernel/pull/14741">microsoft/semantic-kernel#14741</a>, <a href="https://github.com/microsoft/semantic-kernel/pull/14742">microsoft/semantic-kernel#14742</a> parameter-range fixes for the ONNX GenAI, Mistral AI and Google AI settings.</li>
-				<li><b>Microsoft PyRIT</b>: <a href="https://github.com/microsoft/PyRIT/pull/3960">microsoft/PyRIT#3960</a> static keyword-only parameter check; <a href="https://github.com/microsoft/PyRIT/pull/4240">microsoft/PyRIT#4240</a> migration of <code>pyrit.memory.analytics_sql</code>.</li>
-				<li><b>Microsoft PhiCookBook</b>: <a href="https://github.com/microsoft/PhiCookBook/pull/604">microsoft/PhiCookBook#604</a> deductive and abductive reasoning evaluation for Phi-4-mini-reasoning; <a href="https://github.com/microsoft/PhiCookBook/pull/605">microsoft/PhiCookBook#605</a> migration off the retired GitHub Models endpoint.</li>
-				<li><b>Microsoft courses</b>: ai-agents-for-beginners <a href="https://github.com/microsoft/ai-agents-for-beginners/pull/797">#797</a>, <a href="https://github.com/microsoft/ai-agents-for-beginners/pull/798">#798</a>; generative-ai-for-beginners <a href="https://github.com/microsoft/generative-ai-for-beginners/pull/1440">#1440</a>, <a href="https://github.com/microsoft/generative-ai-for-beginners/pull/1441">#1441</a>.</li>
-				<li><b>Azure SDK for Python</b>: <a href="https://github.com/Azure/azure-sdk-for-python/pull/49880">Azure/azure-sdk-for-python#49880</a> VoiceLive WebSocket close handling.</li>
-				<li><b>Benchmarks</b>: <a href="https://github.com/harbor-framework/terminal-bench-science/pull/2141">harbor-framework/terminal-bench-science#2141</a> Terminal-Bench Science 2.0 task (dual control under latent actuator degradation); OpenAI Evals <a href="https://github.com/openai/evals/pull/648">#648</a> and <a href="https://github.com/openai/evals/pull/651">#651</a>.</li>
-				<li><b>Alibaba ModelScope Cookbook</b>: <a href="https://github.com/modelscope/ms-cookbook/pull/12">modelscope/ms-cookbook#12</a> Mini AI Scientist chapter; <a href="https://github.com/modelscope/ms-cookbook/pull/33">modelscope/ms-cookbook#33</a> classroom notebook and task library.</li>
-				<li><b>The AI Alliance Tapestry</b>: <a href="https://github.com/The-AI-Alliance/tapestry/pull/163">#163</a> and <a href="https://github.com/The-AI-Alliance/tapestry/pull/164">#164</a> training components (logically grounded DPO/PPO explanation training; conflict-aware fusion).</li>
-				<li><b>ERNIE-Layout-Pytorch</b>: <a href="https://github.com/NormXU/ERNIE-Layout-Pytorch/pull/27">NormXU/ERNIE-Layout-Pytorch#27</a> keep image pixels in 0&ndash;255 for the visual backbone.</li>
-			</ul>
-			<p><strong>In review</strong></p>
-			<ul class="tight">
-				<li><b>Microsoft MSCCL++</b>: <a href="https://github.com/microsoft/mscclpp/pull/993">microsoft/mscclpp#993</a> native allreduce on GPUs without NVLS (1.2&ndash;2.4&times; faster than NCCL under CUDA graphs on A100); <a href="https://github.com/microsoft/mscclpp/pull/990">#990</a> allgather up to 5&times; faster in the default mode; <a href="https://github.com/microsoft/mscclpp/pull/992">#992</a> grid-barrier deadlock on GPUs with fewer than 128 SMs; <a href="https://github.com/microsoft/mscclpp/pull/986">#986</a> per-call context leak (reviewed by a maintainer); <a href="https://github.com/microsoft/mscclpp/pull/989">#989</a> out-of-bounds write in <code>mscclpp::copy</code>; <a href="https://github.com/microsoft/mscclpp/pull/985">#985</a> single-node tests on hosts without <code>nvidia_peermem</code>.</li>
-				<li><b>vLLM</b>: <a href="https://github.com/vllm-project/vllm/pull/69177">vllm-project/vllm#69177</a> W8A16 for the FP8 draft lm_head on CUDA GPUs without FP8 GEMMs (approved by a community reviewer); <a href="https://github.com/vllm-project/vllm/pull/69242">vllm-project/vllm#69242</a> weight-only kernel table for online FP8 on such GPUs; <a href="https://github.com/vllm-project/vllm/pull/69231">vllm-project/vllm#69231</a> Marlin K-split cap for GEMMs with few output tiles; <a href="https://github.com/vllm-project/vllm/pull/67484">vllm-project/vllm#67484</a> static FP8 RMSNorm with non-unit innermost stride; <a href="https://github.com/vllm-project/vllm/pull/68804">vllm-project/vllm#68804</a> DocVQA benchmark dataset; <a href="https://github.com/vllm-project/vllm/pull/72129">vllm-project/vllm#72129</a> docs: resize images to the processor&rsquo;s exact target size before sending (pixel-identical inputs; 1.97&times; tagger throughput when CPU resizing is the bottleneck, see RFC <a href="https://github.com/vllm-project/vllm/issues/71462">#71462</a>).</li>
-				<li><b>vLLM (Humming kernels)</b>: <a href="https://github.com/vllm-project/humming/pull/229">vllm-project/humming#229</a> SM80 data-parallel decode tiles for FP8, NVFP4 and INT3 weights (median 1.10&times; on A100); <a href="https://github.com/vllm-project/humming/pull/235">vllm-project/humming#235</a> 4-stage Stream-K for INT3 when it balances the grid (up to 1.31&times;).</li>
-				<li><b>Hugging Face Transformers</b>: <a href="https://github.com/huggingface/transformers/pull/51788">huggingface/transformers#51788</a> default <code>resize_position_embeddings</code> for encoders with learned absolute positions (copy / interpolate / random), so BERT-style and LayoutLM models can be fine-tuned beyond 512 tokens without hand-editing the model.</li>
-				<li><b>Microsoft UniLM</b>: <a href="https://github.com/microsoft/unilm/pull/1763">microsoft/unilm#1763</a> LayoutLMv3 continued pre-training code (MLM, MIM, WPA); <a href="https://github.com/microsoft/unilm/pull/1764">microsoft/unilm#1764</a> fine-tuning on whole pages longer than 512 tokens.</li>
-				<li><b>PyTorch</b>: <a href="https://github.com/pytorch/pytorch/pull/204040">pytorch/pytorch#204040</a> float64 epsilon in ONNX <code>rms_norm</code>.</li>
-			</ul>
-		</section>
-		<section>
-			<h2>Blog</h2>
-			<p><em>Note: the microsoft/onnxruntime, onnxscript and onnxruntime-genai repositories have returned 404 since 17 November 2026, so links to them have been removed from the posts below.</em></p>
-			<ul class="tight">
-				<li>2026-12-07: <a href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu.html">The GPU sat idle 70% of the time: profiling a Qwen3.5 document tagger in vLLM</a> [<a href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu-zh.html">中文版</a>] (CPU image resizing starved the GPU; resizing on the client to the processor&rsquo;s exact size gives bit-identical inputs and 1.97&times; throughput, 2B p95 93&rarr;72 ms; INT8 W8A8 helps batches but not single requests; what llm.asm shows about small-batch GEMMs; upstream: <a href="https://github.com/vllm-project/vllm/pull/72129">vllm#72129</a>, <a href="https://github.com/vllm-project/vllm/issues/71462">RFC #71462</a>)</li>
-				<li>2026-12-02: <a href="https://14h034160212.github.io/blog/mscclpp-a100-nccl-shim.html">Two days inside MSCCL++ on an A100: 5x allgather, 2.4x allreduce, and a deadlock that needs fewer than 128 SMs</a> [<a href="https://14h034160212.github.io/blog/mscclpp-a100-nccl-shim-zh.html">中文版</a>] (MSCCL++ as a drop-in NCCL replacement on two A100s: a per-call handle exchange behind slow small allgathers, unused fast allreduce algorithms on GPUs without NVLS, an occupancy deadlock, a context leak and silently wrong results; upstream: <a href="https://github.com/microsoft/mscclpp/pull/990">mscclpp#990</a>, <a href="https://github.com/microsoft/mscclpp/pull/993">#993</a>, <a href="https://github.com/microsoft/mscclpp/pull/992">#992</a>, <a href="https://github.com/microsoft/mscclpp/pull/986">#986</a>, <a href="https://github.com/microsoft/mscclpp/pull/989">#989</a>, <a href="https://github.com/microsoft/mscclpp/pull/991">#991</a>)</li>
-				<li>2026-12-01: <a href="https://14h034160212.github.io/blog/fp8-int8-diffusion-ampere.html">FP8 halves the memory and slows diffusion down on an A100. Int8 does not</a> [<a href="https://14h034160212.github.io/blog/fp8-int8-diffusion-ampere-zh.html">中文版</a>] (Qwen-Image and Boogu-Image in vLLM-Omni at 1024×1024: FP8 is 19–39% slower than BF16 because Ampere runs it weight-only through Marlin, Int8 saves the same memory and is 18–29% faster; upstream: <a href="https://github.com/vllm-project/vllm-omni/pull/11371">vllm-omni#11371</a>, <a href="https://github.com/vllm-project/vllm-omni/pull/11360">vllm-omni#11360</a>, <a href="https://github.com/vllm-project/vllm/pull/59516">vllm#59516</a>)</li>
-				<li>2026-11-24: <a href="https://14h034160212.github.io/blog/qwen-tag-or-generate-fair-comparison.html">Tag or generate? Fine-tuning both on the same documents</a> [<a href="https://14h034160212.github.io/blog/qwen-tag-or-generate-fair-comparison-zh.html">中文版</a>] (fine-tuned Qwen3.5-9B generation is the most accurate, a 2B token tagger is about nine times faster; a 1-megapixel image cap gave the tagger 4 to 5 times the throughput, and routing only doubtful documents to the generator halved mean latency)</li>
-				<li>2026-11-23: <a href="https://14h034160212.github.io/blog/qwen-vllm-decode-first-principles.html">Making Qwen3.5 decode faster on vLLM, starting from the bytes</a> [<a href="https://14h034160212.github.io/blog/qwen-vllm-decode-first-principles-zh.html">中文版</a>] (a Marlin small-GEMM bug, the Humming weight-only kernel, a quantized drafter head, MLP-only 4-bit and shorter JSON: 28% lower latency and 36% more throughput on an A100 with the same accuracy; upstream: <a href="https://github.com/vllm-project/vllm/pull/69231">vllm#69231</a>, <a href="https://github.com/vllm-project/vllm/pull/69242">vllm#69242</a>, <a href="https://github.com/vllm-project/vllm/pull/69177">vllm#69177</a>)</li>
-				<li>2026-11-19: <a href="https://14h034160212.github.io/blog/qwen-document-extraction-vllm.html">Qwen3.5 for document extraction on vLLM: classify, don't generate</a> [<a href="https://14h034160212.github.io/blog/qwen-document-extraction-vllm-zh.html">中文版</a>] (fine-tuned as a one-pass token classifier and served with vLLM's pooling runner: 0.8B ties ERNIE-Layout at 28 ms/page, 4B is +2.2 F1; generating JSON was 47x slower; upstream: <a href="https://github.com/vllm-project/vllm/pull/68804">vllm#68804</a>)</li>
-				<li>2026-11-19: <a href="https://14h034160212.github.io/blog/table-headers-long-documents.html">Do layout models need the table header? A negative result</a> [<a href="https://14h034160212.github.io/blog/table-headers-long-documents-zh.html">中文版</a>] (header detection learned at P 0.9 / R 0.97, but feeding the header to every window gives no gain on 436 headerless chunks of RealKIE invoices; the rows describe themselves)</li>
-				<li>2026-11-17: <a href="https://14h034160212.github.io/blog/layoutlmv3-sdpa-transformers.html">LayoutLMv3 now runs on SDPA in Transformers</a> [<a href="https://14h034160212.github.io/blog/layoutlmv3-sdpa-transformers-zh.html">中文版</a>] (merged as <a href="https://github.com/huggingface/transformers/pull/50688">huggingface/transformers#50688</a>: SDPA and flex attention, fp32 outputs bit-identical, a 2048-token training step goes from out-of-memory to 7 GiB)</li>
-				<li>2026-11-14: <a href="https://14h034160212.github.io/blog/inference-runtime-wrong-results.html">Three inference-runtime bugs that return wrong numbers instead of errors</a> [<a href="https://14h034160212.github.io/blog/inference-runtime-wrong-results-zh.html">中文版</a>] (fixes in <a href="https://github.com/vllm-project/vllm/pull/67484">vllm#67484</a>, onnxruntime#34221 and onnxruntime#34516)</li>
-				<li>2026-11-13: <a href="https://14h034160212.github.io/blog/long-documents-layoutlmv3-16gb.html">Long documents with LayoutLMv3 on a 16 GB GPU, without pre-training</a> [<a href="https://14h034160212.github.io/blog/long-documents-layoutlmv3-16gb-zh.html">中文版</a>] (whole pages instead of 512-token truncation: +20 to +33 F1 on VRDU Ad-buy, VRDU Registration and RealKIE invoices; 0.80 GB inference at 2048 tokens; also on <a href="https://huggingface.co/spaces/qbao775/whole-page-layoutlmv3">Hugging Face</a>)</li>
-				<li>2026-11-13: <a href="https://14h034160212.github.io/blog/layout-model-silent-bugs.html">Three silent bugs in fine-tuning LayoutLMv3 and ERNIE-Layout</a> [<a href="https://14h034160212.github.io/blog/layout-model-silent-bugs-zh.html">中文版</a>] (reported as <a href="https://github.com/huggingface/transformers/issues/50636">huggingface/transformers#50636</a> and <a href="https://github.com/NormXU/ERNIE-Layout-Pytorch/issues/26">NormXU/ERNIE-Layout-Pytorch#26</a>)</li>
-				<li>2026-11-12: <a href="https://14h034160212.github.io/blog/layoutlmv3-continued-pretraining.html">Re-implementing LayoutLMv3 pre-training: what continued pre-training did and did not buy</a> [<a href="https://14h034160212.github.io/blog/layoutlmv3-continued-pretraining-zh.html">中文版</a>] (code: <a href="https://github.com/14H034160212/layoutlmv3-pretraining">14H034160212/layoutlmv3-pretraining</a>)</li>
-				<li>2026-11-12: <a href="https://14h034160212.github.io/blog/onnx-graph-edge-cases.html">Three ONNX graph details that tools get wrong</a> [<a href="https://14h034160212.github.io/blog/onnx-graph-edge-cases-zh.html">中文版</a>] (fixes in microsoft/onnxruntime#34141, #34142 and microsoft/onnxscript#3201)</li>
-				<li>2026-11-12: <a href="https://14h034160212.github.io/blog/onnx-dynamic-shape-specialization.html">Your ONNX model says its inputs are dynamic. Some of them aren't</a> [<a href="https://14h034160212.github.io/blog/onnx-dynamic-shape-specialization-zh.html">中文版</a>] (reported as <a href="https://github.com/pytorch/pytorch/issues/204405">pytorch/pytorch#204405</a>)</li>
-				<li>2026-11-11: <a href="https://14h034160212.github.io/blog/onnx-exporter-differential-fuzzing.html">Finding ONNX exporter bugs with differential testing: what worked and what fooled me</a> [<a href="https://14h034160212.github.io/blog/onnx-exporter-differential-fuzzing-zh.html">中文版</a>]</li>
-				<li>2026-11-11: <a href="https://14h034160212.github.io/blog/swin-onnx-export-sdpa-stride.html">Why Swin and BEiT fail to export to ONNX: one tensor, two attention kernels</a> [<a href="https://14h034160212.github.io/blog/swin-onnx-export-sdpa-stride-zh.html">中文版</a>] (reported as <a href="https://github.com/pytorch/pytorch/issues/204360">pytorch/pytorch#204360</a>)</li>
-				<li>2026-11-11: <a href="https://14h034160212.github.io/blog/gemma-onnx-export-debugging.html">Three bugs behind one garbage-output report: debugging Gemma exports in ONNX Runtime GenAI</a> [<a href="https://14h034160212.github.io/blog/gemma-onnx-export-debugging-zh.html">中文版</a>] (fixes in microsoft/onnxruntime-genai#2884 and #2939)</li>
-				<li>2026-11-04: <a href="https://14h034160212.github.io/blog/phi4-mini-reasoning-logical-reasoning.html">Where does a 3.8B reasoning model break? Testing Phi-4-mini-reasoning on deduction and abduction</a> (sample contributed to <a href="https://github.com/microsoft/PhiCookBook/pull/604">microsoft/PhiCookBook#604</a>)</li>
-			</ul>
-		</section>
-		<section>
-			<h2>Invited Speaker/Visiting Scholar</h2>
-			<ul class="tight">
-				<!--<li>Agentic Minds Global Summit 2026 Keynote Speaker invited by AI Explain You Science (AIEYS). Talk: From Reasoning LLMs to Agentic Research Assistants: Building Collaborative AI Systems for Document Understanding and Scientific Workflows (<a href="https://www.linkedin.com/posts/aieys-agenticminds-globalsummit-share-7464999576891146240-LoIg/?utm_source=share&utm_medium=member_desktop&rcm=ACoAACefPIcBzBF3cazS09dCfiLi3Mk1oSF576I">LinkedIn Post</a>) (<a href="https://14h034160212.github.io/20260607002656_378_48.jpg">Invitation Letter</a>) (<a href="https://14h034160212.github.io/Qiming_Bao_AIEYS.png">Certificate</a>)</li>-->
-				<!--<li>2ND INTERNATIONAL CONFERENCE ON TRENDS & INNOVATIONS IN SMART TECHNOLOGIES (ICTIST 2026) (<a href="https://14h034160212.github.io/Qiming_Bao_ICTIST_2026.pdf">Certificate</a>)</li>-->
-				<li>Microsoft Research Asia Invited Talk 2022 invited by Dr. Bei Chen (<a href="https://14h034160212.github.io/Invited_Letter_for_MSRA_Group.pdf">Invitation Letter</a>) <a href="https://14h034160212.github.io/Presentation_Slide_MSRA_Group.pdf">(Presentation Slide)</a> (<a href="https://youtu.be/nfNbSZPY4EU">Recording</a>)</li>
-				<li>Samsung AI Center Cambridge UK Invited Talk 2022 invited by Dr. Cristina Cornelio <a href="https://14h034160212.github.io/Samsung_AI_Center_Cambridge_UK_Guest_Talk_Invitation_Letter.pdf">(Invitation Letter)</a> <a href="https://14h034160212.github.io/Multi_Step_Deductive_Reasoning_Over_Natural_Language_An_Empirical_Study_on_Out_of_Distribution_Generalisation_Updated_Version_Samsung.pdf">(Presentation Slide)</a> <a href="https://youtu.be/0ZkayBD3WVY">(Recording)</a></li>
-				<li>IEEE Vehicular Technology Society (VTS) New Zealand North Chapter and IEEE New Zealand North Section SIGHT Group 2022 invited by Dr. William Liu <a href="https://14h034160212.github.io/IEEE_VTS_invited_talk.jpg">(Invitation Letter)</a> <a href="https://14h034160212.github.io/Qiming_Bao_IEEE_VTS_Natural_Language_Processing_Reasoning_Invited_Talk_Final.pdf">(Presentation Slide)</a> <a href="https://youtu.be/ZzCpq5gXQto">(Recording)</a></li>
-				<li>ZJU-NLP Group, Zhejiang University 2023 invited by Prof. Huajun Chen and Prof. Ningyu Zhang</li>
-				<li>Shanghai AI Lab 2023 invited by Dr. Shuyue Hu and Dr. Yang Chen</li>
-				<li>NLP Group, The University of Melbourne Invited Talk 2023 invited by Mr. Ming-Bin Chen and Dr. Jey Han Lau <a href="https://14h034160212.github.io/Invitation_UoM_NLP_Reading_Group.pdf">(Invitation Letter)</a> <a href="https://14h034160212.github.io/University_of_Melbourne_Qiming_Bao_Invited_Talk_Natural_Language_Processing_and_Reasoning.pdf">(Presentation Slide)</a></li>
-				<li>Institute of Automation, Chinese Academy of Sciences Invited Talk 2023 <a href="https://14h034160212.github.io/自动化所_20240104152009.png">(Invitation Poster)</a> <a href="https://14h034160212.github.io/包启明-中国科学院自动化所“第一届紫东青年学者论坛分论坛：AI基础理论与创新应用”.pdf">(Presentation Slide)</a></li>
-				<li>Shenzhen MSU-BIT University Invited Talk 2024 <a href="https://14h034160212.github.io/国际青年学者论坛人工智能研究院分论坛时间表.pdf">(Invitation Letter)</a> <a href="https://14h034160212.github.io/[深圳北理莫斯科大学] 自然语言处理和逻辑推理_20240123144811.pdf">(Presentation Slide)</a></li>
-				<li>University of Massachusetts - Amherst Invited Talk 2024 invited by Prof. Andrew Lan <a href="https://14h034160212.github.io/UMass_Andrew_Lan_Invited_Talk.pdf">(Invitation Letter)</a> <a href="https://14h034160212.github.io/UMass_Invited_talk_Qiming_Bao.pdf">(Presentation Slide)</a></li>
-				<li>Penn State University & University of Auckland Online Workshop 2024 Day 1 Session 2 Children's Future, Intercultural Learning <a href="https://14h034160212.github.io/Presentation_Confirmation_Penn_State_University_University_of_Auckland_Online_Workshop.pdf">(Invitation Letter)</a> <a href="https://14h034160212.github.io/Exploring_Iterative_Enhancement_for_Improving_Learnersourced_Multiple_Choice_Question_Explanations_with_Large_Language_Models.pdf">(Presentation Slide)</a> <a href="https://www.youtube.com/watch?v=J4YC1C2adek&list=PLVolm8QvWETzlNGRhTkx4zbm7sas0zq-5&index=3&ab_channel=PennStateGlobal">(Recording)</a></li>
-				<li>Logic and AI Seminar 2025 (Tsinghua University & Peking University) invited by Prof. Fenrong Liu and A/Prof. Haoxuan Li <a href="https://14h034160212.github.io/Tsinghua_Baoqiming_invitation.pdf">(Invitation Letter)</a> </li>
-				<li>Max Planck Institute For Software Systems invited by Prof. Adish Singla <a href="https://14h034160212.github.io/QimingBao_invitation_MPISWS_signed.pdf">(Invitation Letter)</a> <a href="https://14h034160212.github.io/Qiming_Bao_DAAD_Presentation.pdf">(Presentation Slide)</a> </li>
-				<li>Technical University of Munich invited by Dr. Stefan Fuchs and Prof. Dr.-Ing. André Borrmann <a href="https://14h034160212.github.io/Invitation_Qiming_Bao_TUM.pdf">(Invitation Letter)</a> </li>
-				<li>Zhejiang University 2026 Invitation Talk <a href="https://14h034160212.github.io/ZJU_invitation_link_2026.pdf">(Invitation Letter)</a> </li>
-				<li>University of Waterloo and Vector Institute 2026 Invitation Talk </li>
-				<li>ML4H 2026 Symposium, Sydney, Australia (December 6, 2026): presented <em>Surrogate Substitution Preserves PHI Detectability: A Multi-Detector Equivalence Study</em> </li>
-				<li>The 19th NTCIR Conference, Tokyo, Japan (December 8&ndash;10, 2026): oral presentation of <em>SciTrue: Reliable Scientific Claim Validation with Frontier and Open Language Models</em>, NTCIR-19 Best Oral Presentation Award <a href="https://14h034160212.github.io/NTCIR19_Best_Oral_Presentation_Award.jpg">(Certificate)</a> </li>
-				<li>Invited Technical Talk at Alibaba ModelScope (2026): <a href="https://modelscope.cn/profile/qbao775">From Reasoning to Discovery: Building Autonomous AI Scientists with Open-Source LLMs</a> </li>
-			</ul>
-		</section>
-	    <section>
-			<h2>Conference Reviewer</h2>
-			<ul class="tight">
-				<li>ICLR <a href="https://iclr.cc/">2027</a> (Program Committee) (Core Rank: A*, CCF Rank: A)</li>
-				<li>AAMAS <a href="https://warwick.ac.uk/fac/sci/dcs/aamas2027/">2027</a> (Program Committee) (Core Rank: A, CCF Rank: B)</li>
-				<li>COLM Life Long Agent Workshop <a href="https://lifelongagent.github.io/">2026</a> (Area Chair) (Top LLM Conference)</li>
-				<li>WAIC Academic <a href="https://waica2026.worldaic.com.cn/">2026</a> (Program Committee)</li>
-				<li>NeurIPS Machine Learning for Health (ML4H) Symposium <a href="https://neurips.cc/virtual/2019/workshop/13162">2026</a> (Program Committee) (Core Rank: A*, CCF Rank: A)</li>
-				<li>NeurIPS <a href="https://neurips.cc/">2026</a> (Program Committee) (Core Rank: A*, CCF Rank: A)</li>
-				<li>IIAI-AAI <a href="https://iaiai.org/conference/aai2026/">2026</a> (Subreviewer / External Reviewer)</li>
-				<li>AAAI <a href="https://aaai.org/conference/aaai/aaai-26/">2026</a>/<a href="https://aaai.org/conference/aaai/aaai-27/">2027</a> (Program Committee) (Core Rank: A*, CCF Rank: A)</li>
-				<li>EMNLP <a href="https://2025.emnlp.org/">2025</a> (Reviewer) (Core Rank: A*, CCF Rank: B)</li>
-				<li>COLM <a href="https://colmweb.org/">2025</a> (Reviewer) (Top LLM Conference)</li>
-				<li>NAACL <a href="https://openreview.net/group?id=aclweb.org/ACL/ARR/2024/October">2024</a> (Reviewer) (Core Rank: A, CCF Rank: B)</li>
-				<li>ICONIP 2024/<a href="https://iconip2025.apnns.org/">2025</a>/<a href="https://iconip2026.org/">2026</a> (<a href="./Review_Certificate.pdf">Program Committee</a>) (Core Rank: B, CCF Rank: C)</li>
-				<li>IJCLR <a href="https://www.lamda.nju.edu.cn/ijclr24/">2024</a>, Nanjing, China (<a href="./IJCLR_2024_Certificate_of_Appreciation_Qiming_Bao.pdf">Program Committee</a>) (CCF Rank: C)</li>
-				<li>NuCLeaR@AAAI <a href="https://nuclear-workshop.github.io/">2024</a>, Vancouver, Canada (<a href="https://nuclear-workshop.github.io/aaai2024/">Program Committee</a>) (Core Rank: A*, CCF Rank: A)</li>
-				<li>ECAI <a href="https://ecai2023.eu/reviewer">2023</a>, Kraków, Poland (<a href="https://ecai2023.eu/reviewer">Program Committee</a>) (Core Rank: A, CCF Rank: B)</li>
-				<li>ACL <a href="https://openreview.net/group?id=aclweb.org/ACL/ARR/2022/December">2022</a> (Reviewer) (Core Rank: A*, CCF Rank: A)</li>
-				<li>NLPCC <a href="http://tcci.ccf.org.cn/conference/2021/nlpcc2021_handbook.pdf">2021</a>/<a href="http://tcci.ccf.org.cn/conference/2022/nlpcc2022_handbook.pdf">2022</a>/<a href="http://tcci.ccf.org.cn/conference/2023/nlpcc2023_handbook.pdf">2023</a> (Program Committee) (CCF Rank: C)</li>
-			</ul>
-		</section>
-	    <section>
-			<h2>Journal Reviewer</h2>
-			<ul class="tight">
-				<li>AI Open <a href="https://www.sciencedirect.com/journal/ai-open">2026</a> (SCI, IF:14.8, JCR Q1)</li>
-				<li>Information <a href="https://www.mdpi.com/journal/information">2026</a> (SCI, IF:4.3, JCR Q2)</li>
-				<li>Knowledge-based Systems <a href="https://www.sciencedirect.com/journal/knowledge-based-systems">2024</a> (SCI, IF:8.8, JCR Q1)</li>
-				<li>International Journal of Artificial Intelligence in Education <a href="https://link.springer.com/journal/40593">2024</a> (SCI, IF:4.9, JCR Q1)</li>
-				<li>IEEE/ACM Transactions on Computational Biology and Bioinformatics <a href="https://www.computer.org/csdl/journal/tb/2023/02/10091679/1M2I1BO6HnO">2022</a> (SCI, IF:3.71, CCF Rank B, JCR Q1)</li>
-				<li>Autonomous Agents and Multi-Agent Systems <a href="https://link.springer.com/journal/10458">2026</a> (SCIE, IF:2.6, CCF Rank B, JCR Q2)</li>
-			</ul>
-		</section>
-		<section>
-			<h2>Journal Editor</h2>
-			<ul class="tight">
-				<li><a href="https://14h034160212.github.io/GLCE_Bao_Early_Career_Editorial_Board_Member.pdf">Early Career Editorial Board Member</a>, Green and Low-Carbon Economy (Scopus-indexed; SJR Q1 in Economics, Econometrics and Finance—miscellaneous), 2026–2027</li>
-			</ul>
-		</section>
-	    <section>
-			<h2>Magazine Guest Editor</h2>
-			<ul class="tight">
-				<li><a href="http://craccum.co.nz/">CRACCUM</a>, The University of Auckland Student Magazine (<a href="https://ausa.nz/wp-content/uploads/2026/04/Craccum-02-2023.pdf">My article about whether school should allow students to use ChatGPT/GPT-4</a>)</li>
-			</ul>
-		</section>
-	    <section>
-			<h2>Teaching/Grant Experience and Other Achievements</h2>
-			<ul class="tight">
-				<li>1st Place and Outstanding Team, <a href="https://www.codabench.org/competitions/17196/#/results-tab">MER2026 Challenge Track 2 — Fine-grained Emotion Recognition (MER-FG)</a>, ACM Multimedia 2026 (Core Rank A*, CCF: A) [<a href="acmmm_multimer.pdf">Certificate</a>] [<a href="https://dl.acm.org/doi/abs/10.1145/3767308.3838611">Paper</a>] [<a href="https://github.com/14H034160212/MultiMER">Code</a>]</li>
-				<li>Research Grant Recipient, <A href="https://openmined.org/research/grants/">OpenMined Ensembles & Routing Research Program</A>, US$2,000 stipend and up to US$5,000 in compute support, 2026–2027.</li>
-				<li>Double Winner (1st Place in Subtasks 1 and 2), <A href="https://sciclaimeval.github.io/">NTCIR-19 SciClaimEval Shared Task</A> (cross-modal claim verification in scientific papers), Team SciTrue, 2026 [<a href="https://14h034160212.github.io/NTCIR19_SciClaimEval_Best_Performance_Certificate.jpg">Certificate</a>] [<a href="https://arxiv.org/abs/2609.00654">Paper</a>]</li>
-				<li>NTCIR-19 Best Oral Presentation Award, The 19th NTCIR Conference, Tokyo, Japan, December 2026, for <em>SciTrue: Reliable Scientific Claim Validation with Frontier and Open Language Models at the NTCIR SciClaimEval Task</em> (Qiming Bao, Neset Tan, Siyuan Wang, Mark Gahegan) [<a href="https://14h034160212.github.io/NTCIR19_Best_Oral_Presentation_Award.jpg">Certificate</a>]</li>
-				<li>1st Place, <a href="https://eval.ai/web/challenges/challenge-page/503/leaderboard/1347">ReClor: A Reading Comprehension Dataset Requiring Logical Reasoning</a>, organized by the National University of Singapore and based on LSAT-style logical reasoning questions</li>
-				<li>University of Auckland Honorary Staff Member</li>
-				<li>New Zealand AI Researchers Association Membership</li>
-				<!--<li>Student Member of the Youth Working Committee of the Chinese Information Processing Society of China (中国中文信息学会青年工作委员会学生委员)</li>-->
-				<!--<li><a href="https://github.com/MLNLP-World">Deputy Team Leader, MLNLP Student Committee (2026-2027 MLNLP学生委员副组长)</a></li>-->
-				<li><a href="https://www.meetup.com/wellington-chinese-it-professionals/events/311078591/">Chinese IT Association NZ Guest Presenter (CITA分享嘉宾)</a></li>
-				<li><a href="https://www.daad.de/en/the-daad/postdocnet/fellows/fellows/#BaoQiming">DAAD AINeT fellow 2025 on Natural Language Processing</a></li>
-				<li><a href="https://14h034160212.github.io/shuobohui_mentor.jpg">Chinese Postgraduate Society Career Development Mentor (CNPG职业发展导师)</a></li>
-				<li>AAAI 2025 Travel Award</li>
-				<!--<li><a href="https://14h034160212.github.io/Vice_President_of_Australia_and_New_Zealand_Alumni_Association_of_China_Jiliang_University.jpg">Vice President of Australia and New Zealand Alumni Association of China Jiliang University (中国计量大学澳新校友会副会长)</a></li>-->
-				<li><a href="https://www.linkedin.com/posts/uoacompsci_introducing-qiming-bill-bao-phd-student-activity-7252066310753267713-JFKb?utm_source=share&utm_medium=member_desktop">Outstanding PhD student of the Faculty of Science, University of Auckland</a></li>
-				<li>PhD Extension Award, University of Auckland</li>
-				<li>The Computer Science Graduate Student Travel (CSGST) Award 2023 & 2024, University of Auckland</li>
-						<li>PhD Mentor (<a href="https://14h034160212.github.io/phd_mentor_certificate.jpg">Outstanding PhD Mentor</a>, School of Computer Science, University of Auckland)</li>
-					<li>The Research & Development Tax Incentive (RDTI) Grants, Callaghan Innovation (New Zealand's Innovation Agency) </li>
-				<li>PhD Research Project Scholarship, University of Auckland</li>
-				<li>First-Class Honours, University of Auckland</li>
-				<!--<li><a href="https://web.archive.org/web/2023/https://precisiondrivenhealth.com/an-online-system-for-answering-medical-questions/">Precision Driven Health & Orion Health Summer Scholarship</a></li>-->
-				<li>Precision Driven Health & Orion Health Summer Scholarship</li>
-				<!--<li><a href="https://14h034160212.github.io/Outstanding_graduate_student_Zhejiang_Province.jpg">Outstanding Graduate Student</a>, Zhejiang Province (Top 1%)</li>-->
-				<li><a href="https://www.comap-math.org/mcm/2018Certs/85922.pdf">The Honourable Mention of 2018 Interdisciplinary Contest In Modeling</a> (Top 10%)</li>
-				<li><a href="https://mp.weixin.qq.com/s/Qs8dLEpy-2zCZeRLzuXcSQ">Outstanding Graduates of Hangzhou No.11 High School (杭十一中优秀毕业校友)</a></li>
-				<!--<li><a href="https://mp.weixin.qq.com/s?__biz=MzA4OTE1Nzc4MA==&mid=2651604962&idx=1&sn=d0d5630df597ee7f99d811469d3d445f&chksm=8be7de19bc90570fd5b6e5a3548c3860bd2cf040e8e8b6c4552c230c4eaf1a6c23672a809b3b&mpshare=1&srcid=072368JKCmDGsFSYtuLbiXOe&sharer_shareinfo=8b60e02a8495b330e60931cdd2130e48&sharer_shareinfo_first=8b60e02a8495b330e60931cdd2130e48&from=groupmessage&scene=1&subscene=10000&clicktime=1721697713&enterid=1721697713&sessionid=0&ascene=1&fasttmpl_type=0&fasttmpl_fullversion=7305665-en_US-zip&fasttmpl_flag=0&realreporttime=1721697713761&devicetype=android-34&version=28003145&nettype=WIFI&lang=en&countrycode=CN&exportkey=n_ChQIAhIQaU%2BrkmbEBi87n372zJvXPhL0AQIE97dBBAEAAAAAAPDII1MoEXYAAAAOpnltbLcz9gKNyK89dVj0v6GEvbkeid8ebylmZymMTX1LMOeaTJQRxj13KJqSEBYjYbMAvlh0I0oDeM7SYsGU4vZ4mXATXbiYUREPxTOGXj8bujnD6kWKYRiMnx85P5IBXphHgUe%2BGr5wbcTvdf25vqbDHLgLzrMgt%2BAcxCvjkhePM80AwtRElA6kFPcyZcJZQTv0bmR6GWVagymC6EAoWzhdgGQjMufr70m8yZ7x%2BGPrMgYSZQ0JvcSeleOe8E5WzyBn3zCQEL%2FbSaxz0penEZihWBonKC%2Bmb1no3Sw%3D&pass_ticket=AonMdaE7TOLYYVB%2F2XtfYYPKlKvstLPhuXqK4YyldNpnoIaZAYlOrtkXw7TO4ccZ&wx_header=3">Outstanding Graduates of China Jiliang University (中国计量大学优秀毕业校友)</a></li>-->
-				<!--<li><a href="./cjlu_young_scholar_forum_invitation.jpg">The 5th International Young Scholars Forum of China Jiliang University (中国计量大学第五届国际青年学者论坛, Top 5%)</a></li>-->
-			</ul>			
-			<h3>The University of Auckland </h3>
-			<ul class="tight">
-				<li>COMPSCI 110 Introduction to Computer Systems (Course Marker) </li>
-				<li>COMPSCI 220 Algorithms and Data Structures (Tutor) </li>
-				<li>COMPSCI 235 Software Development Methodologies (Tutor for students from both University of Auckland and Southwest University) </li>
-				<li>SOFTENG 325 Software Architecture (Tutor) </li>
-				<li>COMPSCI 367 Artificial Intelligence (Course Marker) </li>
-				<li>COMPSCI 399 Capstone: Computer Science (Tutor/Project Supervisor) </li>
-				<li>COMPSCI 703 Generalising Artificial Intelligence (Tutor/Guest Lecturer) </li>
-				<li>COMPSCI 778 Master of Information Technology Internship Mentor </li>
-				<li>Lab Demonstrator</li>
-			</ul>
-			<h3>Monash University & Southeast University Joint Graduate School (Monash-SEU JGS) </h3>
-			<ul class="tight">
-				<li>FIT5046 Mobile and Distributed Computing Systems (Teaching Assistant for Master's Programs)</li>
-			</ul>
-		</section>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Sections">
+  <div class="container">
+    <a class="wordmark" href="./">Qiming Bao</a>
+    <ul>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#open-source">Open source</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#service">Service</a></li>
+      <li><a href="#awards">Awards</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main">
+<div class="container">
+  <header class="hero">
+    <div>
+      <h1>Qiming Bao</h1>
+      <p class="lead">AI research scientist and engineer on reasoning in language models and long documents.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://14h034160212.github.io/cv.html">Read the CV</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=t-PqsgcAAAAJ&amp;hl=en">Google Scholar</a>
+      </div>
+      <p class="profiles">
+        <a href="https://github.com/14H034160212">GitHub</a>
+        <a href="https://www.linkedin.com/in/qiming-bill-bao/">LinkedIn</a>
+        <a href="mailto:bqmbill714@gmail.com">Email</a>
+        <a href="https://x.com/qiming_bao">X</a>
+        <a href="https://www.researchgate.net/profile/Qiming-Bao">ResearchGate</a>
+        <a href="https://dblp.org/pid/126/9037-1.html">DBLP</a>
+        <a href="https://orcid.org/0000-0002-1000-7383">ORCID</a>
+        <a href="https://qiming-bao.pages.dev/">Mirror</a>
+      </p>
+      <p class="counters"><a href="https://hits.sh/14h034160212.github.io/index/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/index.svg?label=visitors&amp;color=0969da" alt="visitors" width="90" height="20"></a><a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
     </div>
+    <div class="sheet">
+      <h2>Now and before</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row"><a href="https://xtracta.com/">Xtracta</a>, Auckland</th><td>AI researcher and engineer</td><td class="num">since 2022</td></tr>
+          <tr><th scope="row"><a href="https://www.ai-circle.org/">AI Circle</a></th><td>Research Fellow</td><td class="num">since 2026</td></tr>
+          <tr><th scope="row"><a href="https://www.ai.ac.nz/sail/">Strong AI Lab</a> and <a href="https://www.naoinstitute.auckland.ac.nz/">NAOInstitute</a>, University of Auckland</th><td>PhD in Computer Science</td><td class="num">2020 to 2025</td></tr>
+          <tr><th scope="row">University of Auckland</th><td>BSc (Hons), first class</td><td class="num">2018 to 2019</td></tr>
+          <tr><th scope="row"><a href="https://www.aiit.org.cn/p_enPage">AIIT, Peking University</a></th><td>R&amp;D engineer</td><td class="num">2019 to 2020</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Earlier also with MSRA and Samsung AI UK.</p>
+    </div>
+  </header>
+</div>
+
+<section class="part" id="about" aria-labelledby="about-h">
+  <div class="container">
+    <div class="part-head"><h2 id="about-h">About</h2><p>Large language models, vision-language models, logical reasoning, neural-symbolic AI and document understanding.</p></div>
+    <div class="part-body about">
+      <div>
+        <h3>At Xtracta</h3>
+        <p>He adapts vision-language and layout models to multi-page business documents: longer context for LayoutLMv3 and ERNIE-LayoutX, continued pre-training, and efficient fine-tuning and serving.</p>
+      </div>
+      <div>
+        <h3>PhD research</h3>
+        <p>Supervised by <a href="https://profiles.auckland.ac.nz/m-witbrock">Michael Witbrock</a> and <a href="https://profiles.auckland.ac.nz/jiamou-liu">Jiamou Liu</a>. He built logic-driven data augmentation (AMR-LDA, #1 on ReClor) and the <a href="https://github.com/Strong-AI-Lab/PARARULE-Plus">PARARULE-Plus</a> and <a href="https://github.com/Strong-AI-Lab/AbductionRules">AbductionRules</a> datasets, used by <a href="https://github.com/openai/evals/pull/648">OpenAI Evals</a>, <a href="https://arxiv.org/abs/2501.14249">Humanity’s Last Exam</a> and <a href="https://arxiv.org/abs/2606.05405">Agents’ Last Exam</a>.</p>
+      </div>
+      <div>
+        <h3>Also</h3>
+        <p><a href="https://github.com/modelscope/ms-cookbook/blob/main/content/chapters/chapter-36.md">Mini AI Scientist</a>, a Qwen3 agent that proposes and tests hypotheses, is a chapter of the ModelScope Cookbook; its talk drew over 26,000 views. Earlier, medical AI with <a href="https://orionhealth.com/">Precision Driven Health and Orion Health</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="experience" aria-labelledby="exp-h">
+  <div class="container">
+    <div class="part-head"><h2 id="exp-h">Work</h2><p>Four roles, most recent first.</p></div>
+    <div class="part-body">
+      <h3>Long multimodal documents, Xtracta <span class="venue">AI researcher and engineer, 07/2022 to present</span></h3>
+      <ul class="plain">
+        <li>Extended LayoutLMv3 and ERNIE-LayoutX from 512 to 4,096 tokens with sliding-window and global attention, raising F1 on XFUND, FUNSD and internal data.</li>
+        <li>Re-implemented LayoutLMv3 pre-training (MLM, MIM, WPA), which Microsoft never released: <a href="https://github.com/14H034160212/layoutlmv3-pretraining">layoutlmv3-pretraining</a>, proposed upstream in <a href="https://github.com/microsoft/unilm/pull/1763">unilm#1763</a>.</li>
+        <li>Cut training memory up to 50% with FlashAttention 2, added DeepSpeed and adapters, and added page embeddings that lift fields repeated on every page by over 15%.</li>
+        <li>Synthetic bounding boxes for line extraction, and an agent that found label issues in about 10% of 12,000 bank statements.</li>
+        <li>Won Callaghan Innovation R&amp;D Tax Incentive grants for 2022 and 2023 (a 15% tax credit).</li>
+      </ul>
+      <h3>Language models and logical reasoning, University of Auckland <span class="venue">PhD research lead, 02/2020 to 09/2025</span></h3>
+      <ul class="plain">
+        <li>Led the logical reasoning direction of the Strong AI Lab (Grant No. 5000675, NZD 9.6 million, Tertiary Education Commission).</li>
+        <li>AMR-LDA: #1 on the <a href="https://eval.ai/challenge/503/leaderboard/1347">ReClor leaderboard</a>, first above 90% on the hidden test set (<a href="https://aclanthology.org/2024.findings-acl.353/">paper</a>, <a href="https://github.com/Strong-AI-Lab/Logical-Equivalence-driven-AMR-Data-Augmentation-for-Representation-Learning">code</a>, <a href="https://huggingface.co/qbao775/AMR-LE-DeBERTa-V2-XXLarge-Contraposition">weights</a>).</li>
+        <li>Showed that LLMs drop sharply under small changes to reasoning tasks (<a href="http://arxiv.org/abs/2310.09430">LLM@IJCAI 2023</a>, <a href="https://arxiv.org/abs/2305.19555">IJCAI 2024</a>, cited over 100 times, <a href="https://github.com/Strong-AI-Lab/Logical-and-abstract-reasoning">code</a>).</li>
+        <li>IMA-GloVe-GA and PARARULE-Plus for deep multi-step reasoning (<a href="https://ceur-ws.org/Vol-3212/paper15.pdf">paper</a>); AbductionRules for abduction; iterative LLM explanation generation (<a href="https://ojs.aaai.org/index.php/AAAI/article/view/35164">AAAI 2025</a>).</li>
+        <li>Datasets merged into <a href="https://www.logitorch.ai/">LogiTorch</a>, <a href="https://github.com/FreedomIntelligence/ReasoningNLP">ReasoningNLP</a>, <a href="https://github.com/zjunlp/Prompt4ReasoningPapers">Prompt4ReasoningPapers</a>, <a href="https://github.com/openai/evals/pull/651">OpenAI Evals</a>, <a href="https://github.com/MLGroupJLU/LLM-eval-survey">an LLM evaluation survey</a> and <a href="https://github.com/spcl/x1">Reasoning Language Models: A Blueprint</a>. Reinforcement learning projects: <a href="https://github.com/14H034160212/Explanation-Generation">Explanation-Generation</a>, <a href="https://github.com/14H034160212/lemo">lemo</a>.</li>
+      </ul>
+      <h3>Summaries and dialogue, AIIT, Peking University <span class="venue">R&amp;D engineer, 11/2019 to 02/2020</span></h3>
+      <ul class="plain">
+        <li>Abstract extraction, text segmentation, theme prediction and multi-turn question answering for a robot, wrapped as an API for meeting records.</li>
+      </ul>
+      <h3>HHH, a medical chatbot, Precision Driven Health and Orion Health <span class="venue">Project lead, 11/2018 to 04/2019</span></h3>
+      <ul class="plain">
+        <li>HBAM, a medical text similarity model from a pre-trained language model and a knowledge graph, more accurate than BERT and MaLSTM (<a href="https://github.com/14H034160212/HHH-An-Online-Question-Answering-System-for-Medical-Questions">code</a>, 90+ stars; <a href="https://www.hinz.org.nz/news/461570/An-online-system-for-answering-medical-questions.htm">news</a>; <a href="https://arxiv.org/abs/2002.03140">paper</a>, 90+ citations).</li>
+        <li>Later, a medical PII redaction pipeline that won NZD 60,000 of AUT Venture investment and became <a href="https://www.custodianlabs.io/">Custodian Labs</a> (<a href="http://arxiv.org/abs/2608.03172">paper</a>, <a href="https://github.com/Custodian-Labs/guardian-layer-phi-benchmark">code</a>, <a href="https://custodianlabs.pages.dev/">demo</a>).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="publications" aria-labelledby="pub-h">
+  <div class="container">
+    <div class="part-head"><h2 id="pub-h">Publications</h2><p>21 entries, newest first. Full list on <a href="https://scholar.google.com/citations?user=t-PqsgcAAAAJ&amp;hl=en">Google Scholar</a>.</p></div>
+    <div class="part-body">
+      <table><tbody>
+<tr><td class="num">2026</td><td><span class="title">MultiMER: Vocabulary-Aligned Multi-Model Ensemble for Fine-grained Emotion Recognition</span><span class="venue">ACM MM 2026</span><span class="authors"><u>Qiming Bao</u>*, Chenyuan Zhang*, Libo Qin, Min Zhang (*equal contribution). 1st place, MER2026 Track 2</span><span class="tags"><a class="tag" href="https://dl.acm.org/doi/abs/10.1145/3767308.3838611">Paper</a> <a class="tag" href="https://github.com/14H034160212/MultiMER">Code</a> <a class="tag" href="acmmm_multimer.pdf">Certificate</a></span></td></tr>
+<tr><td class="num">2026</td><td><span class="title">Surrogate Substitution Preserves PHI Detectability: A Multi-Detector Equivalence Study</span><span class="venue">PMLR (ML4H 2026)</span><span class="authors"><u>Qiming Bao</u>, Sherry J. H. Feng, Kim Chester Eugenio, Meng Fon</span><span class="tags"><a class="tag" href="https://arxiv.org/abs/2608.03172">Paper</a> <a class="tag" href="https://github.com/Custodian-Labs/guardian-layer-phi-benchmark">Code</a> <a class="tag" href="https://ml4h.ahli.cc/">Venue</a></span></td></tr>
+<tr><td class="num">2025</td><td><span class="title">Developing and Assessing Language Models for Logical Reasoning over Natural Language</span><span class="venue">PhD thesis</span><span class="authors"><u>Qiming Bao</u></span><span class="tags"><a class="tag" href="https://researchspace.auckland.ac.nz/items/c137d667-49c5-4fa4-9da0-c2e74e3d426f">Thesis</a></span></td></tr>
+<tr><td class="num">2025</td><td><span class="title">Exploring Iterative Enhancement for Improving Learnersourced Multiple-Choice Question Explanations with Large Language Models</span><span class="venue">AAAI 2025 (EAAI)</span><span class="authors"><u>Qiming Bao</u>, Juho Leinonen, Alex Yuxuan Peng, Wanjun Zhong, Tim Pistotti, Alice Huang, Paul Denny, Michael Witbrock, Jiamou Liu</span><span class="tags"><a class="tag" href="https://ojs.aaai.org/index.php/AAAI/article/view/35164">Paper</a> <a class="tag" href="https://github.com/Strong-AI-Lab/Explanation-Generation">Code</a> <a class="tag" href="https://eaai-conf.github.io/year/eaai-25.html">Venue</a></span></td></tr>
+<tr><td class="num">2024</td><td><span class="title">Abstract Meaning Representation-Based Logic-Driven Data Augmentation for Logical Reasoning</span><span class="venue">Findings of ACL 2024</span><span class="authors"><u>Qiming Bao</u>, Alex Peng, Zhenyun Deng, Wanjun Zhong, Gaël Gendron, Neşet Tan, Nathan Young, Yang Chen, Yonghua Zhu, Michael Witbrock, Jiamou Liu. #1 on the ReClor leaderboard</span><span class="tags"><a class="tag" href="https://aclanthology.org/2024.findings-acl.353/">Paper</a> <a class="tag" href="https://github.com/Strong-AI-Lab/Logical-Equivalence-driven-AMR-Data-Augmentation-for-Representation-Learning">Code</a> <a class="tag" href="https://eval.ai/web/challenges/challenge-page/503/leaderboard/1347">Leaderboard</a> <a class="tag" href="https://2024.aclweb.org/">Venue</a></span></td></tr>
+<tr><td class="num">2024</td><td><span class="title">Large Language Models Are Not Strong Abstract Reasoners</span><span class="venue">IJCAI 2024</span><span class="authors">Gaël Gendron, <u>Qiming Bao</u>, Michael Witbrock, Gillian Dobbie</span><span class="tags"><a class="tag" href="https://www.ijcai.org/proceedings/2024/693">Paper</a> <a class="tag" href="https://github.com/Strong-AI-Lab/Logical-and-abstract-reasoning">Code</a> <a class="tag" href="https://ijcai24.org/">Venue</a></span></td></tr>
+<tr><td class="num">2024</td><td><span class="title">Exploring Iterative Enhancement for Improving Learnersourced Multiple-Choice Question Explanations with Large Language Models</span><span class="venue">AGI@ICLR 2024</span><span class="authors"><u>Qiming Bao</u>, Juho Leinonen, Alex Yuxuan Peng, Wanjun Zhong, Tim Pistotti, Alice Huang, Paul Denny, Michael Witbrock, Jiamou Liu</span><span class="tags"><a class="tag" href="http://arxiv.org/abs/2309.10444">Paper</a> <a class="tag" href="https://github.com/Strong-AI-Lab/Explanation-Generation">Code</a> <a class="tag" href="https://agiworkshop.github.io/">Venue</a></span></td></tr>
+<tr><td class="num">2024</td><td><span class="title">Large Language Models Are Not Strong Abstract Reasoners Yet</span><span class="venue">AGI@ICLR 2024</span><span class="authors">Gaël Gendron, <u>Qiming Bao</u>, Michael Witbrock, Gillian Dobbie</span><span class="tags"><a class="tag" href="https://openreview.net/forum?id=Pc0fPGip78&amp;noteId=Pc0fPGip78">Paper</a> <a class="tag" href="https://github.com/Strong-AI-Lab/Logical-and-abstract-reasoning">Code</a></span></td></tr>
+<tr><td class="num">2024</td><td><span class="title">Assessing and Enhancing the Robustness of Large Language Models with Task Structure Variations for Logical Reasoning</span><span class="venue">ICONIP 2024</span><span class="authors"><u>Qiming Bao</u>, Gaël Gendron, Alex Peng, Neset Tan, Michael Witbrock, Jiamou Liu</span><span class="tags"><a class="tag" href="https://arxiv.org/abs/2310.09430">Paper</a> <a class="tag" href="https://github.com/Strong-AI-Lab/Logical-and-abstract-reasoning">Code</a></span></td></tr>
+<tr><td class="num">2024</td><td><span class="title">Enhancing Data Augmentation with Knowledge-Enriched Data Generation via Dynamic Prompt-Tuning Method</span><span class="venue">IJCNN 2024</span><span class="authors">Qianqian Qi, <u>Qiming Bao</u>*, Alex Yuxuan Peng, Jiamou Liu, Michael Witbrock</span><span class="tags"><a class="tag" href="https://ieeexplore.ieee.org/abstract/document/10651072/">Paper</a> <a class="tag" href="https://ieeexplore.ieee.org/xpl/conhome/10649807/proceeding">Venue</a></span></td></tr>
+<tr><td class="num">2024</td><td><span class="title">ChatLogic: Integrating Logic Programming with Large Language Models for Multi-step Reasoning</span><span class="venue">IJCNN 2024</span><span class="authors">Zhongsheng Wang, Jiamou Liu, <u>Qiming Bao</u>, Hongfei Rong, Jingfeng Zhang</span><span class="tags"><a class="tag" href="https://ieeexplore.ieee.org/document/10650138">Paper</a> <a class="tag" href="https://github.com/Strong-AI-Lab/ChatLogic">Code</a></span></td></tr>
+<tr><td class="num">2024</td><td><span class="title">ChatLogic: Integrating Logic Programming with Large Language Models for Multi-step Reasoning</span><span class="venue">NucLeaR@AAAI 2024</span><span class="authors">Zhongsheng Wang, Jiamou Liu, <u>Qiming Bao</u>, Hongfei Rong, Jingfeng Zhang</span><span class="tags"><a class="tag" href="https://openreview.net/forum?id=AOqGF7Po7Z">Paper</a> <a class="tag" href="https://nuclear-workshop.github.io/">Venue</a></span></td></tr>
+<tr><td class="num">2023</td><td><span class="title">A Systematic Evaluation of Large Language Models on Out-of-Distribution Logical Reasoning Tasks</span><span class="venue">LLM@IJCAI 2023</span><span class="authors"><u>Qiming Bao</u>, Gaël Gendron, Alex Peng, Neset Tan, Michael Witbrock, Jiamou Liu</span><span class="tags"><a class="tag" href="https://arxiv.org/abs/2310.09430">Paper</a> <a class="tag" href="https://bigmodel.ai/llm-ijcai23">Venue</a></span></td></tr>
+<tr><td class="num">2023</td><td><span class="title">Enhancing Logical Reasoning of Large Language Models through Logic-Driven Data Augmentation</span><span class="venue">LLM@IJCAI 2023</span><span class="authors"><u>Qiming Bao</u>, Alex Peng, Zhenyun Deng, Wanjun Zhong, Gaël Gendron, Neşet Tan, Nathan Young, Yang Chen, Yonghua Zhu, Michael Witbrock, Jiamou Liu</span><span class="tags"><a class="tag" href="https://arxiv.org/abs/2305.12599">Paper</a></span></td></tr>
+<tr><td class="num">2023</td><td><span class="title">A Dynamic Prompt-tuning Method for Data Augmentation with Associated Knowledge</span><span class="venue">ICLR 2023 Tiny Papers</span><span class="authors">Qianqian Qi, <u>Qiming Bao</u>*, Alex Yuxuan Peng, Jiamou Liu, Michael Witbrock</span><span class="tags"><a class="tag" href="https://openreview.net/forum?id=hli7A0ioiS_">Paper</a> <a class="tag" href="https://openreview.net/group?id=ICLR.cc/2023/TinyPapers">Venue</a></span></td></tr>
+<tr><td class="num">2023</td><td><span class="title">Multi2Claim: Generating Scientific Claims from Multi-Choice Questions for Scientific Fact-Checking</span><span class="venue">EACL 2023</span><span class="authors">Neset Tan, Trung Nguyen, Josh Bensemann, Alex Peng, <u>Qiming Bao</u>, Yang Chen, Mark Gahegan, Michael Witbrock</span><span class="tags"><a class="tag" href="https://aclanthology.org/2023.eacl-main.194/">Paper</a> <a class="tag" href="https://2023.eacl.org/">Venue</a></span></td></tr>
+<tr><td class="num">2023</td><td><span class="title">Input-length-shortening and text generation via attention values</span><span class="venue">AAAI-EMC² 2023</span><span class="authors">Neset Tan, Alex Peng, Joshua Bensemann, <u>Qiming Bao</u>, Tim Hartill, Mark Gahegan, Michael Witbrock</span><span class="tags"><a class="tag" href="https://arxiv.org/abs/2303.07585">Paper</a> <a class="tag" href="https://www.emc2-ai.org/aaai-23">Venue</a></span></td></tr>
+<tr><td class="num">2022</td><td><span class="title">Multi-Step Deductive Reasoning Over Natural Language: An Empirical Study on Out-of-Distribution Generalisation</span><span class="venue">IJCLR-NeSy 2022</span><span class="authors"><u>Qiming Bao</u>, Alex Peng, Tim Hartill, Neset Tan, Zhenyun Deng, Michael Witbrock, Jiamou Liu</span><span class="tags"><a class="tag" href="https://arxiv.org/abs/2207.14000">Paper</a> <a class="tag" href="https://github.com/Strong-AI-Lab/Multi-Step-Deductive-Reasoning-Over-Natural-Language">Code and data</a> <a class="tag" href="http://ilp.doc.ic.ac.uk/ijclr22_videos/NeSy%20Session%205%20-%20Thursday%2029th%20-%2014_40%20-%2015_50%20(BST)%20includes%20NeSy%20Invited%20Talk%20William%20Cohen.mp4">Recording</a> <a class="tag" href="http://ceur-ws.org/Vol-3212/">Venue</a></span></td></tr>
+<tr><td class="num">2022</td><td><span class="title">AbductionRules: Training Transformers to Explain Unexpected Inputs</span><span class="venue">Findings of ACL 2022</span><span class="authors">Nathan Young, <u>Qiming Bao</u>, Joshua Ljudo Bensemann, Michael J. Witbrock</span><span class="tags"><a class="tag" href="https://aclanthology.org/2022.findings-acl.19/">Paper</a> <a class="tag" href="https://github.com/Strong-AI-Lab/AbductionRules">Code</a> <a class="tag" href="https://2022.aclweb.org/">Venue</a></span></td></tr>
+<tr><td class="num">2022</td><td><span class="title">DeepQR: Neural-based Quality Ratings for Learnersourced Multiple-Choice Questions</span><span class="venue">AAAI 2022 (EAAI)</span><span class="authors">Lin Ni, <u>Qiming Bao</u>, Xiaoxuan Li, Qianqian Qi, Paul Denny, Jim Warren, Michael Witbrock, Jiamou Liu</span><span class="tags"><a class="tag" href="https://ojs.aaai.org/index.php/AAAI/article/view/21562">Paper</a> <a class="tag" href="https://aaai.org/conference/aaai/aaai-22/eaai-22/">Venue</a></span></td></tr>
+<tr><td class="num">2020</td><td><span class="title">HHH: An Online Medical Chatbot System based on Knowledge Graph and Hierarchical Bi-Directional Attention</span><span class="venue">ACSW 2020</span><span class="authors"><u>Qiming Bao</u>, Lin Ni, Jiamou Liu</span><span class="tags"><a class="tag" href="https://arxiv.org/abs/2002.03140">Paper</a> <a class="tag" href="https://github.com/14H034160212/HHH-An-Online-Question-Answering-System-for-Medical-Questions">Code</a> <a class="tag" href="https://www.youtube.com/redirect?event=comments&amp;redir_token=QUFFLUhqbWtqVHRmbzdQYVJFSW9odl9qZF9CWTdxUXdvQXxBQ3Jtc0ttQjRBdktkOFQ1enpvUGk1X0ZLT0hIb3g5WnhZWjVyVjFiVUQ1STdTeW9pMXdpYlJWSk9xeVA0Y01Qbm85bkQtRWxjdlk5TWdfY2I0OFNIazBhRkFoNEN6YmdjYTFaVnh3Ynkyel9LQjNhbkZ4WGxwQQ&amp;q=https%3A%2F%2Fdocs.google.com%2Fpresentation%2Fd%2F15BfDM07IdUJiqONTAXAhIk3Y8a6oWn_2%2Fedit%3Fusp%3Dsharing%26ouid%3D116744487318855501460%26rtpof%3Dtrue%26sd%3Dtrue&amp;stzid=UgxhkQ3dcho0vzjqWIV4AaABAg">Slides</a> <a class="tag" href="https://youtu.be/zTK3zZtxHs4">Recording</a> <a class="tag" href="https://acsw.core.edu.au/2020-acsw-home">Venue</a></span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="open-source" aria-labelledby="os-h">
+  <div class="container">
+    <div class="part-head"><h2 id="os-h">Open source</h2><p>Fixes and features upstream, mostly in inference runtimes and model libraries.</p></div>
+    <div class="part-body">
+      <h3>Merged</h3>
+      <table><tbody>
+<tr><th scope="row">PyTorch</th><td><a href="https://github.com/pytorch/pytorch/pull/203941">pytorch#203941</a> boolean <code>a + b</code> exports to ONNX as <code>Or</code></td></tr>
+<tr><th scope="row">Hugging Face Transformers</th><td><a href="https://github.com/huggingface/transformers/pull/50688">transformers#50688</a> LayoutLMv3 on SDPA and flex attention (2048-token training: out of memory to 7 GiB); <a href="https://github.com/huggingface/transformers/pull/50455">#50455</a> first-subword labels in LayoutXLM, LayoutLMv2 and MarkupLM tokenizers</td></tr>
+<tr><th scope="row">vLLM</th><td><a href="https://github.com/vllm-project/vllm/pull/70015">vllm#70015</a> import failure on Python 3.11; <a href="https://github.com/vllm-project/humming/pull/225">humming#225</a> SM80 evict-first hint kept with the decode tile</td></tr>
+<tr><th scope="row">Microsoft MSCCL++</th><td><a href="https://github.com/microsoft/mscclpp/pull/991">mscclpp#991</a> NCCL shim falls back on unsupported data types and ops instead of aborting</td></tr>
+<tr><th scope="row">Microsoft ONNX Runtime GenAI</th><td><a href="https://github.com/microsoft/onnxruntime-genai/pull/2884">onnxruntime-genai#2884</a> Gemma 3 RoPE; <a href="https://github.com/microsoft/onnxruntime-genai/pull/2866">#2866</a> sliding window; <a href="https://github.com/microsoft/onnxruntime-genai/pull/2943">#2943</a> sliding-window follow-up</td></tr>
+<tr><th scope="row">Microsoft PyRIT</th><td><a href="https://github.com/microsoft/PyRIT/pull/5117">PyRIT#5117</a> keyword-only helper in seed decomposition; <a href="https://github.com/microsoft/PyRIT/pull/4240">#4240</a> <code>analytics_sql</code> migration; <a href="https://github.com/microsoft/PyRIT/pull/3960">#3960</a> static keyword-only check</td></tr>
+<tr><th scope="row">Microsoft Semantic Kernel</th><td><a href="https://github.com/microsoft/semantic-kernel/pull/14738">semantic-kernel#14738</a> ONNX GenAI; <a href="https://github.com/microsoft/semantic-kernel/pull/14741">#14741</a> Mistral AI; <a href="https://github.com/microsoft/semantic-kernel/pull/14742">#14742</a> Google AI parameter ranges</td></tr>
+<tr><th scope="row">Microsoft PhiCookBook</th><td><a href="https://github.com/microsoft/PhiCookBook/pull/604">PhiCookBook#604</a> reasoning evaluation for Phi-4-mini-reasoning; <a href="https://github.com/microsoft/PhiCookBook/pull/605">#605</a> off the retired GitHub Models endpoint</td></tr>
+<tr><th scope="row">Microsoft courses</th><td><a href="https://github.com/microsoft/ai-agents-for-beginners/pull/797">ai-agents-for-beginners#797</a>; <a href="https://github.com/microsoft/ai-agents-for-beginners/pull/798">#798</a>; <a href="https://github.com/microsoft/generative-ai-for-beginners/pull/1440">generative-ai-for-beginners#1440</a>; <a href="https://github.com/microsoft/generative-ai-for-beginners/pull/1441">#1441</a></td></tr>
+<tr><th scope="row">Azure SDK for Python</th><td><a href="https://github.com/Azure/azure-sdk-for-python/pull/49880">azure-sdk-for-python#49880</a> VoiceLive WebSocket close handling</td></tr>
+<tr><th scope="row">Strands Agents</th><td><a href="https://github.com/strands-agents/harness-sdk/pull/6202">harness-sdk#6202</a> Gemini on Vertex AI with only built-in tools</td></tr>
+<tr><th scope="row">Benchmarks</th><td><a href="https://github.com/harbor-framework/terminal-bench-science/pull/2141">terminal-bench-science#2141</a> Terminal-Bench Science 2.0 task; <a href="https://github.com/openai/evals/pull/648">openai/evals#648</a>; <a href="https://github.com/openai/evals/pull/651">#651</a></td></tr>
+<tr><th scope="row">ModelScope Cookbook</th><td><a href="https://github.com/modelscope/ms-cookbook/pull/12">ms-cookbook#12</a> Mini AI Scientist chapter; <a href="https://github.com/modelscope/ms-cookbook/pull/33">#33</a> classroom notebook</td></tr>
+<tr><th scope="row">AI Alliance Tapestry</th><td><a href="https://github.com/The-AI-Alliance/tapestry/pull/163">tapestry#163</a> DPO/PPO explanation training; <a href="https://github.com/The-AI-Alliance/tapestry/pull/164">#164</a> conflict-aware fusion</td></tr>
+<tr><th scope="row">ERNIE-Layout-Pytorch</th><td><a href="https://github.com/NormXU/ERNIE-Layout-Pytorch/pull/27">ERNIE-Layout-Pytorch#27</a> pixels kept in 0 to 255</td></tr>
+      </tbody></table>
+      <h3>In review</h3>
+      <table><tbody>
+<tr><th scope="row">Microsoft MSCCL++</th><td><a href="https://github.com/microsoft/mscclpp/pull/993">mscclpp#993</a> native allreduce without NVLS, 1.2 to 2.4× NCCL; <a href="https://github.com/microsoft/mscclpp/pull/990">#990</a> allgather up to 5×; <a href="https://github.com/microsoft/mscclpp/pull/992">#992</a> grid-barrier deadlock; <a href="https://github.com/microsoft/mscclpp/pull/986">#986</a> context leak; <a href="https://github.com/microsoft/mscclpp/pull/989">#989</a> unaligned copies; <a href="https://github.com/microsoft/mscclpp/pull/985">#985</a> single-node tests</td></tr>
+<tr><th scope="row">Microsoft ONNX Runtime</th><td><a href="https://github.com/microsoft/onnxruntime/pull/34515">onnxruntime#34515</a> quantization axis checked before QDQ fusion; <a href="https://github.com/microsoft/onnxruntime/pull/34516">#34516</a> MatMulNBits zeros with runtime scales</td></tr>
+<tr><th scope="row">vLLM</th><td><a href="https://github.com/vllm-project/vllm/pull/69177">vllm#69177</a> W8A16 FP8 draft head; <a href="https://github.com/vllm-project/vllm/pull/69242">#69242</a> online FP8 without FP8 GEMMs; <a href="https://github.com/vllm-project/vllm/pull/69231">#69231</a> Marlin K-split cap; <a href="https://github.com/vllm-project/vllm/pull/67484">#67484</a> strided FP8 RMSNorm; <a href="https://github.com/vllm-project/vllm/pull/68804">#68804</a> DocVQA benchmark; <a href="https://github.com/vllm-project/vllm/pull/72129">#72129</a> client-side resize, 1.97× throughput; <a href="https://github.com/vllm-project/humming/pull/229">humming#229</a> SM80 decode tiles, 1.10×; <a href="https://github.com/vllm-project/humming/pull/235">#235</a> INT3 Stream-K, up to 1.31×</td></tr>
+<tr><th scope="row">Hugging Face Transformers</th><td><a href="https://github.com/huggingface/transformers/pull/51995">transformers#51995</a> trainable relative position bias for LayoutLMv2/v3; <a href="https://github.com/huggingface/transformers/pull/51788">#51788</a> default position-embedding resize</td></tr>
+<tr><th scope="row">Microsoft UniLM</th><td><a href="https://github.com/microsoft/unilm/pull/1763">unilm#1763</a> LayoutLMv3 pre-training code; <a href="https://github.com/microsoft/unilm/pull/1764">#1764</a> fine-tuning beyond 512 tokens</td></tr>
+<tr><th scope="row">PyTorch</th><td><a href="https://github.com/pytorch/pytorch/pull/204040">pytorch#204040</a> float64 epsilon in ONNX <code>rms_norm</code></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="writing" aria-labelledby="wr-h">
+  <div class="container">
+    <div class="part-head"><h2 id="wr-h">Writing</h2><p>Notes from the work above, most with a Chinese version.</p></div>
+    <div class="part-body">
+      <table><tbody>
+<tr><td class="num">2026-12-07</td><td><a href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu.html">The GPU sat idle 70% of the time: profiling a Qwen3.5 document tagger in vLLM</a> <a class="tag" href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-12-02</td><td><a href="https://14h034160212.github.io/blog/mscclpp-a100-nccl-shim.html">Two days inside MSCCL++ on an A100: 5× allgather, 2.4× allreduce, and a deadlock</a> <a class="tag" href="https://14h034160212.github.io/blog/mscclpp-a100-nccl-shim-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-12-01</td><td><a href="https://14h034160212.github.io/blog/fp8-int8-diffusion-ampere.html">FP8 halves the memory and slows diffusion down on an A100. Int8 does not</a> <a class="tag" href="https://14h034160212.github.io/blog/fp8-int8-diffusion-ampere-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-24</td><td><a href="https://14h034160212.github.io/blog/qwen-tag-or-generate-fair-comparison.html">Tag or generate? Fine-tuning both on the same documents</a> <a class="tag" href="https://14h034160212.github.io/blog/qwen-tag-or-generate-fair-comparison-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-23</td><td><a href="https://14h034160212.github.io/blog/qwen-vllm-decode-first-principles.html">Making Qwen3.5 decode faster on vLLM, starting from the bytes</a> <a class="tag" href="https://14h034160212.github.io/blog/qwen-vllm-decode-first-principles-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-19</td><td><a href="https://14h034160212.github.io/blog/qwen-document-extraction-vllm.html">Qwen3.5 for document extraction on vLLM: classify, don’t generate</a> <a class="tag" href="https://14h034160212.github.io/blog/qwen-document-extraction-vllm-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-19</td><td><a href="https://14h034160212.github.io/blog/table-headers-long-documents.html">Do layout models need the table header? A negative result</a> <a class="tag" href="https://14h034160212.github.io/blog/table-headers-long-documents-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-17</td><td><a href="https://14h034160212.github.io/blog/layoutlmv3-sdpa-transformers.html">LayoutLMv3 now runs on SDPA in Transformers</a> <a class="tag" href="https://14h034160212.github.io/blog/layoutlmv3-sdpa-transformers-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-14</td><td><a href="https://14h034160212.github.io/blog/inference-runtime-wrong-results.html">Three inference-runtime bugs that return wrong numbers instead of errors</a> <a class="tag" href="https://14h034160212.github.io/blog/inference-runtime-wrong-results-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-13</td><td><a href="https://14h034160212.github.io/blog/long-documents-layoutlmv3-16gb.html">Long documents with LayoutLMv3 on a 16 GB GPU, without pre-training</a> <a class="tag" href="https://14h034160212.github.io/blog/long-documents-layoutlmv3-16gb-zh.html" lang="zh">中文</a> <a class="tag" href="https://huggingface.co/spaces/qbao775/whole-page-layoutlmv3">Demo</a></td></tr>
+<tr><td class="num">2026-11-13</td><td><a href="https://14h034160212.github.io/blog/layout-model-silent-bugs.html">Three silent bugs in fine-tuning LayoutLMv3 and ERNIE-Layout</a> <a class="tag" href="https://14h034160212.github.io/blog/layout-model-silent-bugs-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-12</td><td><a href="https://14h034160212.github.io/blog/layoutlmv3-continued-pretraining.html">Re-implementing LayoutLMv3 pre-training</a> <a class="tag" href="https://14h034160212.github.io/blog/layoutlmv3-continued-pretraining-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-12</td><td><a href="https://14h034160212.github.io/blog/onnx-graph-edge-cases.html">Three ONNX graph details that tools get wrong</a> <a class="tag" href="https://14h034160212.github.io/blog/onnx-graph-edge-cases-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-12</td><td><a href="https://14h034160212.github.io/blog/onnx-dynamic-shape-specialization.html">Your ONNX model says its inputs are dynamic. Some of them aren’t</a> <a class="tag" href="https://14h034160212.github.io/blog/onnx-dynamic-shape-specialization-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-11</td><td><a href="https://14h034160212.github.io/blog/onnx-exporter-differential-fuzzing.html">Finding ONNX exporter bugs with differential testing</a> <a class="tag" href="https://14h034160212.github.io/blog/onnx-exporter-differential-fuzzing-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-11</td><td><a href="https://14h034160212.github.io/blog/swin-onnx-export-sdpa-stride.html">Why Swin and BEiT fail to export to ONNX</a> <a class="tag" href="https://14h034160212.github.io/blog/swin-onnx-export-sdpa-stride-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-11</td><td><a href="https://14h034160212.github.io/blog/gemma-onnx-export-debugging.html">Three bugs behind one garbage-output report: Gemma exports in ONNX Runtime GenAI</a> <a class="tag" href="https://14h034160212.github.io/blog/gemma-onnx-export-debugging-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-04</td><td><a href="https://14h034160212.github.io/blog/phi4-mini-reasoning-logical-reasoning.html">Where does a 3.8B reasoning model break? Phi-4-mini-reasoning on deduction and abduction</a></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="talks" aria-labelledby="tk-h">
+  <div class="container">
+    <div class="part-head"><h2 id="tk-h">Talks and visits</h2><p>Invited talks, with letters, slides and recordings where public.</p></div>
+    <div class="part-body">
+      <table><tbody>
+<tr><td class="num">2026</td><th scope="row">NTCIR-19, Tokyo</th><td>Oral presentation of SciTrue, Best Oral Presentation Award <a class="tag" href="https://14h034160212.github.io/NTCIR19_Best_Oral_Presentation_Award.jpg">Certificate</a></td></tr>
+<tr><td class="num">2026</td><th scope="row">ML4H Symposium, Sydney</th><td>Surrogate substitution and PHI detectability </td></tr>
+<tr><td class="num">2026</td><th scope="row">Alibaba ModelScope</th><td>From reasoning to discovery: autonomous AI scientists with open LLMs <a class="tag" href="https://modelscope.cn/profile/qbao775">Talk page</a></td></tr>
+<tr><td class="num">2026</td><th scope="row">University of Waterloo and Vector Institute</th><td>Invited talk </td></tr>
+<tr><td class="num">2026</td><th scope="row">Zhejiang University</th><td>Invited talk <a class="tag" href="https://14h034160212.github.io/ZJU_invitation_link_2026.pdf">Invitation</a></td></tr>
+<tr><td class="num">2025</td><th scope="row">Technical University of Munich</th><td>Host: Dr. Stefan Fuchs and Prof. André Borrmann <a class="tag" href="https://14h034160212.github.io/Invitation_Qiming_Bao_TUM.pdf">Invitation</a></td></tr>
+<tr><td class="num">2025</td><th scope="row">Max Planck Institute for Software Systems</th><td>Host: Prof. Adish Singla <a class="tag" href="https://14h034160212.github.io/QimingBao_invitation_MPISWS_signed.pdf">Invitation</a> <a class="tag" href="https://14h034160212.github.io/Qiming_Bao_DAAD_Presentation.pdf">Slides</a></td></tr>
+<tr><td class="num">2025</td><th scope="row">Logic and AI Seminar, Tsinghua and Peking University</th><td>Host: Prof. Fenrong Liu and A/Prof. Haoxuan Li <a class="tag" href="https://14h034160212.github.io/Tsinghua_Baoqiming_invitation.pdf">Invitation</a></td></tr>
+<tr><td class="num">2024</td><th scope="row">Penn State and University of Auckland workshop</th><td>Children’s future, intercultural learning <a class="tag" href="https://14h034160212.github.io/Presentation_Confirmation_Penn_State_University_University_of_Auckland_Online_Workshop.pdf">Invitation</a> <a class="tag" href="https://14h034160212.github.io/Exploring_Iterative_Enhancement_for_Improving_Learnersourced_Multiple_Choice_Question_Explanations_with_Large_Language_Models.pdf">Slides</a> <a class="tag" href="https://www.youtube.com/watch?v=J4YC1C2adek&amp;list=PLVolm8QvWETzlNGRhTkx4zbm7sas0zq-5&amp;index=3&amp;ab_channel=PennStateGlobal">Recording</a></td></tr>
+<tr><td class="num">2024</td><th scope="row">University of Massachusetts Amherst</th><td>Host: Prof. Andrew Lan <a class="tag" href="https://14h034160212.github.io/UMass_Andrew_Lan_Invited_Talk.pdf">Invitation</a> <a class="tag" href="https://14h034160212.github.io/UMass_Invited_talk_Qiming_Bao.pdf">Slides</a></td></tr>
+<tr><td class="num">2024</td><th scope="row">Shenzhen MSU-BIT University</th><td>Invited talk <a class="tag" href="https://14h034160212.github.io/国际青年学者论坛人工智能研究院分论坛时间表.pdf">Invitation</a> <a class="tag" href="https://14h034160212.github.io/[深圳北理莫斯科大学] 自然语言处理和逻辑推理_20240123144811.pdf">Slides</a></td></tr>
+<tr><td class="num">2023</td><th scope="row">Institute of Automation, Chinese Academy of Sciences</th><td>Invited talk <a class="tag" href="https://14h034160212.github.io/自动化所_20240104152009.png">Poster</a> <a class="tag" href="https://14h034160212.github.io/包启明-中国科学院自动化所“第一届紫东青年学者论坛分论坛：AI基础理论与创新应用”.pdf">Slides</a></td></tr>
+<tr><td class="num">2023</td><th scope="row">NLP Group, University of Melbourne</th><td>Host: Ming-Bin Chen and Dr. Jey Han Lau <a class="tag" href="https://14h034160212.github.io/Invitation_UoM_NLP_Reading_Group.pdf">Invitation</a> <a class="tag" href="https://14h034160212.github.io/University_of_Melbourne_Qiming_Bao_Invited_Talk_Natural_Language_Processing_and_Reasoning.pdf">Slides</a></td></tr>
+<tr><td class="num">2023</td><th scope="row">Shanghai AI Lab</th><td>Host: Dr. Shuyue Hu and Dr. Yang Chen </td></tr>
+<tr><td class="num">2023</td><th scope="row">ZJU-NLP, Zhejiang University</th><td>Host: Prof. Huajun Chen and Prof. Ningyu Zhang </td></tr>
+<tr><td class="num">2022</td><th scope="row">IEEE VTS New Zealand North</th><td>Host: Dr. William Liu <a class="tag" href="https://14h034160212.github.io/IEEE_VTS_invited_talk.jpg">Invitation</a> <a class="tag" href="https://14h034160212.github.io/Qiming_Bao_IEEE_VTS_Natural_Language_Processing_Reasoning_Invited_Talk_Final.pdf">Slides</a> <a class="tag" href="https://youtu.be/ZzCpq5gXQto">Recording</a></td></tr>
+<tr><td class="num">2022</td><th scope="row">Samsung AI Center Cambridge</th><td>Host: Dr. Cristina Cornelio <a class="tag" href="https://14h034160212.github.io/Samsung_AI_Center_Cambridge_UK_Guest_Talk_Invitation_Letter.pdf">Invitation</a> <a class="tag" href="https://14h034160212.github.io/Multi_Step_Deductive_Reasoning_Over_Natural_Language_An_Empirical_Study_on_Out_of_Distribution_Generalisation_Updated_Version_Samsung.pdf">Slides</a> <a class="tag" href="https://youtu.be/0ZkayBD3WVY">Recording</a></td></tr>
+<tr><td class="num">2022</td><th scope="row">Microsoft Research Asia</th><td>Host: Dr. Bei Chen <a class="tag" href="https://14h034160212.github.io/Invited_Letter_for_MSRA_Group.pdf">Invitation</a> <a class="tag" href="https://14h034160212.github.io/Presentation_Slide_MSRA_Group.pdf">Slides</a> <a class="tag" href="https://youtu.be/nfNbSZPY4EU">Recording</a></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="service" aria-labelledby="sv-h">
+  <div class="container">
+    <div class="part-head"><h2 id="sv-h">Service</h2><p>Reviewing, editing and mentoring.</p></div>
+    <div class="part-body">
+      <h3>Conferences</h3>
+      <table class="conf"><thead><tr><th>Venue</th><th>Years</th><th>Role</th><th>CORE</th></tr></thead><tbody>
+<tr><th scope="row">ICLR</th><td><a href="https://iclr.cc/">2027</a></td><td>Program committee</td><td class="num">A*</td></tr>
+<tr><th scope="row">AAMAS</th><td><a href="https://warwick.ac.uk/fac/sci/dcs/aamas2027/">2027</a></td><td>Program committee</td><td class="num">A</td></tr>
+<tr><th scope="row">NeurIPS</th><td><a href="https://neurips.cc/">2026</a></td><td>Program committee</td><td class="num">A*</td></tr>
+<tr><th scope="row">NeurIPS ML4H Symposium</th><td><a href="https://neurips.cc/virtual/2019/workshop/13162">2026</a></td><td>Program committee</td><td class="num"></td></tr>
+<tr><th scope="row">AAAI</th><td><a href="https://aaai.org/conference/aaai/aaai-26/">2026</a>, <a href="https://aaai.org/conference/aaai/aaai-27/">2027</a></td><td>Program committee</td><td class="num">A*</td></tr>
+<tr><th scope="row">COLM Lifelong Agent Workshop</th><td><a href="https://lifelongagent.github.io/">2026</a></td><td>Area chair</td><td class="num"></td></tr>
+<tr><th scope="row">WAIC Academic</th><td><a href="https://waica2026.worldaic.com.cn/">2026</a></td><td>Program committee</td><td class="num"></td></tr>
+<tr><th scope="row">IIAI-AAI</th><td><a href="https://iaiai.org/conference/aai2026/">2026</a></td><td>External reviewer</td><td class="num"></td></tr>
+<tr><th scope="row">EMNLP</th><td><a href="https://2025.emnlp.org/">2025</a></td><td>Reviewer</td><td class="num">A*</td></tr>
+<tr><th scope="row">COLM</th><td><a href="https://colmweb.org/">2025</a></td><td>Reviewer</td><td class="num"></td></tr>
+<tr><th scope="row">NAACL</th><td><a href="https://openreview.net/group?id=aclweb.org/ACL/ARR/2024/October">2024</a></td><td>Reviewer</td><td class="num">A</td></tr>
+<tr><th scope="row">ICONIP</th><td>2024, <a href="https://iconip2025.apnns.org/">2025</a>, <a href="https://iconip2026.org/">2026</a></td><td>Program committee (<a href="./Review_Certificate.pdf">certificate</a>)</td><td class="num">B</td></tr>
+<tr><th scope="row">IJCLR</th><td><a href="https://www.lamda.nju.edu.cn/ijclr24/">2024</a></td><td>Program committee (<a href="./IJCLR_2024_Certificate_of_Appreciation_Qiming_Bao.pdf">certificate</a>)</td><td class="num"></td></tr>
+<tr><th scope="row">NuCLeaR@AAAI</th><td><a href="https://nuclear-workshop.github.io/">2024</a></td><td><a href="https://nuclear-workshop.github.io/aaai2024/">Program committee</a></td><td class="num"></td></tr>
+<tr><th scope="row">ECAI</th><td><a href="https://ecai2023.eu/reviewer">2023</a></td><td>Program committee</td><td class="num">A</td></tr>
+<tr><th scope="row">ACL</th><td><a href="https://openreview.net/group?id=aclweb.org/ACL/ARR/2022/December">2022</a></td><td>Reviewer</td><td class="num">A*</td></tr>
+<tr><th scope="row">NLPCC</th><td><a href="http://tcci.ccf.org.cn/conference/2021/nlpcc2021_handbook.pdf">2021</a>, <a href="http://tcci.ccf.org.cn/conference/2022/nlpcc2022_handbook.pdf">2022</a>, <a href="http://tcci.ccf.org.cn/conference/2023/nlpcc2023_handbook.pdf">2023</a></td><td>Program committee</td><td class="num"></td></tr>
+      </tbody></table>
+      <h3>Journals</h3>
+      <table><tbody>
+<tr><th scope="row"><a href="https://www.sciencedirect.com/journal/ai-open">AI Open</a></th><td class="num">2026</td></tr>
+<tr><th scope="row"><a href="https://www.mdpi.com/journal/information">Information</a></th><td class="num">2026</td></tr>
+<tr><th scope="row"><a href="https://link.springer.com/journal/10458">Autonomous Agents and Multi-Agent Systems</a></th><td class="num">2026</td></tr>
+<tr><th scope="row"><a href="https://www.sciencedirect.com/journal/knowledge-based-systems">Knowledge-Based Systems</a></th><td class="num">2024</td></tr>
+<tr><th scope="row"><a href="https://link.springer.com/journal/40593">International Journal of AI in Education</a></th><td class="num">2024</td></tr>
+<tr><th scope="row"><a href="https://www.computer.org/csdl/journal/tb/2023/02/10091679/1M2I1BO6HnO">IEEE/ACM Transactions on Computational Biology and Bioinformatics</a></th><td class="num">2022</td></tr>
+      </tbody></table>
+      <h3>Other roles</h3>
+      <ul class="plain">
+<li>Early Career Editorial Board Member, Green and Low-Carbon Economy, 2026 to 2027 (<a href="https://14h034160212.github.io/GLCE_Bao_Early_Career_Editorial_Board_Member.pdf">letter</a>)</li>
+<li>Guest editor, <a href="http://craccum.co.nz/">CRACCUM</a> magazine, University of Auckland (<a href="https://ausa.nz/wp-content/uploads/2026/04/Craccum-02-2023.pdf">article on ChatGPT in schools</a>)</li>
+<li>Career development mentor, Chinese Postgraduate Society (<a href="https://14h034160212.github.io/shuobohui_mentor.jpg">certificate</a>); <a href="https://www.meetup.com/wellington-chinese-it-professionals/events/311078591/">guest presenter</a>, Chinese IT Association NZ</li>
+<li>Honorary staff member, University of Auckland; member, New Zealand AI Researchers Association</li>
+<li><a href="https://mp.weixin.qq.com/s/Qs8dLEpy-2zCZeRLzuXcSQ">Outstanding graduate</a>, Hangzhou No. 11 High School</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="awards" aria-labelledby="aw-h">
+  <div class="container">
+    <div class="part-head"><h2 id="aw-h">Awards and grants</h2><p>Competitions, fellowships and funding.</p></div>
+    <div class="part-body">
+      <table><tbody>
+<tr><td class="num">2026</td><td>1st place and outstanding team, <a href="https://www.codabench.org/competitions/17196/#/results-tab">MER2026 Challenge Track 2</a> (fine-grained emotion recognition), ACM MM 2026 <a class="tag" href="acmmm_multimer.pdf">Certificate</a> <a class="tag" href="https://dl.acm.org/doi/abs/10.1145/3767308.3838611">Paper</a> <a class="tag" href="https://github.com/14H034160212/MultiMER">Code</a></td></tr>
+<tr><td class="num">2026</td><td>1st place in subtasks 1 and 2, <a href="https://sciclaimeval.github.io/">NTCIR-19 SciClaimEval</a>, team SciTrue <a class="tag" href="https://14h034160212.github.io/NTCIR19_SciClaimEval_Best_Performance_Certificate.jpg">Certificate</a> <a class="tag" href="https://arxiv.org/abs/2609.00654">Paper</a></td></tr>
+<tr><td class="num">2026</td><td>NTCIR-19 Best Oral Presentation Award, for SciTrue (with Neset Tan, Siyuan Wang, Mark Gahegan) <a class="tag" href="https://14h034160212.github.io/NTCIR19_Best_Oral_Presentation_Award.jpg">Certificate</a></td></tr>
+<tr><td class="num">2026</td><td>Research grant, <a href="https://openmined.org/research/grants/">OpenMined Ensembles and Routing</a>: US$2,000 stipend and up to US$5,000 of compute, 2026 to 2027 </td></tr>
+<tr><td class="num">2025</td><td><a href="https://www.daad.de/en/the-daad/postdocnet/fellows/fellows/#BaoQiming">DAAD AInet fellow</a> in natural language processing </td></tr>
+<tr><td class="num">2025</td><td>AAAI 2025 Travel Award </td></tr>
+<tr><td class="num"></td><td><a href="https://www.linkedin.com/posts/uoacompsci_introducing-qiming-bill-bao-phd-student-activity-7252066310753267713-JFKb?utm_source=share&amp;utm_medium=member_desktop">Outstanding PhD student</a>, Faculty of Science, University of Auckland </td></tr>
+<tr><td class="num"></td><td>1st place, <a href="https://eval.ai/web/challenges/challenge-page/503/leaderboard/1347">ReClor</a> logical reasoning leaderboard (National University of Singapore), first above 90% on the hidden test set </td></tr>
+<tr><td class="num"></td><td>Computer Science Graduate Student Travel Award 2023 and 2024; PhD Extension Award; PhD Research Project Scholarship, University of Auckland </td></tr>
+<tr><td class="num"></td><td>Outstanding PhD Mentor, School of Computer Science, University of Auckland <a class="tag" href="https://14h034160212.github.io/phd_mentor_certificate.jpg">Certificate</a></td></tr>
+<tr><td class="num"></td><td>Research and Development Tax Incentive grants (2022, 2023), Callaghan Innovation </td></tr>
+<tr><td class="num"></td><td>Precision Driven Health and Orion Health Summer Scholarship; First-Class Honours, University of Auckland </td></tr>
+<tr><td class="num">2018</td><td><a href="https://www.comap-math.org/mcm/2018Certs/85922.pdf">Honourable Mention</a>, Interdisciplinary Contest in Modeling (top 10%) </td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="teaching" aria-labelledby="te-h">
+  <div class="container">
+    <div class="part-head"><h2 id="te-h">Teaching</h2><p>Tutoring, marking and supervision.</p></div>
+    <div class="part-body">
+      <table><tbody>
+<tr><th scope="row">University of Auckland</th><td>COMPSCI 110 (marker), 220 (tutor), 235 (tutor, with Southwest University), 367 (marker), 399 capstone (tutor and project supervisor), 703 (tutor and guest lecturer), 778 internship mentor; SOFTENG 325 (tutor); lab demonstrator</td></tr>
+<tr><th scope="row">Monash-SEU Joint Graduate School</th><td>FIT5046 Mobile and Distributed Computing Systems (teaching assistant)</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>Qiming Bao, Auckland. <a href="mailto:bqmbill714@gmail.com">bqmbill714@gmail.com</a></p>
+    <p><a href="https://14h034160212.github.io/cv.html">CV</a> <a href="publication.html">Publications page</a> <a href="long.html">The earlier long version of this page</a></p>
+  </div>
+</footer>
 <script async defer src="https://buttons.github.io/buttons.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f43772ecd78438d9ade207fb7d7ffdf"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
