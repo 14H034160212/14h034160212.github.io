@@ -94,8 +94,8 @@ a:active { color: var(--color-accent-2); }
 .counters { margin-top: var(--space-md); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); min-height: 28px; }
 .counters img { height: 20px; width: auto; }
 .ident { display: flex; align-items: flex-end; gap: var(--space-lg); }
-.ident h1 { font-size: var(--text-display-s); }
-.portrait { width: 112px; height: 135px; object-fit: cover; object-position: center top; outline: var(--rule-hair) solid var(--color-rule-2); outline-offset: -1px; flex: none; }
+.ident h1 { font-size: clamp(2.25rem, 3vw + 0.5rem, 3.25rem); }
+.portrait { width: 159px; height: 192px; object-fit: cover; object-position: center top; outline: var(--rule-hair) solid var(--color-rule-2); outline-offset: -1px; flex: none; }
 .roles { margin-top: var(--space-sm); color: var(--color-muted); max-width: 52ch; }
 .sheet { background: var(--color-sheet); border-top: var(--rule-bar) solid var(--color-ink); padding: var(--space-lg) var(--space-lg) var(--space-md); }
 .sheet h2 { font-size: var(--text-title); max-width: none; }
@@ -141,7 +141,7 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
   .nav ul { width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: var(--space-md); padding-bottom: var(--space-2xs); }
   .nav ul a { white-space: nowrap; }
   .ident { gap: var(--space-md); }
-  .portrait { width: 88px; height: 106px; }
+  .portrait { width: 106px; height: 128px; }
   th[scope="row"] { width: 40%; }
 }
 @media (max-width: 40rem) {
@@ -230,7 +230,7 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
 <div class="container">
   <header class="hero">
     <div>
-      <div class="ident"><img class="portrait" src="./Qiming_Bao_portrait.jpg" alt="Qiming Bao" width="112" height="135"><h1>Qiming Bao</h1></div>
+      <div class="ident"><img class="portrait" src="./Qiming_Bao_portrait.jpg" alt="Qiming Bao" width="159" height="192"><h1>Qiming Bao</h1></div>
       <p class="lead">AI research scientist and engineer on reasoning in language models and long documents.</p>
       <p class="roles">AI researcher and engineer at <a href="https://xtracta.com/">Xtracta</a>. Research Fellow at <a href="https://www.ai-circle.org/">AI Circle</a>. PhD, <a href="https://www.ai.ac.nz/sail/">Strong AI Lab</a> and <a href="https://www.naoinstitute.auckland.ac.nz/">NAOInstitute</a>, University of Auckland.</p>
       <div class="actions">
