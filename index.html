@@ -95,7 +95,7 @@ a:active { color: var(--color-accent-2); }
 .counters img { height: 20px; width: auto; }
 .ident { display: flex; align-items: flex-end; gap: var(--space-lg); }
 .ident h1 { font-size: var(--text-display-s); }
-.portrait { width: 112px; height: 140px; object-fit: cover; outline: var(--rule-hair) solid var(--color-rule-2); outline-offset: -1px; flex: none; }
+.portrait { width: 112px; height: 135px; object-fit: cover; object-position: center top; outline: var(--rule-hair) solid var(--color-rule-2); outline-offset: -1px; flex: none; }
 .roles { margin-top: var(--space-sm); color: var(--color-muted); max-width: 52ch; }
 .sheet { background: var(--color-sheet); border-top: var(--rule-bar) solid var(--color-ink); padding: var(--space-lg) var(--space-lg) var(--space-md); }
 .sheet h2 { font-size: var(--text-title); max-width: none; }
@@ -133,6 +133,7 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
 .band--ink .facts { margin-top: var(--space-lg); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
 .band--ink .facts p { color: var(--color-paper); }
 .footer { border-top: var(--rule-bar) solid var(--color-rule-2); padding-block: var(--space-xl) var(--space-2xl); font-size: var(--text-sm); color: var(--color-muted); }
+.footer p a + a { margin-left: var(--space-md); }
 .footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); }
 @media (max-width: 60rem) {
   .hero, .part-head, .about, .band--ink .facts { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
@@ -140,12 +141,12 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
   .nav ul { width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: var(--space-md); padding-bottom: var(--space-2xs); }
   .nav ul a { white-space: nowrap; }
   .ident { gap: var(--space-md); }
-  .portrait { width: 88px; height: 110px; }
+  .portrait { width: 88px; height: 106px; }
   th[scope="row"] { width: 40%; }
 }
 @media (max-width: 40rem) {
   td.num { width: 4.5rem; }
-  .conf td:nth-child(4), .conf thead th:nth-child(4) { display: none; }
+  .conf td:nth-child(n+4), .conf thead th:nth-child(n+4) { display: none; }
 }
 </style>
 <script type="application/ld+json">
@@ -229,7 +230,7 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
 <div class="container">
   <header class="hero">
     <div>
-      <div class="ident"><img class="portrait" src="./Qiming_bao.jpg" alt="Qiming Bao" width="112" height="140"><h1>Qiming Bao</h1></div>
+      <div class="ident"><img class="portrait" src="./Qiming_Bao_portrait.jpg" alt="Qiming Bao" width="112" height="135"><h1>Qiming Bao</h1></div>
       <p class="lead">AI research scientist and engineer on reasoning in language models and long documents.</p>
       <p class="roles">AI researcher and engineer at <a href="https://xtracta.com/">Xtracta</a>. Research Fellow at <a href="https://www.ai-circle.org/">AI Circle</a>. PhD, <a href="https://www.ai.ac.nz/sail/">Strong AI Lab</a> and <a href="https://www.naoinstitute.auckland.ac.nz/">NAOInstitute</a>, University of Auckland.</p>
       <div class="actions">
@@ -468,37 +469,37 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
     <div class="part-head"><h2 id="sv-h">Service</h2><p>Reviewing, editing and mentoring.</p></div>
     <div class="part-body">
       <h3>Conferences</h3>
-      <table class="conf"><thead><tr><th>Venue</th><th>Years</th><th>Role</th><th>CORE</th></tr></thead><tbody>
-<tr><th scope="row">ICLR</th><td><a href="https://iclr.cc/">2027</a></td><td>Program committee</td><td class="num">A*</td></tr>
-<tr><th scope="row">AAMAS</th><td><a href="https://warwick.ac.uk/fac/sci/dcs/aamas2027/">2027</a></td><td>Program committee</td><td class="num">A</td></tr>
-<tr><th scope="row">NeurIPS</th><td><a href="https://neurips.cc/">2026</a></td><td>Program committee</td><td class="num">A*</td></tr>
-<tr><th scope="row">NeurIPS ML4H Symposium</th><td><a href="https://neurips.cc/virtual/2019/workshop/13162">2026</a></td><td>Program committee</td><td class="num"></td></tr>
-<tr><th scope="row">AAAI</th><td><a href="https://aaai.org/conference/aaai/aaai-26/">2026</a>, <a href="https://aaai.org/conference/aaai/aaai-27/">2027</a></td><td>Program committee</td><td class="num">A*</td></tr>
-<tr><th scope="row">COLM Lifelong Agent Workshop</th><td><a href="https://lifelongagent.github.io/">2026</a></td><td>Area chair</td><td class="num"></td></tr>
-<tr><th scope="row">WAIC Academic</th><td><a href="https://waica2026.worldaic.com.cn/">2026</a></td><td>Program committee</td><td class="num"></td></tr>
-<tr><th scope="row">IIAI-AAI</th><td><a href="https://iaiai.org/conference/aai2026/">2026</a></td><td>External reviewer</td><td class="num"></td></tr>
-<tr><th scope="row">EMNLP</th><td><a href="https://2025.emnlp.org/">2025</a></td><td>Reviewer</td><td class="num">A*</td></tr>
-<tr><th scope="row">COLM</th><td><a href="https://colmweb.org/">2025</a></td><td>Reviewer</td><td class="num"></td></tr>
-<tr><th scope="row">NAACL</th><td><a href="https://openreview.net/group?id=aclweb.org/ACL/ARR/2024/October">2024</a></td><td>Reviewer</td><td class="num">A</td></tr>
-<tr><th scope="row">ICONIP</th><td>2024, <a href="https://iconip2025.apnns.org/">2025</a>, <a href="https://iconip2026.org/">2026</a></td><td>Program committee (<a href="./Review_Certificate.pdf">certificate</a>)</td><td class="num">B</td></tr>
-<tr><th scope="row">IJCLR</th><td><a href="https://www.lamda.nju.edu.cn/ijclr24/">2024</a></td><td>Program committee (<a href="./IJCLR_2024_Certificate_of_Appreciation_Qiming_Bao.pdf">certificate</a>)</td><td class="num"></td></tr>
-<tr><th scope="row">NuCLeaR@AAAI</th><td><a href="https://nuclear-workshop.github.io/">2024</a></td><td><a href="https://nuclear-workshop.github.io/aaai2024/">Program committee</a></td><td class="num"></td></tr>
-<tr><th scope="row">ECAI</th><td><a href="https://ecai2023.eu/reviewer">2023</a></td><td>Program committee</td><td class="num">A</td></tr>
-<tr><th scope="row">ACL</th><td><a href="https://openreview.net/group?id=aclweb.org/ACL/ARR/2022/December">2022</a></td><td>Reviewer</td><td class="num">A*</td></tr>
-<tr><th scope="row">NLPCC</th><td><a href="http://tcci.ccf.org.cn/conference/2021/nlpcc2021_handbook.pdf">2021</a>, <a href="http://tcci.ccf.org.cn/conference/2022/nlpcc2022_handbook.pdf">2022</a>, <a href="http://tcci.ccf.org.cn/conference/2023/nlpcc2023_handbook.pdf">2023</a></td><td>Program committee</td><td class="num"></td></tr>
+      <table class="conf"><thead><tr><th>Venue</th><th>Years</th><th>Role</th><th>CORE</th><th>CCF</th></tr></thead><tbody>
+<tr><th scope="row">ICLR</th><td><a href="https://iclr.cc/">2027</a></td><td>Program committee</td><td class="num">A*</td><td class="num">A</td></tr>
+<tr><th scope="row">AAMAS</th><td><a href="https://warwick.ac.uk/fac/sci/dcs/aamas2027/">2027</a></td><td>Program committee</td><td class="num">A</td><td class="num">B</td></tr>
+<tr><th scope="row">NeurIPS</th><td><a href="https://neurips.cc/">2026</a></td><td>Program committee</td><td class="num">A*</td><td class="num">A</td></tr>
+<tr><th scope="row">NeurIPS ML4H Symposium</th><td><a href="https://neurips.cc/virtual/2019/workshop/13162">2026</a></td><td>Program committee</td><td class="num">A*</td><td class="num">A</td></tr>
+<tr><th scope="row">AAAI</th><td><a href="https://aaai.org/conference/aaai/aaai-26/">2026</a>, <a href="https://aaai.org/conference/aaai/aaai-27/">2027</a></td><td>Program committee</td><td class="num">A*</td><td class="num">A</td></tr>
+<tr><th scope="row">COLM Lifelong Agent Workshop</th><td><a href="https://lifelongagent.github.io/">2026</a></td><td>Area chair (top LLM conference)</td><td class="num"></td><td class="num"></td></tr>
+<tr><th scope="row">WAIC Academic</th><td><a href="https://waica2026.worldaic.com.cn/">2026</a></td><td>Program committee</td><td class="num"></td><td class="num"></td></tr>
+<tr><th scope="row">IIAI-AAI</th><td><a href="https://iaiai.org/conference/aai2026/">2026</a></td><td>External reviewer</td><td class="num"></td><td class="num"></td></tr>
+<tr><th scope="row">EMNLP</th><td><a href="https://2025.emnlp.org/">2025</a></td><td>Reviewer</td><td class="num">A*</td><td class="num">B</td></tr>
+<tr><th scope="row">COLM</th><td><a href="https://colmweb.org/">2025</a></td><td>Reviewer (top LLM conference)</td><td class="num"></td><td class="num"></td></tr>
+<tr><th scope="row">NAACL</th><td><a href="https://openreview.net/group?id=aclweb.org/ACL/ARR/2024/October">2024</a></td><td>Reviewer</td><td class="num">A</td><td class="num">B</td></tr>
+<tr><th scope="row">ICONIP</th><td>2024, <a href="https://iconip2025.apnns.org/">2025</a>, <a href="https://iconip2026.org/">2026</a></td><td>Program committee (<a href="./Review_Certificate.pdf">certificate</a>)</td><td class="num">B</td><td class="num">C</td></tr>
+<tr><th scope="row">IJCLR</th><td><a href="https://www.lamda.nju.edu.cn/ijclr24/">2024</a></td><td>Program committee (<a href="./IJCLR_2024_Certificate_of_Appreciation_Qiming_Bao.pdf">certificate</a>)</td><td class="num"></td><td class="num">C</td></tr>
+<tr><th scope="row">NuCLeaR@AAAI</th><td><a href="https://nuclear-workshop.github.io/">2024</a></td><td><a href="https://nuclear-workshop.github.io/aaai2024/">Program committee</a></td><td class="num">A*</td><td class="num">A</td></tr>
+<tr><th scope="row">ECAI</th><td><a href="https://ecai2023.eu/reviewer">2023</a></td><td>Program committee</td><td class="num">A</td><td class="num">B</td></tr>
+<tr><th scope="row">ACL</th><td><a href="https://openreview.net/group?id=aclweb.org/ACL/ARR/2022/December">2022</a></td><td>Reviewer</td><td class="num">A*</td><td class="num">A</td></tr>
+<tr><th scope="row">NLPCC</th><td><a href="http://tcci.ccf.org.cn/conference/2021/nlpcc2021_handbook.pdf">2021</a>, <a href="http://tcci.ccf.org.cn/conference/2022/nlpcc2022_handbook.pdf">2022</a>, <a href="http://tcci.ccf.org.cn/conference/2023/nlpcc2023_handbook.pdf">2023</a></td><td>Program committee</td><td class="num"></td><td class="num">C</td></tr>
       </tbody></table>
       <h3>Journals</h3>
-      <table><tbody>
-<tr><th scope="row"><a href="https://www.sciencedirect.com/journal/ai-open">AI Open</a></th><td class="num">2026</td></tr>
-<tr><th scope="row"><a href="https://www.mdpi.com/journal/information">Information</a></th><td class="num">2026</td></tr>
-<tr><th scope="row"><a href="https://link.springer.com/journal/10458">Autonomous Agents and Multi-Agent Systems</a></th><td class="num">2026</td></tr>
-<tr><th scope="row"><a href="https://www.sciencedirect.com/journal/knowledge-based-systems">Knowledge-Based Systems</a></th><td class="num">2024</td></tr>
-<tr><th scope="row"><a href="https://link.springer.com/journal/40593">International Journal of AI in Education</a></th><td class="num">2024</td></tr>
-<tr><th scope="row"><a href="https://www.computer.org/csdl/journal/tb/2023/02/10091679/1M2I1BO6HnO">IEEE/ACM Transactions on Computational Biology and Bioinformatics</a></th><td class="num">2022</td></tr>
+      <table class="conf"><thead><tr><th>Journal</th><th>Year</th><th>Index</th><th>Impact factor</th><th>JCR</th><th>CCF</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://www.sciencedirect.com/journal/ai-open">AI Open</a></th><td class="num">2026</td><td>SCI</td><td class="num">14.8</td><td>Q1</td><td></td></tr>
+<tr><th scope="row"><a href="https://www.mdpi.com/journal/information">Information</a></th><td class="num">2026</td><td>SCI</td><td class="num">4.3</td><td>Q2</td><td></td></tr>
+<tr><th scope="row"><a href="https://link.springer.com/journal/10458">Autonomous Agents and Multi-Agent Systems</a></th><td class="num">2026</td><td>SCIE</td><td class="num">2.6</td><td>Q2</td><td>B</td></tr>
+<tr><th scope="row"><a href="https://www.sciencedirect.com/journal/knowledge-based-systems">Knowledge-Based Systems</a></th><td class="num">2024</td><td>SCI</td><td class="num">8.8</td><td>Q1</td><td></td></tr>
+<tr><th scope="row"><a href="https://link.springer.com/journal/40593">International Journal of AI in Education</a></th><td class="num">2024</td><td>SCI</td><td class="num">4.9</td><td>Q1</td><td></td></tr>
+<tr><th scope="row"><a href="https://www.computer.org/csdl/journal/tb/2023/02/10091679/1M2I1BO6HnO">IEEE/ACM Transactions on Computational Biology and Bioinformatics</a></th><td class="num">2022</td><td>SCI</td><td class="num">3.71</td><td>Q1</td><td>B</td></tr>
       </tbody></table>
       <h3>Other roles</h3>
       <ul class="plain">
-<li>Early Career Editorial Board Member, Green and Low-Carbon Economy, 2026 to 2027 (<a href="https://14h034160212.github.io/GLCE_Bao_Early_Career_Editorial_Board_Member.pdf">letter</a>)</li>
+<li>Early Career Editorial Board Member, Green and Low-Carbon Economy (Scopus indexed; SJR Q1 in Economics, Econometrics and Finance, miscellaneous), 2026 to 2027 (<a href="https://14h034160212.github.io/GLCE_Bao_Early_Career_Editorial_Board_Member.pdf">letter</a>)</li>
 <li>Guest editor, <a href="http://craccum.co.nz/">CRACCUM</a> magazine, University of Auckland (<a href="https://ausa.nz/wp-content/uploads/2026/04/Craccum-02-2023.pdf">article on ChatGPT in schools</a>)</li>
 <li>Career development mentor, Chinese Postgraduate Society (<a href="https://14h034160212.github.io/shuobohui_mentor.jpg">certificate</a>); <a href="https://www.meetup.com/wellington-chinese-it-professionals/events/311078591/">guest presenter</a>, Chinese IT Association NZ</li>
 <li>Honorary staff member, University of Auckland; member, New Zealand AI Researchers Association</li>
