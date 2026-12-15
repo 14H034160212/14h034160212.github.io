@@ -32,8 +32,8 @@ img { max-width:100%; height:auto; }
 <p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 15 December 2026 · English / <a href="sadl-jepa-collapse-test-zh.html">中文</a></p>
 <h1>SADL fixes JEPA collapse on one task. Natural backgrounds need longer training</h1>
 <p>In December 2026 a claim that JEPA had been "completely solved" spread on X. It came without a paper, code or a demo, so there is nothing to test yet. But the same first author has a recent paper with public code: <a href="https://arxiv.org/abs/2611.21596">SADL</a>, a loss that prevents representation collapse in joint-embedding predictive architectures (<a href="https://github.com/zju3dv/SADL">code</a>). I tested that instead, on two A100s.</p>
-<p>Short version: on the authors' TwoRoom task, SADL does what the paper says. With natural images behind the same scene, one epoch of training isn't enough: the encoder doesn't represent the agent, although the collapse metric looks healthy. After five epochs, the authors' full method, INTACT, reaches 99–100% of goals on backgrounds it has never seen.</p>
-<p><strong>Correction, 15 December 2026:</strong> the first version of this post said that a natural background undoes SADL's benefit, and that INTACT trained on natural backgrounds does no better than random actions. Both came from one-epoch runs. <a href="#longer">Longer training</a> overturned the INTACT result, and I have not tested longer training for LeWM.</p>
+<p>Short version: on the authors' TwoRoom task, SADL does what the paper says. With natural images behind the same scene, one epoch of training isn't enough: the encoder doesn't represent the agent, although the collapse metric looks healthy. After five epochs, the authors' full method, INTACT, trained with one background per clip, reaches 97–99% of goals on backgrounds it has never seen, with or without SADL. SADL matters when the background changes in every frame: 82–100% with it, 19–64% without.</p>
+<p><strong>Correction, 15 December 2026:</strong> the first version of this post said that a natural background undoes SADL's benefit, and that INTACT trained on natural backgrounds does no better than random actions. Both came from one-epoch runs. <a href="#longer">Longer training</a> overturned the INTACT result, and I have not tested longer training for LeWM. Later the same day I added more seeds and runs without SADL. They replace single-seed results, including a 100% that came from one seed.</p>
 
 <h2>What SADL fixes</h2>
 <p>The paper observes that an encoder's output is dominated by a component that all inputs share. A BatchNorm projector removes that component, so a regularizer after the projector can't see it, and the differences between inputs shrink until they collapse. SADL adds a penalty on the encoder when it supplies less variation than the projector's output asks for.</p>
@@ -109,27 +109,30 @@ img { max-width:100%; height:auto; }
 <p>After one epoch this didn't help. Run I is at most slightly above random actions (22%), a gap too small to trust with this many episodes, and the probe still finds no position (R² between −0.03 and 0.02). But in one of the three runs, the prediction and single-step action losses began to fall near the end, which suggested that training was too short.</p>
 
 <h2 id="longer">Five epochs change the result</h2>
-<p>I trained G and I again for five epochs instead of one (9,332 steps instead of 1,867), with one seed each. The learning-rate schedule was stretched to match, and clips got new background images each time they were seen.</p>
+<p>I trained INTACT for five epochs instead of one (9,332 steps instead of 1,867) with both kinds of background, with and without SADL, 3 seeds each. The learning-rate schedule was stretched to match. All twelve runs use the same settings apart from the background, SADL and the seed.</p>
 <table>
-<thead><tr><th>training background</th><th>epochs</th><th>position probe R²</th><th>same image behind current and goal frame</th><th>different images</th><th>white</th></tr></thead>
+<thead><tr><th>training background</th><th>SADL</th><th>position probe R²</th><th>same image behind current and goal frame</th><th>different images</th><th>white</th></tr></thead>
 <tbody>
-<tr><td>one image per clip</td><td>1</td><td>−0.03</td><td>23%</td><td>not tested</td><td>20%</td></tr>
-<tr><td>one image per clip</td><td><strong>5</strong></td><td>0.98</td><td><strong>99%</strong></td><td>24%</td><td>98%</td></tr>
-<tr><td>one image per frame</td><td>1</td><td>−0.01</td><td>29%</td><td>28%</td><td>24%</td></tr>
-<tr><td>one image per frame</td><td><strong>5</strong></td><td>0.99</td><td><strong>100%</strong></td><td><strong>100%</strong></td><td>100%</td></tr>
+<tr><td>one image per clip</td><td>yes</td><td>0.97–0.98</td><td>98% (97–98)</td><td>33% (29–39)</td><td>97% (96–98)</td></tr>
+<tr><td>one image per clip</td><td>no</td><td>0.94–0.97</td><td>98% (98–99)</td><td>31% (25–40)</td><td>98% (97–98)</td></tr>
+<tr><td>one image per frame</td><td>yes</td><td>0.29, 0.97, 0.99</td><td><strong>94%</strong> (82, 100, 100)</td><td><strong>93%</strong> (80, 100, 100)</td><td>87% (62, 100, 100)</td></tr>
+<tr><td>one image per frame</td><td>no</td><td>−0.01, 0.01, 0.23</td><td>36% (19, 26, 64)</td><td>34% (18, 22, 63)</td><td>32% (18, 22, 57)</td></tr>
 </tbody>
 </table>
-<p class="meta">100 episodes per cell for each seed, on images not used in training. One-epoch rows are means over 3 seeds; five-epoch rows are a single seed. Random actions: 22%.</p>
+<p class="meta">Means over 3 seeds, 100 episodes per cell for each seed, on images not used in training. Brackets give the range, or each seed where they differ a lot. Random actions: 22%.</p>
 <ul>
 <li><strong>INTACT can learn through a natural background.</strong> It stays on a plateau first, then starts using the agent. My one-epoch runs stopped during that plateau.</li>
-<li><strong>Changing the background in every frame gets there sooner.</strong> The single-step action loss dropped below 0.46 after about 850 steps, against about 1,950 with one image per clip. Both are from one seed.</li>
-<li><strong>It also makes the model robust.</strong> When the goal image has a different background from the current one, the model trained with one image per clip falls back to 24%, about the level of random actions. The model trained with one image per frame still reaches every goal.</li>
+<li><strong>With one image per clip, SADL isn't what makes it work.</strong> Without SADL the runs reach the same success. They leave the plateau somewhat later: the single-step action loss drops below 0.46 after about 2,350 to 3,250 steps, against 1,900 to 2,150 with SADL.</li>
+<li><strong>With a new image in every frame, SADL helps a lot.</strong> All three runs with SADL left the plateau, after about 600, 700 and 4,350 steps; the late one is the 82% run. Without SADL, two runs never left it and one did after about 5,850 steps. That run suggests that still longer training might work without SADL; I haven't tested that.</li>
+<li><strong>Only the combination handles a changed background.</strong> When the goal image has a different background from the current one, the models trained with one image per clip drop to 25–40%. Those trained with one image per frame and SADL reach 80–100%.</li>
+<li><strong>The collapse metric doesn't predict control here.</strong> One run without SADL ended at f<sub>H</sub> = 7%, close to the paper's 5% line, and reached 98%. The two runs that never learned ended at about 95%.</li>
 </ul>
-<p>The second model needs to know which pixels are background. Here they are plain white, so that is easy. In real video it would take a segmentation step.</p>
+<p>I also ran one seed of each SADL setting with new background images every time a clip was seen again. It reached 99% with one image per clip and 100% in all three tests with one image per frame, where the same seed without that change got 82%, 80% and 62%. One seed is too few to say that the change is what helped.</p>
+<p>Training with one image per frame needs to know which pixels are background. Here they are plain white, so that is easy. In real video it would take a segmentation step.</p>
 
 <h2>Limits</h2>
 <ul>
-<li>One simple task. The five-epoch results are one seed each. I haven't trained LeWM, or INTACT without SADL, for five epochs on natural backgrounds, so I can't say whether SADL or the actor is what makes the longer runs work. I didn't train the four-task setup or test the image-classification results.</li>
+<li>One simple task. Three seeds per setting, and with a new image in every frame the seeds differ a lot. I haven't trained LeWM for five epochs on natural backgrounds, so I can't say whether it would also learn without the actor. I didn't train the four-task setup or test the image-classification results.</li>
 <li>The background is fixed within a clip and changes between clips. This is a deliberately hard case, and a moving camera or real scenes may behave differently.</li>
 <li>The probe is linear and uses the CLS token, which is the output the projector receives. Other tokens might hold more.</li>
 </ul>
