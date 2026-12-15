@@ -66,7 +66,7 @@ pre code { padding: 0; }
 <tr><td>inference time, with the change</td><td class="n">35 ms</td><td class="n">66 ms</td><td class="n">151 ms</td></tr>
 </tbody>
 </table>
-<p>Training at 2048 tokens (batch 2) needs 4.0 GB with gradient checkpointing, and 4096 tokens fit in 6.7 GB. Batches are padded only to their longest page, so short pages cost the same as before. Training on the order forms at 2048 tokens took 1.5 times as long as the baseline, not 4 times.</p>
+<p>Training at 2048 tokens (batch 2) needs 2.6 GB with fp16 and gradient checkpointing, and 4096 tokens fit in 4.5 GB. (Corrected on 15 December 2026 from 4.0 and 6.7 GB: the benchmark still counted the previously measured model.) Batches are padded only to their longest page, so short pages cost the same as before. Training on the order forms at 2048 tokens took 1.5 times as long as the baseline, not 4 times.</p>
 
 <h2>What did not help</h2>
 <ul>
