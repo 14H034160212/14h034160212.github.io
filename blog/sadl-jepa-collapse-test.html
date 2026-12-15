@@ -32,7 +32,7 @@ img { max-width:100%; height:auto; }
 <p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 15 December 2026 · English / <a href="sadl-jepa-collapse-test-zh.html">中文</a></p>
 <h1>SADL fixes JEPA collapse on one task. A busy background undoes the benefit</h1>
 <p>In December 2026 a claim that JEPA had been "completely solved" spread on X. It came without a paper, code or a demo, so there is nothing to test yet. But the same first author has a recent paper with public code: <a href="https://arxiv.org/abs/2611.21596">SADL</a>, a loss that prevents representation collapse in joint-embedding predictive architectures (<a href="https://github.com/zju3dv/SADL">code</a>). I tested that instead, on two A100s.</p>
-<p>Short version: on the authors' TwoRoom task, SADL does what the paper says. Put a natural image behind the same scene, and the encoder stops representing the agent, with or without SADL. The collapse metric still reports a healthy representation.</p>
+<p>Short version: on the authors' TwoRoom task, SADL does what the paper says. Put a natural image behind the same scene, and the encoder stops representing the agent, with or without SADL. The collapse metric still reports a healthy representation. The authors' full method, INTACT, reaches 100% of goals on white backgrounds and does no better than random actions when trained on natural ones (<a href="#intact">update below</a>).</p>
 
 <h2>What SADL fixes</h2>
 <p>The paper observes that an encoder's output is dominated by a component that all inputs share. A BatchNorm projector removes that component, so a regularizer after the projector can't see it, and the differences between inputs shrink until they collapse. SADL adds a penalty on the encoder when it supplies less variation than the projector's output asks for.</p>
@@ -75,9 +75,29 @@ img { max-width:100%; height:auto; }
 </ul>
 <p>Background distractors are a known problem for predictive world models, and SADL doesn't claim to solve them. But they are what separates a white room from a real one. Any claim that JEPA is solved for real robots should show results with changing backgrounds, and measure whether the representation contains the state the robot needs, not only that it hasn't collapsed.</p>
 
+<h2 id="intact">Update: the full method, INTACT</h2>
+<p>LeWM only predicts latents. The authors' full method, INTACT, also trains an actor to output the action that leads from the current state to a goal. I expected that to give the encoder a reason to look at the agent, so I trained INTACT the same way, with 3 seeds per setting, and measured control directly: the share of 100 episodes per seed in which the agent reaches the goal, using INTACT's Direct planner. In the natural-background tests, each episode gets one image, behind both the current frame and the goal frame. The images were not used in training.</p>
+<table>
+<thead><tr><th>run</th><th>training background</th><th>SADL</th><th>f<sub>H</sub></th><th>position probe R²</th><th>success, white</th><th>success, natural images</th></tr></thead>
+<tbody>
+<tr><td>F</td><td>white</td><td>yes</td><td>0.991</td><td>0.94 ± 0.03</td><td><strong>100%</strong></td><td>44% (41–48)</td></tr>
+<tr><td>G</td><td>natural images</td><td>yes</td><td>0.996</td><td>−0.03</td><td>not tested</td><td><strong>23%</strong> (23–23)</td></tr>
+<tr><td>H</td><td>natural images</td><td>no</td><td>0.842</td><td>−0.01</td><td>not tested</td><td>19% (18–20)</td></tr>
+<tr><td>published four-task checkpoint</td><td>white</td><td>yes</td><td></td><td></td><td>100%</td><td>15%</td></tr>
+<tr><td>random actions</td><td></td><td></td><td></td><td></td><td>22% (18–26)</td><td>same</td></tr>
+</tbody>
+</table>
+<p class="meta">Means over 3 seeds, with the range in brackets. The published checkpoint is one model: 50 episodes on white, 100 on natural images. Random actions ignore the image; mean and range over four sets of 50 episodes.</p>
+<ul>
+<li><strong>On white backgrounds, INTACT is excellent.</strong> All three runs trained from scratch reached every goal.</li>
+<li><strong>Trained on natural backgrounds, it does no better than random actions.</strong> This isn't a problem with unseen images: on the images used in training, G still gets 22–24%.</li>
+<li><strong>The actor never gets going.</strong> On white backgrounds its loss for single-step actions falls to 0.35. On natural backgrounds it stops at 0.49 early in training and stays there, with or without SADL. The action target alone was not enough to make the encoder find the agent.</li>
+<li><strong>SADL does help when only the test background changes.</strong> LeWM models trained on white and planned with CEM reached 45% on natural backgrounds with SADL (B) and 31% without (A). Training LeWM on natural backgrounds gave 35% (E) and 31% (D).</li>
+</ul>
+
 <h2>Limits</h2>
 <ul>
-<li>One simple task, one objective (LeWM), one epoch, three seeds. I didn't test the goal-conditioned INTACT model, the four-task setup or the image-classification results.</li>
+<li>One simple task, one epoch, three seeds. Longer training, a larger encoder or other loss weights might change the result. I didn't train the four-task setup or test the image-classification results.</li>
 <li>The background is fixed within a clip and changes between clips. This is a deliberately hard case, and a moving camera or real scenes may behave differently.</li>
 <li>The probe is linear and uses the CLS token, which is the output the projector receives. Other tokens might hold more.</li>
 </ul>
