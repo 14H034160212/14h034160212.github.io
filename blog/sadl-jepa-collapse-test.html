@@ -70,7 +70,7 @@ img { max-width:100%; height:auto; }
 <li><strong>SADL works on the paper's setup.</strong> Without it, all three runs collapse by the paper's definition. With it, none do, and the agent's position is easier to read from the encoder.</li>
 <li><strong>It is not just background removal.</strong> I expected that subtracting the mean frame would do the same job. It doesn't: the runs still collapse (C).</li>
 <li><strong>"Collapsed" didn't mean "useless" here.</strong> The collapsed baseline still carried most of the position information, and planning succeeded just as often: 92.0% against 92.7%.</li>
-<li><strong>A natural background breaks it.</strong> With a photo behind the same room, the probe finds no position information at all, and SADL doesn't change that (D, E). SADL raises the effective rank to 82, so the encoder uses more dimensions, probably for the background. The dot stays easy to see, and the same encoder learns its position when trained with labels (R² 0.99). What's missing is a reason to look at the agent: in this setup the background alone makes the future easy to predict.</li>
+<li><strong>A natural background breaks it.</strong> With a photo behind the same room, the probe finds no position information at all, and SADL doesn't change that (D, E). SADL raises the effective rank to 82, so the encoder uses more dimensions, probably for the background. The dot stays easy to see, and the same encoder learns its position when trained with labels (R² 0.99). My first explanation was that the background alone makes the future easy to predict, so nothing pushes the encoder to look at the agent. A later test (<a href="#intact">below</a>) shows that this isn't the whole story.</li>
 <li><strong>f<sub>H</sub> can mislead.</strong> It rates D and E as healthy, at 0.87 and 0.996, although neither represents the agent. It measures how much the output varies, not whether the variation is about anything useful.</li>
 </ul>
 <p>Background distractors are a known problem for predictive world models, and SADL doesn't claim to solve them. But they are what separates a white room from a real one. Any claim that JEPA is solved for real robots should show results with changing backgrounds, and measure whether the representation contains the state the robot needs, not only that it hasn't collapsed.</p>
@@ -81,7 +81,7 @@ img { max-width:100%; height:auto; }
 <thead><tr><th>run</th><th>training background</th><th>SADL</th><th>f<sub>H</sub></th><th>position probe R²</th><th>success, white</th><th>success, natural images</th></tr></thead>
 <tbody>
 <tr><td>F</td><td>white</td><td>yes</td><td>0.991</td><td>0.94 ± 0.03</td><td><strong>100%</strong></td><td>44% (41–48)</td></tr>
-<tr><td>G</td><td>natural images</td><td>yes</td><td>0.996</td><td>−0.03</td><td>not tested</td><td><strong>23%</strong> (23–23)</td></tr>
+<tr><td>G</td><td>natural images</td><td>yes</td><td>0.996</td><td>−0.03</td><td>20% (11–28)</td><td><strong>23%</strong> (23–23)</td></tr>
 <tr><td>H</td><td>natural images</td><td>no</td><td>0.842</td><td>−0.01</td><td>not tested</td><td>19% (18–20)</td></tr>
 <tr><td>published four-task checkpoint</td><td>white</td><td>yes</td><td></td><td></td><td>100%</td><td>15%</td></tr>
 <tr><td>random actions</td><td></td><td></td><td></td><td></td><td>22% (18–26)</td><td>same</td></tr>
@@ -94,6 +94,18 @@ img { max-width:100%; height:auto; }
 <li><strong>The actor never gets going.</strong> On white backgrounds its loss for single-step actions falls to 0.35. On natural backgrounds it stops at 0.49 early in training and stays there, with or without SADL. The action target alone was not enough to make the encoder find the agent.</li>
 <li><strong>SADL does help when only the test background changes.</strong> LeWM models trained on white and planned with CEM reached 45% on natural backgrounds with SADL (B) and 31% without (A). Training LeWM on natural backgrounds gave 35% (E) and 31% (D).</li>
 </ul>
+
+<h3>A fix that didn't work: a new background in every frame</h3>
+<p>If a fixed background makes the future too easy to predict, removing that shortcut should help. So I trained INTACT with SADL again (run I, 3 seeds), giving every frame of a clip its own random image. Only the agent and the walls were then predictable.</p>
+<table>
+<thead><tr><th>run</th><th>training background</th><th>same image behind current and goal frame</th><th>different images</th><th>white</th></tr></thead>
+<tbody>
+<tr><td>G</td><td>one image per clip</td><td>23% (23–23)</td><td>not tested</td><td>20% (11–28)</td></tr>
+<tr><td>I</td><td>one image per frame</td><td>29% (25–31)</td><td>28% (23–33)</td><td>24% (16–29)</td></tr>
+<tr><td>F</td><td>white</td><td>44% (41–48)</td><td>32% (29–34)</td><td>100%</td></tr>
+</tbody>
+</table>
+<p>It didn't work. Run I is at most slightly above random actions (22%), a gap too small to trust with this many episodes, and the probe still finds no position (R² between −0.03 and 0.02). So an easy-to-predict background is not the whole explanation. In one of the three runs, the prediction and single-step action losses began to fall near the end of training, so one epoch may be too short. That is the next thing to test.</p>
 
 <h2>Limits</h2>
 <ul>
