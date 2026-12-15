@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SADL 修好了一个任务上的 JEPA 坍缩，换个复杂背景，好处就没了 | Qiming Bao</title>
+<meta name="description" content="独立检验 SADL（防止 JEPA 表征坍缩的损失）：在 TwoRoom 任务上有效，但换成自然图片背景后，有没有 SADL，编码器都不再表示智能体的位置。">
+<link rel="canonical" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test-zh.html">
+<link rel="alternate" hreflang="en" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test.html">
+<link rel="alternate" hreflang="zh-CN" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test-zh.html">
+<link rel="icon" type="image/jpeg" href="../qiming.jpg">
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --code:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --code:#161b22; --line:#3d444d; --link:#4493f8; } }
+body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; color:var(--fg); background:var(--bg); margin:0; line-height:1.65; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.9rem; line-height:1.25; margin: 0.4em 0 0.2em; }
+h2 { margin-top: 2em; border-bottom:1px solid var(--line); padding-bottom:.2em; }
+a { color: var(--link); }
+.meta { color: var(--muted); font-size: .92rem; }
+table { border-collapse: collapse; margin: 1em 0; display:block; overflow-x:auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; }
+th { background: var(--code); }
+pre { background: var(--code); padding: 12px; overflow-x: auto; border-radius: 6px; }
+code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-size: .92em; }
+pre code { padding: 0; }
+img { max-width:100%; height:auto; }
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="../index.html">包启明 Qiming Bao</a> · 博客 · 2026 年 12 月 15 日 · <a href="sadl-jepa-collapse-test.html">English</a> / 中文</p>
+<h1>SADL 修好了一个任务上的 JEPA 坍缩，换个复杂背景，好处就没了</h1>
+<p>2026 年 12 月，"JEPA 已被彻底解决"的说法在 X 上广泛传播，但没有论文、代码或演示，目前无从检验。不过同一位第一作者最近有一篇公开了代码的论文：<a href="https://arxiv.org/abs/2611.21596">SADL</a>，一种防止联合嵌入预测架构（JEPA）表征坍缩的损失函数（<a href="https://github.com/zju3dv/SADL">代码</a>）。于是我用两张 A100 检验了这一篇。</p>
+<p>结论先说：在作者的 TwoRoom 任务上，SADL 确实做到了论文所说的。但只要在同一个场景背后放一张自然图片，编码器就不再表示智能体的位置，有没有 SADL 都一样；而论文的坍缩指标仍然显示表征"健康"。</p>
+
+<h2>SADL 解决的是什么</h2>
+<p>论文发现，编码器的输出被一个所有输入共有的分量主导。带 BatchNorm 的投影器会减掉这个分量，所以投影器后面的正则化看不到它，样本之间的差异不断缩小，最后坍缩。SADL 在编码器上加一个惩罚：当编码器提供的差异少于投影器输出所需要的差异时才起作用。</p>
+<p>论文判断坍缩的标准是 f<sub>H</sub>，也就是编码器输出中来自样本间差异的能量占比，训练结束时低于 5% 就算坍缩。我按同样的方式创建了一个未训练的 ViT-tiny，测它的 f<sub>H</sub>：</p>
+<table>
+<thead><tr><th>输入</th><th>像素中的样本差异</th><th>未训练编码器的 f<sub>H</sub></th></tr></thead>
+<tbody>
+<tr><td>TwoRoom 画面</td><td>0.67%</td><td>0.0002%</td></tr>
+<tr><td>CIFAR-10 图片</td><td>94.7%</td><td>59–67%</td></tr>
+</tbody>
+</table>
+<p>也就是说，共有分量在这类控制数据上确实存在，甚至比论文报告的更强。但它主要来自数据本身：TwoRoom 的画面就是一个白房间、几道黑墙和一个红点。同一个编码器看自然图片时就没有这个现象。</p>
+
+<h2>实验</h2>
+<p>我用公开代码在 TwoRoom 上训练 LeWM 目标（只做隐空间预测）：1 个 epoch，全局 batch 256，SIGReg 0.015、SADL 0.01，和论文一致；每种设置 3 个随机种子。然后只改背景：</p>
+<img src="sadl-jepa-inputs.png" alt="上：TwoRoom 原始画面。中：减去平均帧。下：白色背景换成自然图片，保留墙和红色智能体。">
+<p class="meta">上：原始画面。中：减去数据集的平均帧。下：白色背景换成 CIFAR-10 图片，每段视频一张，墙和智能体不变。</p>
+<p>除了 f<sub>H</sub> 和有效秩，我还训练了一个线性探针，用编码器输出预测智能体的位置，并在探针没见过的回合上测试。A、B 两组还跑了论文的规划评测（50 个回合，CEM 规划器）。</p>
+<table>
+<thead><tr><th>组</th><th>背景</th><th>SADL</th><th>f<sub>H</sub></th><th>有效秩</th><th>位置探针 R²</th><th>规划成功率</th></tr></thead>
+<tbody>
+<tr><td>未训练的编码器</td><td>白色</td><td>无</td><td>0.0000</td><td>34</td><td>0.63 ± 0.05</td><td></td></tr>
+<tr><td>A</td><td>白色</td><td>无</td><td>0.015</td><td>17</td><td>0.84 ± 0.04</td><td>92.0%</td></tr>
+<tr><td>B</td><td>白色</td><td><strong>有</strong></td><td>0.990</td><td>42</td><td><strong>0.93 ± 0.05</strong></td><td>92.7%</td></tr>
+<tr><td>C</td><td>白色，减去平均帧</td><td>无</td><td>0.009</td><td>5</td><td>0.83 ± 0.02</td><td></td></tr>
+<tr><td>D</td><td>自然图片</td><td>无</td><td>0.870</td><td>16</td><td><strong>−0.01</strong></td><td></td></tr>
+<tr><td>E</td><td>自然图片</td><td><strong>有</strong></td><td>0.996</td><td>82</td><td><strong>−0.03</strong></td><td></td></tr>
+<tr><td>有监督对照</td><td>自然图片</td><td></td><td></td><td></td><td><strong>0.99</strong></td><td></td></tr>
+</tbody>
+</table>
+<p class="meta">3 个随机种子的平均值 ± 标准差。有监督对照：用同样的编码器、在随机背景上用位置标签训练，并在没见过的回合和背景上测试。</p>
+
+<h2>说明了什么</h2>
+<ul>
+<li><strong>在论文的设置下，SADL 有效。</strong>不加 SADL，三次训练按论文标准全部坍缩；加了之后一次都没有，而且更容易从编码器输出中读出智能体的位置。</li>
+<li><strong>它不只是去掉背景。</strong>我原以为减去平均帧就能达到同样效果，结果不行，照样坍缩（C 组）。</li>
+<li><strong>在这个任务上，"坍缩"不等于"没用"。</strong>按标准已坍缩的基线仍然保留了大部分位置信息，规划成功率也一样高：92.0% 对 92.7%。</li>
+<li><strong>换成自然图片背景就失效了。</strong>同一个房间背后放一张照片后，探针完全读不出位置，加 SADL 也没有改变（D、E 组）。SADL 把有效秩提高到 82，说明编码器用了更多维度，但很可能是用来记背景了。红点其实很显眼，用位置标签训练时，同一个编码器能学会它的位置（R² 0.99）。缺的是让它关注智能体的理由：在这个设置里，光靠背景就能轻松预测未来。</li>
+<li><strong>f<sub>H</sub> 可能误导。</strong>按它的标准，D、E 都很"健康"（0.87 和 0.996），但两组都没有表示出智能体的位置。它衡量的是输出变化有多大，而不是这些变化有没有用。</li>
+</ul>
+<p>背景干扰是预测式世界模型早就存在的难题，SADL 也没有声称能解决它。但白房间和真实房间的差别，恰恰就在背景上。如果要说 JEPA 在真实机器人上已经"解决"，至少应当给出背景变化时的结果，并检验表征里有没有机器人真正需要的状态，而不只是证明它没有坍缩。</p>
+
+<h2>局限</h2>
+<ul>
+<li>只测了一个简单任务、一个目标（LeWM）、1 个 epoch、3 个种子。没有测带目标的 INTACT 模型、四任务联合训练，也没有测图像分类部分。</li>
+<li>背景在每段视频内固定、在视频之间变化，这是特意设计的困难情形。相机移动或真实场景中的表现可能不同。</li>
+<li>探针是线性的，用的是 CLS token，也就是投影器接收到的输出。其他 token 里可能有更多信息。</li>
+</ul>
+<p>复现公开模型时，我还遇到一个打包问题：发布的模型里是 <code>config.yaml</code>，而依赖中固定的 stable-worldmodel 版本读取的是 <code>config.json</code>。修复后（<a href="https://github.com/zju3dv/SADL/pull/7">SADL#7</a>），公开的四任务 INTACT 模型在 TwoRoom 上 20 个回合全部成功，和论文一致。以上实验的训练和评测代码在 <a href="https://github.com/14H034160212/SADL/tree/randbg-experiments/experiments/randbg">14H034160212/SADL 的 randbg-experiments 分支</a>。</p>
+<p class="meta">实验和本文借助 AI 编程助手（Claude Code）完成，结果由我本人检查。</p>
+</main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f43772ecd78438d9ade207fb7d7ffdf"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

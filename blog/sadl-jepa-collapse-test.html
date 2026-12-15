@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SADL fixes JEPA collapse on one task. A busy background undoes the benefit | Qiming Bao</title>
+<meta name="description" content="An independent test of SADL, a loss against representation collapse in JEPA: it works on the TwoRoom task, but with natural-image backgrounds the encoder stops representing the agent, with or without SADL.">
+<link rel="canonical" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test.html">
+<link rel="alternate" hreflang="en" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test.html">
+<link rel="alternate" hreflang="zh-CN" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test-zh.html">
+<link rel="icon" type="image/jpeg" href="../qiming.jpg">
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --code:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --code:#161b22; --line:#3d444d; --link:#4493f8; } }
+body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; color:var(--fg); background:var(--bg); margin:0; line-height:1.65; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.9rem; line-height:1.25; margin: 0.4em 0 0.2em; }
+h2 { margin-top: 2em; border-bottom:1px solid var(--line); padding-bottom:.2em; }
+a { color: var(--link); }
+.meta { color: var(--muted); font-size: .92rem; }
+table { border-collapse: collapse; margin: 1em 0; display:block; overflow-x:auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; }
+th { background: var(--code); }
+pre { background: var(--code); padding: 12px; overflow-x: auto; border-radius: 6px; }
+code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-size: .92em; }
+pre code { padding: 0; }
+img { max-width:100%; height:auto; }
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 15 December 2026 · English / <a href="sadl-jepa-collapse-test-zh.html">中文</a></p>
+<h1>SADL fixes JEPA collapse on one task. A busy background undoes the benefit</h1>
+<p>In December 2026 a claim that JEPA had been "completely solved" spread on X. It came without a paper, code or a demo, so there is nothing to test yet. But the same first author has a recent paper with public code: <a href="https://arxiv.org/abs/2611.21596">SADL</a>, a loss that prevents representation collapse in joint-embedding predictive architectures (<a href="https://github.com/zju3dv/SADL">code</a>). I tested that instead, on two A100s.</p>
+<p>Short version: on the authors' TwoRoom task, SADL does what the paper says. Put a natural image behind the same scene, and the encoder stops representing the agent, with or without SADL. The collapse metric still reports a healthy representation.</p>
+
+<h2>What SADL fixes</h2>
+<p>The paper observes that an encoder's output is dominated by a component that all inputs share. A BatchNorm projector removes that component, so a regularizer after the projector can't see it, and the differences between inputs shrink until they collapse. SADL adds a penalty on the encoder when it supplies less variation than the projector's output asks for.</p>
+<p>The paper calls a run collapsed when f<sub>H</sub>, the share of the encoder output's energy that comes from differences between inputs, ends below 5%. I measured f<sub>H</sub> for an untrained ViT-tiny built the same way:</p>
+<table>
+<thead><tr><th>input</th><th>variation in the pixels</th><th>f<sub>H</sub> of the untrained encoder</th></tr></thead>
+<tbody>
+<tr><td>TwoRoom frames</td><td>0.67%</td><td>0.0002%</td></tr>
+<tr><td>CIFAR-10 images</td><td>94.7%</td><td>59–67%</td></tr>
+</tbody>
+</table>
+<p>So the shared component is real for this control data, and even stronger than the paper reports. It comes mostly from the data: a TwoRoom frame is a white room, black walls and one red dot. On natural images the same encoder doesn't have it.</p>
+
+<h2>The experiment</h2>
+<p>I trained the LeWM objective (latent prediction only) on TwoRoom with the released code: 1 epoch, global batch 256, the paper's SIGReg 0.015 and SADL 0.01 weights, and 3 seeds per setting. Then I changed only the background:</p>
+<img src="sadl-jepa-inputs.png" alt="Top: original TwoRoom frames. Middle: frames minus the mean frame. Bottom: white background replaced by natural images, with walls and the red agent kept.">
+<p class="meta">Top: the original frames. Middle: minus the dataset's mean frame. Bottom: the white background replaced by a CIFAR-10 image, one per clip; the walls and the agent are unchanged.</p>
+<p>Besides f<sub>H</sub> and effective rank, I fitted a linear probe that predicts the agent's position from the encoder output, on episodes held out from the probe's training. For A and B I also ran the paper's planning evaluation (50 episodes, CEM planner).</p>
+<table>
+<thead><tr><th>run</th><th>background</th><th>SADL</th><th>f<sub>H</sub></th><th>effective rank</th><th>position probe R²</th><th>planning success</th></tr></thead>
+<tbody>
+<tr><td>untrained encoder</td><td>white</td><td>no</td><td>0.0000</td><td>34</td><td>0.63 ± 0.05</td><td></td></tr>
+<tr><td>A</td><td>white</td><td>no</td><td>0.015</td><td>17</td><td>0.84 ± 0.04</td><td>92.0%</td></tr>
+<tr><td>B</td><td>white</td><td><strong>yes</strong></td><td>0.990</td><td>42</td><td><strong>0.93 ± 0.05</strong></td><td>92.7%</td></tr>
+<tr><td>C</td><td>white, minus the mean frame</td><td>no</td><td>0.009</td><td>5</td><td>0.83 ± 0.02</td><td></td></tr>
+<tr><td>D</td><td>natural images</td><td>no</td><td>0.870</td><td>16</td><td><strong>−0.01</strong></td><td></td></tr>
+<tr><td>E</td><td>natural images</td><td><strong>yes</strong></td><td>0.996</td><td>82</td><td><strong>−0.03</strong></td><td></td></tr>
+<tr><td>supervised control</td><td>natural images</td><td></td><td></td><td></td><td><strong>0.99</strong></td><td></td></tr>
+</tbody>
+</table>
+<p class="meta">Mean ± standard deviation over 3 seeds. The supervised control trains the same encoder with position labels on random backgrounds and is tested on held-out episodes and backgrounds.</p>
+
+<h2>What it shows</h2>
+<ul>
+<li><strong>SADL works on the paper's setup.</strong> Without it, all three runs collapse by the paper's definition. With it, none do, and the agent's position is easier to read from the encoder.</li>
+<li><strong>It is not just background removal.</strong> I expected that subtracting the mean frame would do the same job. It doesn't: the runs still collapse (C).</li>
+<li><strong>"Collapsed" didn't mean "useless" here.</strong> The collapsed baseline still carried most of the position information, and planning succeeded just as often: 92.0% against 92.7%.</li>
+<li><strong>A natural background breaks it.</strong> With a photo behind the same room, the probe finds no position information at all, and SADL doesn't change that (D, E). SADL raises the effective rank to 82, so the encoder uses more dimensions, probably for the background. The dot stays easy to see, and the same encoder learns its position when trained with labels (R² 0.99). What's missing is a reason to look at the agent: in this setup the background alone makes the future easy to predict.</li>
+<li><strong>f<sub>H</sub> can mislead.</strong> It rates D and E as healthy, at 0.87 and 0.996, although neither represents the agent. It measures how much the output varies, not whether the variation is about anything useful.</li>
+</ul>
+<p>Background distractors are a known problem for predictive world models, and SADL doesn't claim to solve them. But they are what separates a white room from a real one. Any claim that JEPA is solved for real robots should show results with changing backgrounds, and measure whether the representation contains the state the robot needs, not only that it hasn't collapsed.</p>
+
+<h2>Limits</h2>
+<ul>
+<li>One simple task, one objective (LeWM), one epoch, three seeds. I didn't test the goal-conditioned INTACT model, the four-task setup or the image-classification results.</li>
+<li>The background is fixed within a clip and changes between clips. This is a deliberately hard case, and a moving camera or real scenes may behave differently.</li>
+<li>The probe is linear and uses the CLS token, which is the output the projector receives. Other tokens might hold more.</li>
+</ul>
+<p>While reproducing the released checkpoint I also hit a packaging issue: the checkpoints ship <code>config.yaml</code>, but the pinned stable-worldmodel version loads <code>config.json</code>. With that fixed (<a href="https://github.com/zju3dv/SADL/pull/7">SADL#7</a>), the published four-task INTACT checkpoint got 20 out of 20 on TwoRoom, as reported. Training and evaluation code for the experiments above: <a href="https://github.com/14H034160212/SADL/tree/randbg-experiments/experiments/randbg">14H034160212/SADL, randbg-experiments</a>.</p>
+<p class="meta">I ran these experiments and wrote this post with an AI coding assistant (Claude Code), and checked the results myself.</p>
+</main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f43772ecd78438d9ade207fb7d7ffdf"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
