@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERNIE-Layout on 2048-token pages with almost the memory of 512 | Qiming Bao</title>
+<meta name="description" content="The long-sequence model in ERNIE-Layout's PyTorch port needs 5,690 MiB for a 2048-token page and loses most of its accuracy. Two changes bring the page down to 1,416-1,499 MiB, against 1,362 MiB for the usual 512 tokens, with the same predictions in fp32.">
+<link rel="canonical" href="https://14h034160212.github.io/blog/ernie-layout-long-pages-memory.html">
+<link rel="alternate" hreflang="en" href="https://14h034160212.github.io/blog/ernie-layout-long-pages-memory.html">
+<link rel="alternate" hreflang="zh-CN" href="https://14h034160212.github.io/blog/ernie-layout-long-pages-memory-zh.html">
+<link rel="icon" type="image/jpeg" href="../qiming.jpg">
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --code:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --code:#161b22; --line:#3d444d; --link:#4493f8; } }
+body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; color:var(--fg); background:var(--bg); margin:0; line-height:1.65; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.9rem; line-height:1.25; margin: 0.4em 0 0.2em; }
+h2 { margin-top: 2em; border-bottom:1px solid var(--line); padding-bottom:.2em; }
+a { color: var(--link); }
+.meta { color: var(--muted); font-size: .92rem; }
+table { border-collapse: collapse; margin: 1em 0; display:block; overflow-x:auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; }
+th { background: var(--code); }
+td.n { text-align: right; }
+pre { background: var(--code); padding: 12px; overflow-x: auto; border-radius: 6px; }
+code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-size: .92em; }
+pre code { padding: 0; }
+.small { font-size: .92rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 16 December 2026 · English / <a href="ernie-layout-long-pages-memory-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/ernie-layout-long-pages-memory/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/ernie-layout-long-pages-memory.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
+<h1>ERNIE-Layout on 2048-token pages with almost the memory of 512</h1>
+<p>ERNIE-Layout reads 512 text tokens. Its unofficial <a href="https://github.com/NormXU/ERNIE-Layout-Pytorch">PyTorch port</a> also ships a long-sequence model, but on a 2048-token page that model has two problems: it uses far too much GPU memory, and it fine-tunes to a very low score. Both come from the implementation, not from ERNIE-Layout itself.</p>
+<p><strong>In short:</strong> with both problems fixed, one 2048-token page needs 1,416 to 1,499 MiB in total, against 5,690 MiB for the port's long model and 1,362 MiB for the standard model at 512 tokens.</p>
+
+<h2>Problem 1: the memory</h2>
+<p>ERNIE-Layout adds a score to each pair of tokens that depends on how far apart they are: in the text, horizontally and vertically. The long model computes the scores by turning every pair into a one-hot vector (<a href="https://github.com/NormXU/ERNIE-Layout-Pytorch/blob/main/networks/modeling_erine_layout_extrapolation.py#L738">lines 738, 758 and 759</a>):</p>
+<pre><code>rel_pos_x = F.one_hot(rel_pos_x, num_classes=self.rel_2d_pos_onehot_size).type_as(hidden_states)
+rel_pos_x = self.rel_pos_x_bias(rel_pos_x).permute(0, 3, 1, 2)</code></pre>
+<p>With 2048 text tokens and 49 image patches, that is a 2097 × 2097 × 64 tensor. <code>F.one_hot</code> returns 64-bit integers, so a single one takes 2.1 GiB, for what is really a lookup in a 64-row table.</p>
+
+<h2>Problem 2: the accuracy</h2>
+<p>The long model also replaces the pretrained position embeddings with rotary ones (RoPE) that the released weights were never trained with. Fine-tuned on FUNSD (10 seeds), it reaches about 28 F1. The standard model, cut at 512 tokens, reaches 84.3 with the same recipe. So even with enough memory, this model is not usable without more pre-training.</p>
+
+<h2>The fix</h2>
+<ol>
+<li><strong>Keep the pretrained positions and repeat them.</strong> Token 513 reuses the position embedding of token 1, and so on. This is an existing idea (<a href="https://arxiv.org/abs/2004.05150">Longformer</a>; <a href="https://arxiv.org/abs/2402.02379">Zhang et al., 2024</a>, for LayoutLMv3).</li>
+<li><strong>Look the scores up by distance.</strong> The score depends only on the distance, so I compute it once per distance and gather one 16-bit score tensor (about 100 MiB at 2048 tokens) that all layers share.</li>
+<li><strong>Use PyTorch's memory-efficient attention</strong>, which does not store the attention probabilities of every token pair. One detail matters: if the rows of the score tensor are not aligned in memory, PyTorch makes a padded copy of it. Allocating the rows at a multiple of 16 avoids that copy.</li>
+<li><strong>Optionally, work in blocks</strong> of 512 query tokens, so that only a part of the score tensor exists at a time. This uses the least memory and is clearly slower.</li>
+</ol>
+
+<h2>Memory</h2>
+<p>Peak GPU memory in MiB, including the 1.1 GiB of model weights. Inference, 16-bit autocast, on an A100 limited to 15 GiB and to the attention kernels a V100 supports.</p>
+<table>
+<thead><tr><th>model</th><th>text tokens</th><th>1 page</th><th>batch of 8</th></tr></thead>
+<tbody>
+<tr><td>standard model</td><td class="n">512</td><td class="n">1,362</td><td class="n">1,987</td></tr>
+<tr><td>port's long model</td><td class="n">2048</td><td class="n">5,690</td><td class="n">out of memory</td></tr>
+<tr><td>fixed</td><td class="n">2048</td><td class="n"><strong>1,499</strong></td><td class="n">3,000</td></tr>
+<tr><td>fixed, in blocks</td><td class="n">2048</td><td class="n"><strong>1,416</strong></td><td class="n">2,352</td></tr>
+</tbody>
+</table>
+<p>The port's long model already runs out of memory at a batch of 4. For one page, the fixed model needs 4% to 10% more memory than the standard model at 512 tokens. For a batch of 8 the difference is larger, 18% to 51%, for four times as much text.</p>
+<p>In 32-bit, one page takes 1,176 MiB at 512 tokens, 5,506 MiB with the port's long model, and 1,426 MiB (1,272 in blocks) with the fix.</p>
+
+<h2>Are the outputs the same?</h2>
+<p>I compared the memory changes (steps 2 to 4) with the same repeated-position model before them, on the 50 longest test pages of VRDU Ad-buy, about 100,000 tokens. This used the pretrained weights with an untrained classification layer.</p>
+<ul>
+<li><strong>32-bit:</strong> the largest difference in any output is 0.00003, and the predicted class is the same for every token.</li>
+<li><strong>16-bit:</strong> the largest difference is 0.011, and the predicted class is the same for 99.92% of tokens.</li>
+</ul>
+
+<h2>Is reading the whole page worth it?</h2>
+<p>F1 after fine-tuning, 5 seeds, from my <a href="long-documents-layoutlmv3-16gb.html">earlier post on long documents</a>. These runs used repeated positions, before the new memory changes.</p>
+<table>
+<thead><tr><th>dataset</th><th>cut at 512</th><th>512-token windows</th><th>whole page</th></tr></thead>
+<tbody>
+<tr><td>VRDU Ad-buy, order forms</td><td class="n">70.9</td><td class="n">92.8</td><td class="n">92.9</td></tr>
+<tr><td>VRDU Registration, government forms</td><td class="n">57.1</td><td class="n">90.2</td><td class="n">89.5</td></tr>
+<tr><td>RealKIE, invoices</td><td class="n">46.1</td><td class="n">66.7</td><td class="n">67.0</td></tr>
+</tbody>
+</table>
+<p>Reading the whole page is 21 to 32 points better than cutting it. It is <strong>not</strong> better than overlapping 512-token windows: for ERNIE-Layout the two tie on all three datasets. Windows also keep the memory at the 512-token level. So if you already use windows, the reason to switch is simplicity (no splitting and merging), not accuracy.</p>
+
+<h2>Limits</h2>
+<ul>
+<li>I have not run this on a real V100. Memory should be close, but speed has to be measured there. I give no timings because the GPU was shared with other jobs.</li>
+<li>This is about one long page, not about questions that need several pages.</li>
+<li>The fast path is for inference, or for fine-tuning that leaves the distance scores frozen.</li>
+</ul>
+
+<h2>Code</h2>
+<p>The fix for problem 1 in the port itself is <a href="https://github.com/NormXU/ERNIE-Layout-Pytorch/pull/31">pull request #31</a>, open since November. It replaces the one-hot vectors only. Repeated positions and the accuracy experiments are in <a href="https://github.com/14H034160212/layoutlmv3-pretraining">layoutlmv3-pretraining</a>. The code for the shared score tensor and the block version is not released yet.</p>
+<p class="small"><strong>Accuracy runs (W&amp;B).</strong> Order forms: <a href="https://forge.coreweave.com/wandb/qbao775/layoutlmv3-pretraining/runs/7hwey8v6">cut</a>, <a href="https://forge.coreweave.com/wandb/qbao775/layoutlmv3-pretraining/runs/4b0td6ek">windows</a>, <a href="https://forge.coreweave.com/wandb/qbao775/layoutlmv3-pretraining/runs/ax6vuu0v">whole page</a>. Registration forms: <a href="https://forge.coreweave.com/wandb/qbao775/layoutlmv3-pretraining/runs/smrfupru">cut</a>, <a href="https://forge.coreweave.com/wandb/qbao775/layoutlmv3-pretraining/runs/f3tdl4ve">windows</a>, <a href="https://forge.coreweave.com/wandb/qbao775/layoutlmv3-pretraining/runs/hmwlf3sh">whole page</a>. Invoices: <a href="https://forge.coreweave.com/wandb/qbao775/layoutlmv3-pretraining/runs/3xoyp62h">cut</a>, <a href="https://forge.coreweave.com/wandb/qbao775/layoutlmv3-pretraining/runs/84cgkq77">windows</a>, <a href="https://forge.coreweave.com/wandb/qbao775/layoutlmv3-pretraining/runs/mq7qro82">whole page</a>.</p>
+<p><em>I used Claude (Anthropic) to write the code, run the experiments and draft this post.</em></p>
+<hr />
+<p><em>Qiming Bao is an AI researcher in Auckland, New Zealand, working on LLM reasoning and model deployment. He received his PhD from the University of Auckland's Strong AI Lab and contributes to the PyTorch ONNX exporter, ONNX Runtime, ONNX Runtime GenAI and Microsoft PyRIT.</em></p>
+</main>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f43772ecd78438d9ade207fb7d7ffdf"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
