@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SADL fixes JEPA collapse on one task. Natural backgrounds need longer training | Qiming Bao</title>
-<meta name="description" content="An independent test of SADL, a loss against representation collapse in JEPA. It works on the TwoRoom task. With natural-image backgrounds, one epoch of training fails, but the full INTACT method succeeds after five.">
+<title>SADL fixes JEPA collapse on one task. With natural backgrounds, the encoder can learn the background instead | Qiming Bao</title>
+<meta name="description" content="An independent test of SADL, a loss against representation collapse in JEPA. It works on the TwoRoom task. With natural-image backgrounds, the full INTACT method needs five epochs, and latent prediction alone mostly learns the background.">
 <link rel="canonical" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test.html">
 <link rel="alternate" hreflang="en" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test.html">
 <link rel="alternate" hreflang="zh-CN" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test-zh.html">
@@ -29,11 +29,11 @@ img { max-width:100%; height:auto; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 15 December 2026 · English / <a href="sadl-jepa-collapse-test-zh.html">中文</a></p>
-<h1>SADL fixes JEPA collapse on one task. Natural backgrounds need longer training</h1>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 15 December 2026, updated 16 December · English / <a href="sadl-jepa-collapse-test-zh.html">中文</a></p>
+<h1>SADL fixes JEPA collapse on one task. With natural backgrounds, the encoder can learn the background instead</h1>
 <p>In December 2026 a claim that JEPA had been "completely solved" spread on X. It came without a paper, code or a demo, so there is nothing to test yet. But the same first author has a recent paper with public code: <a href="https://arxiv.org/abs/2611.21596">SADL</a>, a loss that prevents representation collapse in joint-embedding predictive architectures (<a href="https://github.com/zju3dv/SADL">code</a>). I tested that instead, on two A100s.</p>
-<p>Short version: on the authors' TwoRoom task, SADL does what the paper says. With natural images behind the same scene, one epoch of training isn't enough: the encoder doesn't represent the agent, although the collapse metric looks healthy. After five epochs, the authors' full method, INTACT, trained with one background per clip, reaches 97–99% of goals on backgrounds it has never seen, with or without SADL. SADL matters when the background changes in every frame: 82–100% with it, 19–64% without.</p>
-<p><strong>Correction, 15 December 2026:</strong> the first version of this post said that a natural background undoes SADL's benefit, and that INTACT trained on natural backgrounds does no better than random actions. Both came from one-epoch runs. <a href="#longer">Longer training</a> overturned the INTACT result, and I have not tested longer training for LeWM. Later the same day I added more seeds and runs without SADL. They replace single-seed results, including a 100% that came from one seed.</p>
+<p>Short version: on the authors' TwoRoom task, SADL does what the paper says. With natural images behind the same scene, one epoch of training isn't enough: the encoder doesn't represent the agent, although the collapse metric looks healthy. After five epochs, the authors' full method, INTACT, trained with one background per clip, reaches 97–99% of goals on backgrounds it has never seen, with or without SADL. SADL matters when the background changes in every frame: 82–100% with it, 19–64% without. LeWM, which has no actor, learned in only 1 of 12 five-epoch runs. With one background per clip, its encoder output is <a href="#shortcut">at least 99.9% background</a>.</p>
+<p><strong>Correction, 15 December 2026:</strong> the first version of this post said that a natural background undoes SADL's benefit, and that INTACT trained on natural backgrounds does no better than random actions. Both came from one-epoch runs. <a href="#longer">Longer training</a> overturned the INTACT result. <a href="#lewm">For LeWM</a> it mostly didn't (added 16 December). Later on 15 December I added more seeds and runs without SADL. They replace single-seed results, including a 100% that came from one seed.</p>
 
 <h2>What SADL fixes</h2>
 <p>The paper observes that an encoder's output is dominated by a component that all inputs share. A BatchNorm projector removes that component, so a regularizer after the projector can't see it, and the differences between inputs shrink until they collapse. SADL adds a penalty on the encoder when it supplies less variation than the projector's output asks for.</p>
@@ -71,7 +71,7 @@ img { max-width:100%; height:auto; }
 <li><strong>SADL works on the paper's setup.</strong> Without it, all three runs collapse by the paper's definition. With it, none do, and the agent's position is easier to read from the encoder.</li>
 <li><strong>It is not just background removal.</strong> I expected that subtracting the mean frame would do the same job. It doesn't: the runs still collapse (C).</li>
 <li><strong>"Collapsed" didn't mean "useless" here.</strong> The collapsed baseline still carried most of the position information, and planning succeeded just as often: 92.0% against 92.7%.</li>
-<li><strong>With a natural background, one epoch isn't enough.</strong> With a photo behind the same room, the probe finds no position information at all, and SADL doesn't change that (D, E). SADL raises the effective rank to 82, so the encoder uses more dimensions, probably for the background. The dot stays easy to see, and the same encoder learns its position when trained with labels (R² 0.99). My first explanation was that the background alone makes the future easy to predict, so nothing pushes the encoder to look at the agent. Later tests (<a href="#longer">below</a>) show that the background slows learning down rather than blocking it, at least for INTACT.</li>
+<li><strong>With a natural background, one epoch isn't enough.</strong> With a photo behind the same room, the probe finds no position information at all, and SADL doesn't change that (D, E). SADL raises the effective rank to 82, so the encoder uses more dimensions, probably for the background. The dot stays easy to see, and the same encoder learns its position when trained with labels (R² 0.99). My first explanation was that the background alone makes the future easy to predict, so nothing pushes the encoder to look at the agent. Later tests (<a href="#longer">below</a>) show that this holds <a href="#shortcut">for LeWM</a>, while for INTACT the background only slows learning down.</li>
 <li><strong>f<sub>H</sub> can mislead.</strong> It rates D and E as healthy, at 0.87 and 0.996, although neither represents the agent. It measures how much the output varies, not whether the variation is about anything useful.</li>
 </ul>
 <p>Background distractors are a known problem for predictive world models, and SADL doesn't claim to solve them. But they are what separates a white room from a real one. Any claim that JEPA is solved for real robots should show results with changing backgrounds, and measure whether the representation contains the state the robot needs, not only that it hasn't collapsed.</p>
@@ -130,9 +130,46 @@ img { max-width:100%; height:auto; }
 <p>I also ran one seed of each SADL setting with new background images every time a clip was seen again. It reached 99% with one image per clip and 100% in all three tests with one image per frame, where the same seed without that change got 82%, 80% and 62%. One seed is too few to say that the change is what helped.</p>
 <p>Training with one image per frame needs to know which pixels are background. Here they are plain white, so that is easy. In real video it would take a segmentation step.</p>
 
+<h2 id="lewm">Without the actor, LeWM mostly doesn't learn</h2>
+<p>INTACT has an actor that must output actions. Is that what makes it learn? I trained LeWM, which only predicts latents, for the same five epochs: both kinds of background, with and without SADL, 3 seeds each. Control uses the CEM planner.</p>
+<table>
+<thead><tr><th>training background</th><th>SADL</th><th>position probe R²</th><th>same image behind current and goal frame</th><th>different images</th><th>white</th></tr></thead>
+<tbody>
+<tr><td>one image per clip</td><td>yes</td><td>−0.05, −0.05, −0.05</td><td>28, 28, 30%</td><td>29, 29, 31%</td><td>21, 25, 38%</td></tr>
+<tr><td>one image per clip</td><td>no</td><td>−0.02, −0.02, −0.02</td><td>34, 31, 33%</td><td>31, 28, 35%</td><td>20, 30, 29%</td></tr>
+<tr><td>one image per frame</td><td>yes</td><td>−0.02, <strong>0.97</strong>, −0.03</td><td>31, <strong>86</strong>, 31%</td><td>23, <strong>86</strong>, 30%</td><td>34, <strong>87</strong>, 37%</td></tr>
+<tr><td>one image per frame</td><td>no</td><td>−0.01, 0.00, −0.01</td><td>27, 33, 35%</td><td>25, 21, 30%</td><td>30, 25, 33%</td></tr>
+</tbody>
+</table>
+<p class="meta">One value per seed, 100 episodes per cell for each seed, on images not used in training. Random actions: 22%.</p>
+<p>Eleven of the twelve runs found no position information and stayed at 20–38%. The exception, with SADL and a new image in every frame, shows that the actor isn't strictly necessary. But one seed in three is not a method that works. On white backgrounds the same objective reached 92–93% after one epoch, so the background is what breaks it.</p>
+<p>The runs fail in two different ways. With one image per clip, the training loss drops below 0.5 within about 50 steps and ends near 0.03, so by its own loss the model looks excellent. With one image per frame, the loss of the failed runs stays between about 0.65 and 0.75 for almost the whole run. The run that learned left that plateau after about 950 steps.</p>
+
+<h2 id="shortcut">What the encoder learns instead</h2>
+<p>To see what the outputs contain, I put each of 120 frames, from episodes the probe wasn't trained on, on each of 100 unseen backgrounds, and split the variance of the encoder output into a part explained by the background, a part explained by the frame (mainly where the agent is), and a part that depends on the combination. I also ran the position probe again after subtracting each background's mean output, in case the position was there but hidden under the background.</p>
+<table>
+<thead><tr><th>five-epoch runs</th><th>background</th><th>frame</th><th>combination</th><th>position R² after removing the background mean</th></tr></thead>
+<tbody>
+<tr><td>untrained encoder</td><td>99.8%</td><td>0.0%</td><td>0.2%</td><td>0.01</td></tr>
+<tr><td>LeWM, per clip (6 runs)</td><td><strong>99.9–100%</strong></td><td>0.0%</td><td>0–0.1%</td><td>0.02 or lower</td></tr>
+<tr><td>INTACT, per clip (6 runs)</td><td>97–98%</td><td>2–3%</td><td>0–0.2%</td><td><strong>0.98–0.99</strong></td></tr>
+<tr><td>LeWM, per frame, the run that learned</td><td>0.2%</td><td><strong>99.3%</strong></td><td>0.4%</td><td>0.97</td></tr>
+<tr><td>LeWM, per frame, 5 runs that didn't</td><td>35–63%</td><td>1–9%</td><td>32–64%</td><td>0.00 or lower</td></tr>
+<tr><td>INTACT, per frame with SADL, the two 100% runs</td><td>0.3%</td><td><strong>99%</strong></td><td>0.2–0.3%</td><td>0.97, 0.995</td></tr>
+<tr><td>INTACT, per frame with SADL, the 82% run</td><td>1.5%</td><td>95%</td><td>3%</td><td>0.31</td></tr>
+<tr><td>INTACT, per frame without SADL (3 runs)</td><td>6–50%</td><td>3–83%</td><td>12–47%</td><td>−0.02 to 0.25</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>LeWM with one image per clip takes a shortcut.</strong> The background doesn't change within a clip, so an encoder that outputs only the background is easy to predict. That is what all six runs do. My first explanation was right for LeWM.</li>
+<li><strong>INTACT keeps a small part for the agent.</strong> Only 2–3% of the variance comes from the frame, but the position can be read from it almost perfectly. This also fits the drop from 98% to about 33% when the goal has a different background: the other 97% of the output changes with the image. I haven't tested that link directly.</li>
+<li><strong>The runs that handle any background barely encode it.</strong> In the three that reached 86% or more in every test, about 99% of the variance comes from the frame.</li>
+<li><strong>This failure isn't collapse.</strong> The six LeWM per-clip runs have f<sub>H</sub> between 0.74 and 0.997, far above the 5% line. Preventing collapse makes the encoder output vary. It doesn't decide what the variation is about.</li>
+</ul>
+
 <h2>Limits</h2>
 <ul>
-<li>One simple task. Three seeds per setting, and with a new image in every frame the seeds differ a lot. I haven't trained LeWM for five epochs on natural backgrounds, so I can't say whether it would also learn without the actor. I didn't train the four-task setup or test the image-classification results.</li>
+<li>One simple task. Three seeds per setting, and with a new image in every frame the seeds differ a lot. LeWM might learn more often with more than five epochs; I haven't tested that yet. I didn't train the four-task setup or test the image-classification results.</li>
 <li>The background is fixed within a clip and changes between clips. This is a deliberately hard case, and a moving camera or real scenes may behave differently.</li>
 <li>The probe is linear and uses the CLS token, which is the output the projector receives. Other tokens might hold more.</li>
 </ul>
