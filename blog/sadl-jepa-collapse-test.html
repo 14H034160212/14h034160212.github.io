@@ -190,6 +190,24 @@ img { max-width:100%; height:auto; }
 <li><strong>With one image per clip, the fade-in failed in all three seeds (18–27%).</strong> Yet these runs ended with a lower training loss, about 0.04, than the curriculum runs that learned, about 0.05. That fits the <a href="#shortcut">shortcut described above</a>: a background that stays the same within a clip is easy to predict, so the loss falls without the agent. A curriculum gets training off the plateau, but it doesn't remove the shortcut.</li>
 </ul>
 
+<h2 id="objective">Changing the objective instead of the data</h2>
+<p>A curriculum doesn't remove the shortcut, so I also tried two changes to the training objective. Both use SADL, one image per clip, five epochs and no curriculum.</p>
+<table>
+<thead><tr><th>objective</th><th>same image behind current and goal frame</th><th>different images</th><th>white</th><th>position probe R²</th></tr></thead>
+<tbody>
+<tr><td>unchanged</td><td>28, 28, 30%</td><td>29, 29, 31%</td><td>21, 25, 38%</td><td>−0.05, −0.05, −0.05</td></tr>
+<tr><td>extra SIGReg on the latents minus their clip mean</td><td>34, 47, 32%</td><td>32, 30, 30%</td><td>32, 52, 23%</td><td>−0.03, <strong>0.51</strong>, −0.03</td></tr>
+<tr><td>prediction error divided by the within-clip variance</td><td>36, 24, 36%</td><td>29, 29, 38%</td><td>32, 25, 38%</td><td>0.00, −0.01, 0.00</td></tr>
+</tbody>
+</table>
+<p class="meta">One value per seed, 100 episodes each. I tried one weight (0.015) for the extra SIGReg term.</p>
+<ul>
+<li><strong>Neither change solved the problem.</strong> No run came near the 80% of the curriculum runs with a new image in every frame.</li>
+<li><strong>The extra SIGReg term helped partly in one of three seeds.</strong> It asks the latents to vary within a clip, which a fixed background can't provide. That seed left the loss plateau after about 3,600 of 9,332 steps, and the position became partly readable. Planning rose to 47–52% when both frames shared a background, but stayed at 30% when the backgrounds differed. The other two seeds never left the plateau.</li>
+<li><strong>The relative error failed in all three seeds.</strong> It ended at 1.0–1.1, so the remaining error was as large as the variation within a clip. The effective rank of the representation also fell from about 132 to 19–35.</li>
+<li>Asking for variation within a clip is related to the same-trajectory negatives of <a href="https://arxiv.org/abs/2606.07770">Gulati and Nemenman (2026)</a>, so I don't present the idea as new.</li>
+</ul>
+
 <h2>Limits</h2>
 <ul>
 <li>One simple task. Three seeds per setting, and with a new image in every frame the seeds differ a lot. Twenty epochs helped one of two LeWM runs, and each curriculum was tested with three seeds and one length (<a href="#fadein">see above</a>). Both start from clean white backgrounds, which real videos may not offer. I didn't train the four-task setup or test the image-classification results.</li>
