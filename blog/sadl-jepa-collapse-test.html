@@ -32,7 +32,7 @@ img { max-width:100%; height:auto; }
 <p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 15 December 2026, updated 18 December · English / <a href="sadl-jepa-collapse-test-zh.html">中文</a></p>
 <h1>SADL fixes JEPA collapse on one task. With natural backgrounds, the encoder can learn the background instead</h1>
 <p>In December 2026 a claim that JEPA had been "completely solved" spread on X. It came without a paper, code or a demo, so there is nothing to test yet. But the same first author has a recent paper with public code: <a href="https://arxiv.org/abs/2611.21596">SADL</a>, a loss that prevents representation collapse in joint-embedding predictive architectures (<a href="https://github.com/zju3dv/SADL">code</a>). I tested that instead, on two A100s.</p>
-<p>Short version: on the authors' TwoRoom task, SADL does what the paper says. With natural images behind the same scene, one epoch of training isn't enough: the encoder doesn't represent the agent, although the collapse metric looks healthy. After five epochs, the authors' full method, INTACT, trained with one background per clip, reaches 97–99% of goals on backgrounds it has never seen, with or without SADL. SADL matters when the background changes in every frame: 82–100% with it, 19–64% without. LeWM, which has no actor, learned in only 1 of 12 five-epoch runs. <a href="#fadein">Fading the backgrounds in</a> over the first fifth of training made all three LeWM runs learn (80–83%). A longer warmup didn't help. With one background per clip, its encoder output is <a href="#shortcut">at least 99.9% background</a>.</p>
+<p>Short version: on the authors' TwoRoom task, SADL does what the paper says. With natural images behind the same scene, one epoch of training isn't enough: the encoder doesn't represent the agent, although the collapse metric looks healthy. After five epochs, the authors' full method, INTACT, trained with one background per clip, reaches 97–99% of goals on backgrounds it has never seen, with or without SADL. SADL matters when the background changes in every frame: 82–100% with it, 19–64% without. LeWM, which has no actor, learned in only 1 of 12 five-epoch runs. <a href="#fadein">Fading the backgrounds in</a> over the first fifth of training made all three LeWM runs with a new background in every frame learn (80–83%). A longer warmup didn't help. With one background per clip, its encoder output is <a href="#shortcut">at least 99.9% background</a>. Fading the backgrounds in <em>and</em> adding a SIGReg term on clip-centred latents fixed that in <a href="#objective">all three seeds (73–77%)</a>.</p>
 <p><strong>Correction, 15 December 2026:</strong> the first version of this post said that a natural background undoes SADL's benefit, and that INTACT trained on natural backgrounds does no better than random actions. Both came from one-epoch runs. <a href="#longer">Longer training</a> overturned the INTACT result. <a href="#lewm">For LeWM</a> it mostly didn't (added 16 December). Later on 15 December I added more seeds and runs without SADL. They replace single-seed results, including a 100% that came from one seed.</p>
 
 <h2>What SADL fixes</h2>
@@ -190,27 +190,32 @@ img { max-width:100%; height:auto; }
 <li><strong>With one image per clip, the fade-in failed in all three seeds (18–27%).</strong> Yet these runs ended with a lower training loss, about 0.04, than the curriculum runs that learned, about 0.05. That fits the <a href="#shortcut">shortcut described above</a>: a background that stays the same within a clip is easy to predict, so the loss falls without the agent. A curriculum gets training off the plateau, but it doesn't remove the shortcut.</li>
 </ul>
 
-<h2 id="objective">Changing the objective instead of the data</h2>
-<p>A curriculum doesn't remove the shortcut, so I also tried two changes to the training objective. Both use SADL, one image per clip, five epochs and no curriculum.</p>
+<h2 id="objective">Changing the objective, then combining it with the fade-in</h2>
+<p>A curriculum doesn't remove the shortcut, so I also tried two changes to the training objective, first alone and then, for the better one, together with the fade-in. All runs use SADL, one image per clip and five epochs.</p>
 <table>
 <thead><tr><th>objective</th><th>same image behind current and goal frame</th><th>different images</th><th>white</th><th>position probe R²</th></tr></thead>
 <tbody>
 <tr><td>unchanged</td><td>28, 28, 30%</td><td>29, 29, 31%</td><td>21, 25, 38%</td><td>−0.05, −0.05, −0.05</td></tr>
 <tr><td>extra SIGReg on the latents minus their clip mean</td><td>34, 47, 32%</td><td>32, 30, 30%</td><td>32, 52, 23%</td><td>−0.03, <strong>0.51</strong>, −0.03</td></tr>
 <tr><td>prediction error divided by the within-clip variance</td><td>36, 24, 36%</td><td>29, 29, 38%</td><td>32, 25, 38%</td><td>0.00, −0.01, 0.00</td></tr>
+<tr><td>fade-in only (table above)</td><td>18, 27, 26%</td><td>23, 26, 23%</td><td>25, 19, 26%</td><td>−0.04, −0.04, −0.03</td></tr>
+<tr><td><strong>fade-in and the extra SIGReg</strong></td><td><strong>73, 77, 76%</strong></td><td><strong>75, 76, 76%</strong></td><td><strong>75, 77, 75%</strong></td><td><strong>0.99, 0.99, 0.99</strong></td></tr>
 </tbody>
 </table>
 <p class="meta">One value per seed, 100 episodes each. I tried one weight (0.015) for the extra SIGReg term.</p>
 <ul>
-<li><strong>Neither change solved the problem.</strong> No run came near the 80% of the curriculum runs with a new image in every frame.</li>
+<li><strong>The combination worked in all three seeds.</strong> Success is about the same whether the two backgrounds match or not. On 100 unseen backgrounds, the background explains 0.2–0.4% of the variance of the encoder output, against at least 99.9% with the unchanged objective. The fade-in alone and the extra term alone did not get there.</li>
+<li><strong>Neither change to the objective was enough alone.</strong> No such run came near the 80% of the curriculum runs with a new image in every frame.</li>
 <li><strong>The extra SIGReg term helped partly in one of three seeds.</strong> It asks the latents to vary within a clip, which a fixed background can't provide. That seed left the loss plateau after about 3,600 of 9,332 steps, and the position became partly readable. Planning rose to 47–52% when both frames shared a background, but stayed at 30% when the backgrounds differed. The other two seeds never left the plateau.</li>
 <li><strong>The relative error failed in all three seeds.</strong> It ended at 1.0–1.1, so the remaining error was as large as the variation within a clip. The effective rank of the representation also fell from about 132 to 19–35.</li>
-<li>Asking for variation within a clip is related to the same-trajectory negatives of <a href="https://arxiv.org/abs/2606.07770">Gulati and Nemenman (2026)</a>, so I don't present the idea as new.</li>
+<li><strong>The extra term is not a new idea.</strong> <a href="https://arxiv.org/abs/2607.26924">Liu et al. (July 2026)</a> apply SIGReg to temporally centred latents in LeWM and improve robot policies on LIBERO. They replace the original SIGReg, while I keep both. I found their paper only after running these experiments.</li>
+<li><strong>Others have fixed backgrounds that stay constant within an episode, without a curriculum.</strong> <a href="https://arxiv.org/abs/2609.23881">MotionJEPA</a> also predicts an embedding of the frame difference, and reports 99.6% on TwoRoom with wood-texture backgrounds, against 28.8% for LeWM. <a href="https://arxiv.org/abs/2611.06901">Chen et al. (2026)</a> contrast states from the same episode, and go from 52% to 78% on OGBench-Cube with randomized backgrounds. Their setups differ from mine, so the numbers can't be compared directly. I haven't tested either method here.</li>
+<li>I found no paper that combines centred SIGReg with fading in the backgrounds, but my search was short.</li>
 </ul>
 
 <h2>Limits</h2>
 <ul>
-<li>One simple task. Three seeds per setting, and with a new image in every frame the seeds differ a lot. Twenty epochs helped one of two LeWM runs, and each curriculum was tested with three seeds and one length (<a href="#fadein">see above</a>). Both start from clean white backgrounds, which real videos may not offer. I didn't train the four-task setup or test the image-classification results.</li>
+<li>One simple task. Three seeds per setting, and with a new image in every frame the seeds differ a lot. Twenty epochs helped one of two LeWM runs, and each curriculum was tested with three seeds and one length (<a href="#fadein">see above</a>). The curricula, including the combined run, start from clean white backgrounds, which real videos may not offer. I didn't train the four-task setup or test the image-classification results.</li>
 <li>The background is fixed within a clip and changes between clips. This is a deliberately hard case, and a moving camera or real scenes may behave differently.</li>
 <li>The probe is linear and uses the CLS token, which is the output the projector receives. Other tokens might hold more.</li>
 </ul>
