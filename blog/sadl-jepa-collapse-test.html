@@ -168,7 +168,7 @@ img { max-width:100%; height:auto; }
 </ul>
 
 <h2 id="fadein">Longer training, a longer warmup, or fading the backgrounds in</h2>
-<p>The per-frame LeWM runs that fail sit on a loss plateau. I tried three ways to get them off it, all with SADL and a new image in every frame, evaluated as above. For the first two I reran the two seeds that failed at five epochs.</p>
+<p>The per-frame LeWM runs that fail sit on a loss plateau. I tried four ways to get them off it, all with SADL and a new image in every frame, evaluated as above. The last row of the table applies the fade-in to clips with a single image. For the first two I reran the two seeds that failed at five epochs.</p>
 <table>
 <thead><tr><th>change</th><th>epochs</th><th>runs that learned</th><th>same image behind current and goal frame</th><th>different images</th><th>white</th><th>position probe R²</th></tr></thead>
 <tbody>
@@ -176,6 +176,8 @@ img { max-width:100%; height:auto; }
 <tr><td>4× longer training</td><td>20</td><td>1 of 2</td><td>77, 34%</td><td>78, 29%</td><td>78, 31%</td><td>0.99, −0.05</td></tr>
 <tr><td>4× longer learning-rate warmup (373 instead of 93 steps)</td><td>5</td><td>0 of 2</td><td>31, 35%</td><td>34, 32%</td><td>41, 27%</td><td>−0.03, −0.01</td></tr>
 <tr><td>backgrounds faded in from white over the first 1,866 steps (20% of training)</td><td>5</td><td><strong>3 of 3</strong></td><td><strong>80, 83, 83%</strong></td><td><strong>81, 83, 83%</strong></td><td><strong>82, 83, 83%</strong></td><td>0.97, 0.996, 0.98</td></tr>
+<tr><td>easy clips first: whole clips switch from white to natural images over the same 1,866 steps</td><td>5</td><td><strong>3 of 3</strong></td><td><strong>83, 80, 82%</strong></td><td><strong>83, 80, 82%</strong></td><td><strong>83, 80, 82%</strong></td><td>0.99, 0.99, 0.99</td></tr>
+<tr><td>faded in as above, but <strong>one image per clip</strong></td><td>5</td><td>0 of 3</td><td>18, 27, 26%</td><td>23, 26, 23%</td><td>25, 19, 26%</td><td>−0.04, −0.04, −0.03</td></tr>
 </tbody>
 </table>
 <p class="meta">One value per seed, 100 episodes each, on images not used in training. The fade-in blends each training image linearly from the original white background to the natural image. Evaluation always uses full-strength images.</p>
@@ -184,11 +186,13 @@ img { max-width:100%; height:auto; }
 <li><strong>A longer warmup didn't help,</strong> so the plateau doesn't come from a learning rate that is too high early on.</li>
 <li><strong>Training four times as long helped one of two seeds.</strong> The other stayed on the plateau for all 37,328 steps.</li>
 <li>The fade-in runs reach 80–83%, a little below the 86–87% of the one run that learned without it. I didn't tune the length of the fade-in.</li>
+<li><strong>Showing easy clips first worked too, in all three seeds (80–83%).</strong> Here no image is blended: each clip is either white or fully natural, and the share of natural clips rises from 0 to 100%. This is closer to what one could do with real videos, by starting with those whose background is simple.</li>
+<li><strong>With one image per clip, the fade-in failed in all three seeds (18–27%).</strong> Yet these runs ended with a lower training loss, about 0.04, than the curriculum runs that learned, about 0.05. That fits the <a href="#shortcut">shortcut described above</a>: a background that stays the same within a clip is easy to predict, so the loss falls without the agent. A curriculum gets training off the plateau, but it doesn't remove the shortcut.</li>
 </ul>
 
 <h2>Limits</h2>
 <ul>
-<li>One simple task. Three seeds per setting, and with a new image in every frame the seeds differ a lot. Twenty epochs helped one of two LeWM runs, and fading the backgrounds in was tested with three seeds and one fade-in length (<a href="#fadein">see above</a>). I didn't train the four-task setup or test the image-classification results.</li>
+<li>One simple task. Three seeds per setting, and with a new image in every frame the seeds differ a lot. Twenty epochs helped one of two LeWM runs, and each curriculum was tested with three seeds and one length (<a href="#fadein">see above</a>). Both start from clean white backgrounds, which real videos may not offer. I didn't train the four-task setup or test the image-classification results.</li>
 <li>The background is fixed within a clip and changes between clips. This is a deliberately hard case, and a moving camera or real scenes may behave differently.</li>
 <li>The probe is linear and uses the CLS token, which is the output the projector receives. Other tokens might hold more.</li>
 </ul>
