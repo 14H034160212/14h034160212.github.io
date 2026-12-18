@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SADL fixes JEPA collapse on one task. With natural backgrounds, the encoder can learn the background instead | Qiming Bao</title>
-<meta name="description" content="An independent test of SADL, a loss against representation collapse in JEPA. It works on the TwoRoom task. With natural-image backgrounds, the full INTACT method needs five epochs, and latent prediction alone mostly learns the background.">
+<meta name="description" content="An independent test of SADL, a loss against representation collapse in JEPA. It works on the TwoRoom task. With natural-image backgrounds, the full INTACT method needs five epochs, and latent prediction alone mostly learns the background unless the backgrounds are faded in.">
 <link rel="canonical" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test.html">
 <link rel="alternate" hreflang="en" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test.html">
 <link rel="alternate" hreflang="zh-CN" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test-zh.html">
@@ -29,10 +29,10 @@ img { max-width:100%; height:auto; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 15 December 2026, updated 16 December · English / <a href="sadl-jepa-collapse-test-zh.html">中文</a></p>
+<p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 15 December 2026, updated 18 December · English / <a href="sadl-jepa-collapse-test-zh.html">中文</a></p>
 <h1>SADL fixes JEPA collapse on one task. With natural backgrounds, the encoder can learn the background instead</h1>
 <p>In December 2026 a claim that JEPA had been "completely solved" spread on X. It came without a paper, code or a demo, so there is nothing to test yet. But the same first author has a recent paper with public code: <a href="https://arxiv.org/abs/2611.21596">SADL</a>, a loss that prevents representation collapse in joint-embedding predictive architectures (<a href="https://github.com/zju3dv/SADL">code</a>). I tested that instead, on two A100s.</p>
-<p>Short version: on the authors' TwoRoom task, SADL does what the paper says. With natural images behind the same scene, one epoch of training isn't enough: the encoder doesn't represent the agent, although the collapse metric looks healthy. After five epochs, the authors' full method, INTACT, trained with one background per clip, reaches 97–99% of goals on backgrounds it has never seen, with or without SADL. SADL matters when the background changes in every frame: 82–100% with it, 19–64% without. LeWM, which has no actor, learned in only 1 of 12 five-epoch runs. With one background per clip, its encoder output is <a href="#shortcut">at least 99.9% background</a>.</p>
+<p>Short version: on the authors' TwoRoom task, SADL does what the paper says. With natural images behind the same scene, one epoch of training isn't enough: the encoder doesn't represent the agent, although the collapse metric looks healthy. After five epochs, the authors' full method, INTACT, trained with one background per clip, reaches 97–99% of goals on backgrounds it has never seen, with or without SADL. SADL matters when the background changes in every frame: 82–100% with it, 19–64% without. LeWM, which has no actor, learned in only 1 of 12 five-epoch runs. <a href="#fadein">Fading the backgrounds in</a> over the first fifth of training made all three LeWM runs learn (80–83%). A longer warmup didn't help. With one background per clip, its encoder output is <a href="#shortcut">at least 99.9% background</a>.</p>
 <p><strong>Correction, 15 December 2026:</strong> the first version of this post said that a natural background undoes SADL's benefit, and that INTACT trained on natural backgrounds does no better than random actions. Both came from one-epoch runs. <a href="#longer">Longer training</a> overturned the INTACT result. <a href="#lewm">For LeWM</a> it mostly didn't (added 16 December). Later on 15 December I added more seeds and runs without SADL. They replace single-seed results, including a 100% that came from one seed.</p>
 
 <h2>What SADL fixes</h2>
@@ -167,9 +167,28 @@ img { max-width:100%; height:auto; }
 <li><strong>This failure isn't collapse.</strong> The six LeWM per-clip runs have f<sub>H</sub> between 0.74 and 0.997, far above the 5% line. Preventing collapse makes the encoder output vary. It doesn't decide what the variation is about.</li>
 </ul>
 
+<h2 id="fadein">Longer training, a longer warmup, or fading the backgrounds in</h2>
+<p>The per-frame LeWM runs that fail sit on a loss plateau. I tried three ways to get them off it, all with SADL and a new image in every frame, evaluated as above. For the first two I reran the two seeds that failed at five epochs.</p>
+<table>
+<thead><tr><th>change</th><th>epochs</th><th>runs that learned</th><th>same image behind current and goal frame</th><th>different images</th><th>white</th><th>position probe R²</th></tr></thead>
+<tbody>
+<tr><td>none (table above)</td><td>5</td><td>1 of 3</td><td>31, 86, 31%</td><td>23, 86, 30%</td><td>34, 87, 37%</td><td>−0.02, 0.97, −0.03</td></tr>
+<tr><td>4× longer training</td><td>20</td><td>1 of 2</td><td>77, 34%</td><td>78, 29%</td><td>78, 31%</td><td>0.99, −0.05</td></tr>
+<tr><td>4× longer learning-rate warmup (373 instead of 93 steps)</td><td>5</td><td>0 of 2</td><td>31, 35%</td><td>34, 32%</td><td>41, 27%</td><td>−0.03, −0.01</td></tr>
+<tr><td>backgrounds faded in from white over the first 1,866 steps (20% of training)</td><td>5</td><td><strong>3 of 3</strong></td><td><strong>80, 83, 83%</strong></td><td><strong>81, 83, 83%</strong></td><td><strong>82, 83, 83%</strong></td><td>0.97, 0.98, 0.996</td></tr>
+</tbody>
+</table>
+<p class="meta">One value per seed, 100 episodes each, on images not used in training. The fade-in blends each training image linearly from the original white background to the natural image. Evaluation always uses full-strength images.</p>
+<ul>
+<li><strong>Fading the backgrounds in worked in all three seeds.</strong> The runs left the plateau after 350–450 steps, when the images were only about a fifth of the way in, and kept representing the agent once the backgrounds reached full strength. This is a curriculum: training starts where the agent is the only thing that changes.</li>
+<li><strong>A longer warmup didn't help,</strong> so the plateau doesn't come from a learning rate that is too high early on.</li>
+<li><strong>Training four times as long helped one of two seeds.</strong> The other stayed on the plateau for all 37,328 steps.</li>
+<li>The fade-in runs reach 80–83%, a little below the 86–87% of the one run that learned without it. I didn't tune the length of the fade-in.</li>
+</ul>
+
 <h2>Limits</h2>
 <ul>
-<li>One simple task. Three seeds per setting, and with a new image in every frame the seeds differ a lot. LeWM might learn more often with more than five epochs; I haven't tested that yet. I didn't train the four-task setup or test the image-classification results.</li>
+<li>One simple task. Three seeds per setting, and with a new image in every frame the seeds differ a lot. Twenty epochs helped one of two LeWM runs, and fading the backgrounds in was tested with three seeds and one fade-in length (<a href="#fadein">see above</a>). I didn't train the four-task setup or test the image-classification results.</li>
 <li>The background is fixed within a clip and changes between clips. This is a deliberately hard case, and a moving camera or real scenes may behave differently.</li>
 <li>The probe is linear and uses the CLS token, which is the output the projector receives. Other tokens might hold more.</li>
 </ul>

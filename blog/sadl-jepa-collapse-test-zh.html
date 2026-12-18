@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SADL 修好了一个任务上的 JEPA 坍缩；换成自然背景，编码器可能只学会了背景 | Qiming Bao</title>
-<meta name="description" content="独立检验 SADL（防止 JEPA 表征坍缩的损失函数）：在 TwoRoom 任务上有效。换成自然图片背景后，完整方法 INTACT 要训练 5 个 epoch 才学会，而只做隐空间预测的 LeWM 大多只学会了背景。">
+<meta name="description" content="独立检验 SADL（防止 JEPA 表征坍缩的损失函数）：在 TwoRoom 任务上有效。换成自然图片背景后，完整方法 INTACT 要训练 5 个 epoch 才学会，而只做隐空间预测的 LeWM 大多只学会了背景，除非让背景逐渐出现。">
 <link rel="canonical" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test-zh.html">
 <link rel="alternate" hreflang="en" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test.html">
 <link rel="alternate" hreflang="zh-CN" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test-zh.html">
@@ -29,10 +29,10 @@ img { max-width:100%; height:auto; }
 </head>
 <body>
 <main>
-<p class="meta"><a href="../index.html">包启明 Qiming Bao</a> · 博客 · 2026 年 12 月 15 日，12 月 16 日更新 · <a href="sadl-jepa-collapse-test.html">English</a> / 中文</p>
+<p class="meta"><a href="../index.html">包启明 Qiming Bao</a> · 博客 · 2026 年 12 月 15 日，12 月 18 日更新 · <a href="sadl-jepa-collapse-test.html">English</a> / 中文</p>
 <h1>SADL 修好了一个任务上的 JEPA 坍缩；换成自然背景，编码器可能只学会了背景</h1>
 <p>2026 年 12 月，"JEPA 已被彻底解决"的说法在 X 上广泛传播，但没有论文、代码或演示，目前无从检验。不过同一位第一作者最近有一篇公开了代码的论文：<a href="https://arxiv.org/abs/2611.21596">SADL</a>，一种防止联合嵌入预测架构（JEPA）表征坍缩的损失函数（<a href="https://github.com/zju3dv/SADL">代码</a>）。于是我用两张 A100 检验了这一篇。</p>
-<p>结论先说：在作者的 TwoRoom 任务上，SADL 确实做到了论文所说的。在同一个场景背后放上自然图片后，训练 1 个 epoch 不够：坍缩指标看起来健康，但编码器并没有表示出智能体的位置。训练 5 个 epoch 后，作者的完整方法 INTACT 在没见过的背景上能到达 97–99% 的目标（每段视频一张背景），有没有 SADL 都一样。SADL 真正起作用的，是每一帧都换背景的时候：有它是 82–100%，没有它是 19–64%。没有动作网络的 LeWM，训练 5 个 epoch 的 12 次里只有 1 次学会；每段视频一张背景时，它的编码器输出<a href="#shortcut">至少 99.9% 都是背景</a>。</p>
+<p>结论先说：在作者的 TwoRoom 任务上，SADL 确实做到了论文所说的。在同一个场景背后放上自然图片后，训练 1 个 epoch 不够：坍缩指标看起来健康，但编码器并没有表示出智能体的位置。训练 5 个 epoch 后，作者的完整方法 INTACT 在没见过的背景上能到达 97–99% 的目标（每段视频一张背景），有没有 SADL 都一样。SADL 真正起作用的，是每一帧都换背景的时候：有它是 82–100%，没有它是 19–64%。没有动作网络的 LeWM，训练 5 个 epoch 的 12 次里只有 1 次学会；每段视频一张背景时，它的编码器输出<a href="#shortcut">至少 99.9% 都是背景</a>。在训练的前五分之一里<a href="#fadein">让背景逐渐出现</a>后，LeWM 三次全部学会（80–83%）；拉长预热则没有用。</p>
 <p><strong>更正（2026 年 12 月 15 日）：</strong>本文最初的版本说，自然背景会让 SADL 的好处消失，而且用自然背景训练的 INTACT 并不比随机动作好。这两个结论都只来自 1 个 epoch 的训练。<a href="#longer">训练更久</a>之后，关于 INTACT 的结论被推翻了；<a href="#lewm">LeWM</a> 则大多仍然学不会（12 月 16 日补充）。12 月 15 日稍后，我补充了更多种子和不加 SADL 的训练，替换了原来只有 1 个种子的结果，包括其中的 100%。</p>
 
 <h2>SADL 解决的是什么</h2>
@@ -167,9 +167,28 @@ img { max-width:100%; height:auto; }
 <li><strong>这种失败不是坍缩。</strong>LeWM 每段一张图的 6 次训练，f<sub>H</sub> 在 0.74 到 0.997 之间，远高于 5% 的坍缩线。防止坍缩只能让编码器的输出有变化，并不能决定这些变化是关于什么的。</li>
 </ul>
 
+<h2 id="fadein">训练更久、拉长预热，还是让背景逐渐出现</h2>
+<p>每一帧换背景时，学不会的 LeWM 都卡在损失的平台期。我试了三种办法让它离开平台期，都加 SADL、每一帧换一张图，评测方式和上文一样。前两种只重跑了 5 个 epoch 时失败的那两个种子。</p>
+<table>
+<thead><tr><th>改动</th><th>epoch</th><th>学会的次数</th><th>当前帧和目标帧背景相同</th><th>背景不同</th><th>白色背景</th><th>位置探针 R²</th></tr></thead>
+<tbody>
+<tr><td>不改（即上表）</td><td>5</td><td>3 次中 1 次</td><td>31、86、31%</td><td>23、86、30%</td><td>34、87、37%</td><td>−0.02、0.97、−0.03</td></tr>
+<tr><td>训练时间延长到 4 倍</td><td>20</td><td>2 次中 1 次</td><td>77、34%</td><td>78、29%</td><td>78、31%</td><td>0.99、−0.05</td></tr>
+<tr><td>学习率预热延长到 4 倍（373 步，原来 93 步）</td><td>5</td><td>2 次中 0 次</td><td>31、35%</td><td>34、32%</td><td>41、27%</td><td>−0.03、−0.01</td></tr>
+<tr><td>前 1,866 步（训练的 20%）里，背景从白色逐渐变成自然图片</td><td>5</td><td><strong>3 次中 3 次</strong></td><td><strong>80、83、83%</strong></td><td><strong>81、83、83%</strong></td><td><strong>82、83、83%</strong></td><td>0.97、0.98、0.996</td></tr>
+</tbody>
+</table>
+<p class="meta">每个种子一个数，每个 100 回合，用的都是训练时没见过的图片。逐渐出现的做法是：把每张训练图从原来的白色背景线性混合到自然图片。评测时始终用完整的图片。</p>
+<ul>
+<li><strong>让背景逐渐出现，三个种子全部学会。</strong>它们在 350–450 步就离开了平台期，那时图片只混进了大约五分之一；背景变到完整强度后，编码器仍然保留了智能体的位置。这相当于课程学习：训练从“只有智能体在变”的简单情况开始。</li>
+<li><strong>拉长预热没有用</strong>，说明平台期不是因为早期学习率太大。</li>
+<li><strong>训练 4 倍时间，两个种子里有一个学会了。</strong>另一个在全部 37,328 步里一直停在平台期。</li>
+<li>逐渐出现的三次训练到达 80–83%，比不用它而碰巧学会的那一次（86–87%）略低。逐渐出现的时长我没有调。</li>
+</ul>
+
 <h2>局限</h2>
 <ul>
-<li>只测了一个简单任务，每种情况 3 个种子，而且每一帧都换背景时，种子之间差别很大。LeWM 训练超过 5 个 epoch 后会不会更容易学会，我还没有测。没有训练四任务联合模型，也没有测图像分类部分。</li>
+<li>只测了一个简单任务，每种情况 3 个种子，而且每一帧都换背景时，种子之间差别很大。训练 20 个 epoch 时，LeWM 两次中学会一次；背景逐渐出现只测了三个种子和一种时长（<a href="#fadein">见上文</a>）。没有训练四任务联合模型，也没有测图像分类部分。</li>
 <li>背景在每段视频内固定、在视频之间变化，这是特意设计的困难情形。相机移动或真实场景中的表现可能不同。</li>
 <li>探针是线性的，用的是 CLS token，也就是投影器接收到的输出。其他 token 里可能有更多信息。</li>
 </ul>
