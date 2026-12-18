@@ -3,14 +3,14 @@
 <link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
 <link href='https://fonts.googleapis.com/css?family=Open+Sans:300' rel='stylesheet' type='text/css'>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-<title>Qiming Bao</title>
+<title>Qiming Bao | CV</title>
 <link rel="icon" type="image/jpeg" href="./qiming.jpg">
 <style type="text/css">
     body { margin-top: 0px; }
     #containter{
       font-size: 11pt;
       font-family: Calibri, Candara, Segoe, "Segoe UI", Optima, Arial, sans-serif;
-      line-height:12pt;
+      line-height:14pt;
       margin-left:auto;
       margin-right:auto;
     }
@@ -24,7 +24,7 @@
     a:link, a:visited{
       color: #666;
       text-decoration: underline;
-      word-break: break-all;
+      overflow-wrap: anywhere;
     }
     p{ margin:0; margin-left:1em; }
     .p_more_indent{ margin:0; margin-left:2em; }
@@ -50,7 +50,7 @@
     }
     ul{ margin-top:1pt; margin-bottom:6pt; }
     li{ margin-top:0.2em; }
-    li strong { color:#878787; }
+    li strong { color:#444; }
     .location{ float:right; font-size: 10pt; color: #000; }
     .date {
       font-family: 'Open Sans', sans-serif;
@@ -110,7 +110,7 @@ Email: <a href="mailto:bqmbill714@gmail.com">bqmbill714@gmail.com</a><br>
 <h1>QIMING BAO</h1>
 </div>
 
-<div class="research-line">Research: LLM Post-Training &middot; Alignment &middot; Logical Reasoning &middot; Agentic RL</div>
+<div class="research-line">Research: LLM Reasoning &middot; Post-Training &middot; Document AI &middot; Inference Systems</div>
 <div class="clear"></div>
 </div>
 
@@ -119,7 +119,20 @@ Email: <a href="mailto:bqmbill714@gmail.com">bqmbill714@gmail.com</a><br>
 <div class="section">
 <h2>Summary</h2>
 <div class="section_sub">
-<p>AI Researcher/Engineer focused on LLM post-training, alignment, logical reasoning, and agentic RL. Ph.D. graduate from the University of Auckland with hands-on experience in SFT/DPO/RLHF-style alignment, reward-model design, NLI-as-reward, multimodal/document AI, and production-oriented evaluation loops. Recent work includes Hybrid-DPO for balancing logical grounding and fluency, Conflict-Aware Fusion for mitigating Logic Inertia, and applied Agent/FinTech/remote-sensing systems.</p>
+<p>AI researcher and engineer working on reasoning in language models, preference-based post-training, and document AI, with upstream contributions to the systems that train and serve these models. PhD in Computer Science, University of Auckland (2025). First- or co-first-author papers at ICLR 2027, ACM MM 2026, ML4H 2026, AAAI 2025 and Findings of ACL 2024. Merged code in PyTorch, Hugging Face Transformers, vLLM, Microsoft MSCCL++, ONNX Runtime GenAI and Agent Framework.</p>
+</div>
+</div>
+
+<div class="section">
+<h2>Selected Results</h2>
+<div class="section_sub">
+<ul class="tight">
+  <li><strong>ICLR 2027</strong>: first-author main-conference paper, RLearner-LLM.</li>
+  <li><strong>1st place</strong>, MER2026 Challenge Track 2 (fine-grained emotion recognition), ACM Multimedia 2026.</li>
+  <li><strong>1st place</strong> in both NTCIR-19 SciClaimEval subtasks, and the <strong>Best Oral Presentation Award</strong>, 2026.</li>
+  <li><strong>#1 on the ReClor</strong> logical reasoning leaderboard, the first team above 90% on the hidden test set.</li>
+  <li>Microsoft's LayoutLMv3 README links to my open-source pre-training and long-page fine-tuning code (<a href="https://github.com/microsoft/unilm/pull/1763">unilm#1763</a>).</li>
+</ul>
 </div>
 </div>
 
@@ -127,48 +140,51 @@ Email: <a href="mailto:bqmbill714@gmail.com">bqmbill714@gmail.com</a><br>
 <h2>Core Skills</h2>
 <div class="section_sub">
 <ul class="tight">
-  <li><strong>Post-Training / Alignment</strong>: SFT, DPO, Hybrid-DPO, RLHF/PPO, GRPO, Reward Model design, NLI-as-reward, preference data synthesis.</li>
-  <li><strong>Reasoning / Data</strong>: logical reasoning, AMR, data augmentation, OOD generalisation, Chain-of-Thought, multi-turn decision trajectory synthesis.</li>
-  <li><strong>Training Engineering</strong>: PyTorch, PEFT/LoRA, Flash-Attention 2, vLLM, Megatron, int4 quantisation, single-GPU 7B-class training workflows.</li>
-  <li><strong>Agentic / Simulation</strong>: LLM Agents, Tool Use, RL simulation environments, PPO reward alignment, financial AI Agents, multi-step execution traces.</li>
-  <li><strong>Multimodal / Document AI</strong>: Qwen3.5-9B, Gemma 4, InternVL2, LayoutLMv3, ERNIE-LayoutX, OCR, long-sequence extension to 4096.</li>
+  <li><strong>Post-training</strong>: SFT, DPO, SimPO, PPO, GRPO, reward design, NLI-based rewards, preference data synthesis.</li>
+  <li><strong>Reasoning and evaluation</strong>: logical reasoning, abstract meaning representation (AMR), data augmentation, out-of-distribution tests, benchmark design.</li>
+  <li><strong>Training and inference systems</strong>: PyTorch, PEFT/LoRA, DeepSpeed, FlashAttention 2, vLLM, ONNX Runtime, MSCCL++, CUDA, FP8/INT8/INT4 quantisation, GPU profiling.</li>
+  <li><strong>Agents and simulation</strong>: LLM agents, tool use, RL environments, multi-step execution traces.</li>
+  <li><strong>Multimodal and document AI</strong>: vision-language models, layout-aware models, OCR, long multi-page documents.</li>
 </ul>
 </div>
 </div>
 
 <div class="section">
-<h2>Work &amp; Project Experience</h2>
-
-<!-- PhD -->
+<h2>Work and Research Experience</h2>
 <div class="section_sub">
-<span class="activity_header"><strong>Large Language Model Post-Training, Alignment and Logical Reasoning (Ph.D.)</strong></span>
-<span class="location">Strong AI Lab / NAO Institute, UoA, Auckland</span><br />
-<span class="activity_header activity_header_sub">Research Project Leader / Developer</span>
-<span class="date">02/20 &ndash; 09/25</span>
-<ul class="tight">
-  <li><strong>RLearner-LLM / Hybrid-DPO</strong>: designed an automated preference pipeline combining DeBERTa-v3 NLI signals and Verifier LLM rewards to reduce verbosity bias in standard preference signals; validated across LLaMA-2-13B, Qwen3-8B and Gemma 4 families, with up to 6&times; NLI-alignment improvement and 95% pairwise win rate for the Qwen3-8B version.</li>
-  <li><strong>Conflict-Aware Fusion / Logic Inertia</strong>: defined and quantified Logic Inertia, a failure mode where LLM reasoning collapses under conflicting rules; proposed a dual-process cognitive architecture separating premise verification from logical derivation, reaching 100% accuracy on contradiction-injection and base-task stress tests.</li>
-  <li><strong>AMR-LDA</strong>: proposed AMR-based logic-equivalent data augmentation with GPT-4 prompt augmentation; achieved #1 on the ReClor leaderboard and became the first team above 90% on the hidden test set. <a href="https://aclanthology.org/2024.findings-acl.353/">paper</a>, <a href="https://github.com/Strong-AI-Lab/Logical-Equivalence-driven-AMR-Data-Augmentation-for-Representation-Learning">source code</a>, <a href="https://huggingface.co/qbao775/AMR-LE-DeBERTa-V2-XXLarge-Contraposition">model weights</a>.</li>
-  <li><strong>OOD logical reasoning evaluation</strong>: designed four structural perturbation stress tests including rule deletion, contradiction injection, logic-preserving rewriting and multi-rule equivalence; revealed significant robustness gaps in generative and discriminative LLMs, with related IJCAI 2024 work cited 100+ times.</li>
-  <li><strong>Iterative Enhancement / Educational LLM</strong>: developed a closed-loop explanation generation and evaluation framework for learnersourced multiple-choice questions, accepted by AAAI 2025 and AGI@ICLR 2024. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/35164">paper</a>, <a href="https://github.com/Strong-AI-Lab/Explanation-Generation">source code</a>.</li>
-  <li>OpenAI Evals contributions: <a href="https://github.com/openai/evals/pull/648">openai/evals#648</a>, <a href="https://github.com/openai/evals/pull/651">openai/evals#651</a>.</li>
-</ul>
-</div>
-
-<!-- Xtracta -->
-<div class="section_sub">
-<span class="activity_header"><strong>Xtracta &mdash; Multimodal LLM/VLM Training, Evaluation and Document AI</strong></span>
-<span class="location">Xtracta, Auckland, New Zealand</span><br />
+<span class="activity_header"><strong>Xtracta</strong></span>
+<span class="location">Auckland, New Zealand</span><br />
 <span class="activity_header activity_header_sub">Artificial Intelligence Researcher / Engineer</span>
 <span class="date">07/22 &ndash; Now</span>
 <ul class="tight">
-  <li><strong>Multimodal model training and evaluation</strong>: continually trained and evaluated open vision-language models with PEFT/LoRA for document and privacy-related benchmarks including Custodian Labs medical PII redaction.</li>
-  <li>Integrated Flash-Attention 2 to reduce FP16 peak memory by up to 50%; used int4 quantisation to run complete training workflows on a single GPU with limited memory.</li>
-  <li><strong>Long-sequence extension</strong>: extended LayoutLMv3 / ERNIE-LayoutX maximum sequence length from 512 to 4096 via sliding-window attention and Longformer-style global attention masks, improving F1 on XFUND, FUNSD and internal token-classification / relation-extraction datasets without obvious GPU-memory growth.</li>
-  <li><strong>LayoutLMv3 pre-training and long documents</strong>: independent open-source implementation of the MLM, MIM and WPA objectives, whose code Microsoft did not release, with fine-tuning on pages of up to 4,096 tokens (2.6 GB of GPU memory for training at 2,048). Microsoft's LayoutLMv3 README links to it (<a href="https://github.com/14H034160212/layoutlmv3-pretraining">code</a>, <a href="https://github.com/microsoft/unilm/pull/1763">unilm#1763</a>).</li>
-  <li>Applied affine-transform augmentation to improve line-alignment robustness for document extraction; successfully supported Callaghan Innovation RDTI applications for 2022/2023.</li>
-  <li>Developed a synthetic bounding box generation approach for automatic line extraction, enabling a 200M-parameter encoder model to extract columns with missing values in the first row of bank statements.</li>
-  <li>Developed an agent-based pipeline to automatically review ground-truth data quality, identifying labeling issues in approximately 10% of 12,000 bank statement documents.</li>
+  <li>Train and evaluate vision-language and layout-aware models for multi-page business documents.</li>
+  <li>Extended the maximum input length of layout-aware models from 512 to 4,096 tokens with sliding-window and global attention, improving F1 on public form-understanding datasets (XFUND, FUNSD).</li>
+  <li>Cut peak training memory by up to 50% with FlashAttention 2, and used INT4 quantisation to run full training on one GPU.</li>
+  <li>Built synthetic bounding-box generation for automatic line extraction, so the model can recover columns whose first row is empty.</li>
+  <li>Built an agent that reviews ground-truth labels; it found labelling issues in about 10% of 12,000 bank statements.</li>
+  <li>Supported successful Callaghan Innovation R&amp;D Tax Incentive applications for 2022 and 2023.</li>
+</ul>
+</div>
+
+<div class="section_sub">
+<span class="activity_header"><strong>AI Circle</strong></span>
+<span class="location"></span><br />
+<span class="activity_header activity_header_sub">Research Fellow</span>
+<span class="date">Now</span>
+</div>
+
+<div class="section_sub">
+<span class="activity_header"><strong>PhD Research: Language Models and Logical Reasoning</strong></span>
+<span class="location">University of Auckland</span><br />
+<span class="activity_header activity_header_sub">Research Project Leader, Strong AI Lab / NAOInstitute</span>
+<span class="date">02/20 &ndash; 09/25</span>
+<ul class="tight">
+  <li><strong>RLearner-LLM (ICLR 2027)</strong>: DPO with entailment scores as label-free preferences for educational explanations, plus an answer-masking test that checks whether a gain is more than restating the answer. On LLaMA-2-13B and Gemma-4-E4B the gain passes the test in all 10 model&ndash;course cells, with shorter outputs; Qwen3-8B shows no reliable change. <a href="https://arxiv.org/abs/2605.04539">paper</a>, <a href="https://github.com/14H034160212/Explanation-Generation">code</a>.</li>
+  <li><strong>AMR-LDA (Findings of ACL 2024)</strong>: logic-driven data augmentation based on AMR; #1 on ReClor, first above 90% on the hidden test set. <a href="https://aclanthology.org/2024.findings-acl.353/">paper</a>, <a href="https://github.com/Strong-AI-Lab/Logical-Equivalence-driven-AMR-Data-Augmentation-for-Representation-Learning">code</a>, <a href="https://huggingface.co/qbao775/AMR-LE-DeBERTa-V2-XXLarge-Contraposition">weights</a>.</li>
+  <li><strong>Conflict-Aware Fusion (preprint)</strong>: four stress tests showing that language models keep deducing from contradictory premises (Logic Inertia), and a training pipeline that checks premises before deducing. <a href="https://arxiv.org/abs/2512.06393">paper</a>.</li>
+  <li><strong>Robustness of LLM reasoning (IJCAI 2024, ICONIP 2024)</strong>: showed that LLM accuracy drops sharply under small changes to reasoning tasks. The IJCAI 2024 work has over 100 citations.</li>
+  <li><strong>Iterative enhancement (AAAI 2025)</strong>: a loop that generates and evaluates explanations for student-written multiple-choice questions. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/35164">paper</a>, <a href="https://github.com/Strong-AI-Lab/Explanation-Generation">code</a>.</li>
+  <li><strong>Datasets</strong>: PARARULE-Plus and AbductionRules, used in OpenAI Evals (<a href="https://github.com/openai/evals/pull/648">#648</a>, <a href="https://github.com/openai/evals/pull/651">#651</a>).</li>
 </ul>
 </div>
 
@@ -186,7 +202,6 @@ Email: <a href="mailto:bqmbill714@gmail.com">bqmbill714@gmail.com</a><br>
   </ul>
 </div>
 -->
-    
 <!-- Kerrio.ai 
 <div class="section_sub">
 <span class="activity_header"><strong>Kerrio.ai &mdash; Motivational Interviewing Dialogue Training MVP</strong></span>
@@ -199,7 +214,6 @@ Email: <a href="mailto:bqmbill714@gmail.com">bqmbill714@gmail.com</a><br>
 </ul>
 </div>
 -->
-    
 <!-- Applied AI 
 <div class="section_sub">
 <span class="activity_header"><strong>Quantitative Trading, RL and Financial AI Agents (Selected Projects)</strong></span>
@@ -213,20 +227,42 @@ Email: <a href="mailto:bqmbill714@gmail.com">bqmbill714@gmail.com</a><br>
 </ul>
 </div>
 -->
-    
-<!-- Earlier -->
 <div class="section_sub">
-<span class="activity_header"><strong>NLP R&amp;D Internships &amp; Medical NLP</strong></span>
-<span class="location">AIIT, Peking University / Precision Driven Health</span><br />
-<span class="activity_header activity_header_sub">R&amp;D Engineer / Research Project Leader</span>
-<span class="date">2018 &ndash; 2020</span>
+<span class="activity_header"><strong>AIIT, Peking University</strong></span>
+<span class="location"></span><br />
+<span class="activity_header activity_header_sub">R&amp;D Engineer</span>
+<span class="date">11/19 &ndash; 02/20</span>
 <ul class="tight">
-  <li>Developed a meeting-robot NLP pipeline for abstract extraction, text segmentation, topic prediction and multi-turn QA, with reusable APIs for meeting-record processing.</li>
-  <li>Proposed HBAM for medical text similarity, published at ACSW 2020 with 90+ citations; built a medical PII detection and redaction pipeline and privacy-preserving LLM toolkit that supported the establishment of <a href="https://www.custodianlabs.io/" target="_blank" rel="noopener noreferrer"><strong>Custodian Labs</strong></a> and AUT Venture investment of NZD 60,000. <a href="https://custodianlabs.pages.dev/">Demo</a>.</li>
+  <li>Built abstract extraction, text segmentation, topic prediction and multi-turn question answering for a meeting robot, served as an API.</li>
 </ul>
 </div>
 
-</div><!-- Work & Project Experience -->
+<div class="section_sub">
+<span class="activity_header"><strong>HHH, a Medical Chatbot, and Medical NLP</strong></span>
+<span class="location">Precision Driven Health / Orion Health, Auckland</span><br />
+<span class="activity_header activity_header_sub">Project Lead</span>
+<span class="date">11/18 &ndash; 04/19</span>
+<ul class="tight">
+  <li>Proposed HBAM for medical text similarity (ACSW 2020, 90+ citations).</li>
+  <li>Later work on redacting personal information from medical text led to <a href="https://www.custodianlabs.io/">Custodian Labs</a> and NZD 60,000 of AUT Ventures investment. <a href="https://custodianlabs.pages.dev/">Demo</a>.</li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<h2>Open Source</h2>
+<div class="section_sub">
+<ul class="tight">
+  <li><strong>PyTorch</strong>: <a href="https://github.com/pytorch/pytorch/pull/203941">#203941</a> boolean <code>a + b</code> exports to ONNX as Or (merged as 0a6c4df).</li>
+  <li><strong>Hugging Face Transformers</strong>: <a href="https://github.com/huggingface/transformers/pull/50688">#50688</a> LayoutLMv3 on SDPA and flex attention, taking 2,048-token training from out of memory to 7 GiB; <a href="https://github.com/huggingface/transformers/pull/50455">#50455</a>; <a href="https://github.com/huggingface/transformers/pull/51995">#51995</a>.</li>
+  <li><strong>vLLM</strong>: <a href="https://github.com/vllm-project/vllm/pull/70015">#70015</a> import failure on Python 3.11; <a href="https://github.com/vllm-project/humming/pull/225">humming#225</a> kernel tuning for A100.</li>
+  <li><strong>Microsoft MSCCL++</strong>: <a href="https://github.com/microsoft/mscclpp/pull/991">#991</a> NCCL interface falls back on unsupported data types and operations instead of aborting. In review: <a href="https://github.com/microsoft/mscclpp/pull/993">#993</a> allreduce 1.2 to 2.4&times; as fast as NCCL, and <a href="https://github.com/microsoft/mscclpp/pull/990">#990</a> small allgathers up to 5&times; faster, both measured on two A100s.</li>
+  <li><strong>Microsoft ONNX Runtime GenAI, Agent Framework, Semantic Kernel, PyRIT and Azure SDK</strong>: <a href="https://github.com/microsoft/onnxruntime-genai/pull/2884">genai#2884</a>, <a href="https://github.com/microsoft/agent-framework/pull/10383">agent-framework#10383</a>, <a href="https://github.com/microsoft/semantic-kernel/pull/14738">semantic-kernel#14738</a>, <a href="https://github.com/microsoft/PyRIT/pull/5117">PyRIT#5117</a>, <a href="https://github.com/Azure/azure-sdk-for-python/pull/49880">azure-sdk#49880</a> and others.</li>
+  <li><strong>LayoutLMv3 pre-training</strong>: an independent implementation of the MLM, MIM and WPA objectives, whose code was never released, with fine-tuning on pages of up to 4,096 tokens. <a href="https://github.com/14H034160212/layoutlmv3-pretraining">code</a>.</li>
+  <li><strong>Benchmarks and teaching</strong>: a Terminal-Bench Science 2.0 task (<a href="https://github.com/harbor-framework/terminal-bench-science/pull/2141">#2141</a>); the Mini AI Scientist chapter of the ModelScope Cookbook (<a href="https://github.com/modelscope/ms-cookbook/pull/12">#12</a>).</li>
+</ul>
+</div>
+</div>
 
 <!-- Education -->
 <div class="section">
@@ -237,6 +273,7 @@ Email: <a href="mailto:bqmbill714@gmail.com">bqmbill714@gmail.com</a><br>
 <span class="date">02/20 &ndash; 09/25</span>
 <ul class="tight">
 <li><a href="https://www.daad.de/en/the-daad/postdocnet/fellows/fellows/#BaoQiming">DAAD AINeT Fellow 2025 on Natural Language Processing</a></li>
+<li>Thesis: <a href="https://researchspace.auckland.ac.nz/items/c137d667-49c5-4fa4-9da0-c2e74e3d426f">Developing and Assessing Language Models for Logical Reasoning over Natural Language</a></li>
 <li>Graduate Teaching Assistant / Research Assistant</li>
 </ul>
 </div>
@@ -259,62 +296,96 @@ Email: <a href="mailto:bqmbill714@gmail.com">bqmbill714@gmail.com</a><br>
 -->
 </div>
 
-<!-- Paper List (kept mostly as-is; you can remove later if you want) -->
 <div class="section">
-<h2>Paper List</h2>
-<li><u>Qiming Bao</u>, Juho Leinonen, Alex Yuxuan Peng, Wanjun Zhong, Tim Pistotti, Alice Huang, Paul Denny, Michael Witbrock, Jiamou Liu. <em>Exploring Iterative Enhancement for Improving Learnersourced Multiple-Choice Question Explanations with Large Language Models</em>, <b>Proceedings of the AAAI Conference on Artificial Intelligence (2025)</b>. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/35164">https://ojs.aaai.org/index.php/AAAI/article/view/35164</a></li>
-<li><u>Qiming Bao</u>, Alex Peng, Zhenyun Deng, Wanjun Zhong, Gaël Gendron, Neşet Tan, Nathan Young, Yang Chen, Yonghua Zhu, Michael Witbrock, Jiamou Liu. <em>Abstract Meaning Representation-Based Logic-Driven Data Augmentation for Logical Reasoning.</em>, <b>The Findings of ACL (2024)</b>. <a href="https://doi.org/10.18653/v1/2024.findings-acl.353">https://doi.org/10.18653/v1/2024.findings-acl.353</a></li>
-<!--<li><u>Qiming Bao</u>, Juho Leinonen, Alex Yuxuan Peng, Wanjun Zhong, Tim Pistotti, Alice Huang, Paul Denny, Michael Witbrock, Jiamou Liu. <em>Exploring Iterative Enhancement for Improving Learnersourced Multiple-Choice Question Explanations with Large Language Models</em>, <b>AGI@ICLR (2024)</b>. <a href="https://doi.org/10.48550/arXiv.2309.10444">https://doi.org/10.48550/arXiv.2309.10444</a></li>-->
-<li><u>Qiming Bao</u>, Gaël Gendron, Alex Peng, Neset Tan, Michael Witbrock, Jiamou Liu. <em>Assessing and Enhancing the Robustness of Large Language Models with Task Structure Variations for Logical Reasoning.</em>, <b>ICONIP (2024)</b>. <a href="https://doi.org/10.48550/arXiv.2310.09430">https://doi.org/10.48550/arXiv.2310.09430</a></li>
-<!--<li><u>Qiming Bao</u>, Gaël Gendron, Alex Peng, Neset Tan, Michael Witbrock, Jiamou Liu. <em>A Systematic Evaluation of Large Language Models on Out-of-Distribution Logical Reasoning Tasks.</em>, <b>LLM@IJCAI (2023)</b></li>-->
-<!--<li><u>Qiming Bao</u>, Alex Peng, Zhenyun Deng, Wanjun Zhong, Gaël Gendron, Neşet Tan, Nathan Young, Yang Chen, Yonghua Zhu, Michael Witbrock, Jiamou Liu. <em>Enhancing Logical Reasoning of Large Language Models through Logic-Driven Data Augmentation.</em>, <b>LLM@IJCAI (2023)</b></li>-->
-<!--<li><u>Qiming Bao</u>, Alex Peng, Zhenyun Deng, Wanjun Zhong, Neset Tan, Nathan Young, Yang Chen, Yonghua Zhu, Michael Witbrock, Jiamou Liu. <em>Contrastive Learning with Logic-driven Data Augmentation for Logical Reasoning over Text.</em>, <b>arXiv preprint arXiv:2305.12599 (2023)</b></li>-->
-<li><u>Qiming Bao</u>, Alex Peng, Tim Hartill, Neset Tan, Zhenyun Deng, Michael Witbrock, Jiamou Liu. <em>Multi-Step Deductive Reasoning Over Natural Language: An Empirical Study on Out-of-Distribution Generalisation</em>, <b>IJCLR-NeSy (2022)</b>. <a href="https://ceur-ws.org/Vol-3212/paper15.pdf">https://ceur-ws.org/Vol-3212/paper15.pdf</a></li>
-<li>Nathan Young, <u>Qiming Bao</u>, Joshua Ljudo Bensemann, Michael J. Witbrock. <em>AbductionRules: Training Transformers to Explain Unexpected Inputs</em>, <b>The Findings of ACL (2022)</b>. <a href="https://doi.org/10.18653/v1/2022.findings-acl.19">https://doi.org/10.18653/v1/2022.findings-acl.19</a></li>
-<li>Gaël Gendron, <u>Qiming Bao</u>, Michael Witbrock, Gillian Dobbie. <em>Large Language Models Are Not Strong Abstract Reasoners</em>, <b>IJCAI (2024)</b>. <a href="https://www.ijcai.org/proceedings/2024/693">https://www.ijcai.org/proceedings/2024/693</a></li>
-<li>Lin Ni, <u>Qiming Bao</u>, Xiaoxuan Li, Qianqian Qi, Paul Denny, Jim Warren, Michael Witbrock, Jiamou Liu. <em>DeepQR: Neural-based Quality Ratings for Learnersourced Multiple-Choice Questions</em>, <b>Proceedings of the AAAI Conference on Artificial Intelligence (2022)</b>. <a href="https://doi.org/10.1609/aaai.v36i11.21562">https://doi.org/10.1609/aaai.v36i11.21562</a></li>
-<li>Qianqian Qi, <u>Qiming Bao</u>*, Alex Yuxuan Peng, Jiamou Liu, Michael Witbrock. <em>A Dynamic Prompt-tuning Method for Data Augmentation with Associated Knowledge</em>, <b>ICLR TinyPapers (2023)</b>. <a href="https://openreview.net/pdf?id=hli7A0ioiS_">https://openreview.net/pdf?id=hli7A0ioiS_</a></li>
-<!--<li>Gaël Gendron, <u>Qiming Bao</u>, Michael Witbrock, Gillian Dobbie. <em>Large Language Models Are Not Strong Abstract Reasoners Yet</em>, <b>AGI@ICLR (2024)</b></li>-->
-<li><u>Qiming Bao</u>, Lin Ni, Jiamou Liu. <em>HHH: An Online Medical Chatbot System based on Knowledge Graph and Hierarchical Bi-Directional Attention</em>, <b>ACSW (2020)</b>. <a href="https://doi.org/10.1145/3373017.3373049">https://doi.org/10.1145/3373017.3373049</a></li>
-<!--<li>Joshua Bensemann, <u>Qiming Bao</u>, Gaël Gendron, Tim Hartill, Michael Witbrock. <em>Relating Blindsight and AI: A Review</em>, <b>Journal of Artificial Intelligence and Consciousness (2021)</b></li>-->
-<!--<li><u>Qiming Bao</u>, Michael Witbrock, Jiamou Liu. <em>From Symbolic Logic Reasoning to Soft Reasoning: A Neural-Symbolic Paradigm</em>, <b>NZAIR (2021) Workshop Poster</b></li>-->
-<li>Zhongsheng Wang, Jiamou Liu, <u>Qiming Bao</u>, Hongfei Rong, Jingfeng Zhang. <em>ChatLogic: Integrating Logic Programming with Large Language Models for Multi-step Reasoning</em>, <b>NucLeaR@AAAI (2024)</b>. <a href="https://doi.org/10.48550/arXiv.2407.10162">https://doi.org/10.48550/arXiv.2407.10162</a></li>
-<li>Neset TAN, Trung Nguyen, Josh Bensemann, Alex Peng, <u>Qiming Bao</u>, Yang Chen, Mark Gahegan, Michael Witbrock. <em>Multi2Claim: Generating Scientific Claims from Multi-Choice Questions for Scientific Fact-Checking</em>, <b>EACL (2023)</b>. <a href="https://doi.org/10.18653/v1/2023.eacl-main.194">https://doi.org/10.18653/v1/2023.eacl-main.194</a></li>
-<li>Neset TAN, Alex Peng, Joshua Bensemann, <u>Qiming Bao</u>, Tim Hartill, Mark Gahegan, Michael Witbrock. <em>Input-length-shortening and text generation via attention values</em>, <b>AAAI-EMC^2 (2023)</b>. <a href="https://doi.org/10.48550/arXiv.2303.07585">https://doi.org/10.48550/arXiv.2303.07585</a></li>
+<h2>Publications</h2>
+<div class="section_sub">
+<p>Newest first. Full list: <a href="https://14h034160212.github.io/publication.html">publications page</a> and <a href="https://scholar.google.com/citations?user=t-PqsgcAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+<ul class="tight">
+<li><u>Qiming Bao</u>, Juho Leinonen, Paul Denny, Jiamou Liu, Michael J. Witbrock. <em>RLearner-LLM: Entailment-Based Direct Preference Optimization for Educational Explanation Generation</em>, <b>ICLR 2027</b>. <a href="https://arxiv.org/abs/2605.04539">Paper</a>, <a href="https://github.com/14H034160212/Explanation-Generation">Code</a></li>
+<li><u>Qiming Bao</u>*, Chenyuan Zhang*, Libo Qin, Min Zhang (*equal contribution). <em>MultiMER: Vocabulary-Aligned Multi-Model Ensemble for Fine-grained Emotion Recognition</em>, <b>ACM MM 2026</b>. 1st place, MER2026 Track 2. <a href="https://dl.acm.org/doi/abs/10.1145/3767308.3838611">Paper</a>, <a href="https://github.com/14H034160212/MultiMER">Code</a>, <a href="https://14h034160212.github.io/acmmm_multimer.pdf">Certificate</a></li>
+<li><u>Qiming Bao</u>, Sherry J. H. Feng, Kim Chester Eugenio, Meng Fon. <em>Surrogate Substitution Preserves PHI Detectability: A Multi-Detector Equivalence Study</em>, <b>PMLR (ML4H 2026)</b>. <a href="https://arxiv.org/abs/2608.03172">Paper</a>, <a href="https://github.com/Custodian-Labs/guardian-layer-phi-benchmark">Code</a></li>
+<li><u>Qiming Bao</u>, Neşet Özkan Tan, Siyuan Wang, Mark Gahegan. <em>SciTrue: Reliable Scientific Claim Validation with Frontier and Open Language Models at the NTCIR SciClaimEval Task</em>, <b>NTCIR-19</b>. 1st in both SciClaimEval subtasks; Best Oral Presentation Award. <a href="https://arxiv.org/abs/2609.00654">Paper</a>, <a href="https://sciclaimeval.github.io/">Task</a>, <a href="https://14h034160212.github.io/NTCIR19_Best_Oral_Presentation_Award.jpg">Award</a></li>
+<li><u>Qiming Bao</u>, Juho Leinonen, Alex Yuxuan Peng, Wanjun Zhong, Tim Pistotti, Alice Huang, Paul Denny, Michael Witbrock, Jiamou Liu. <em>Exploring Iterative Enhancement for Improving Learnersourced Multiple-Choice Question Explanations with Large Language Models</em>, <b>AAAI 2025</b>. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/35164">Paper</a>, <a href="https://github.com/Strong-AI-Lab/Explanation-Generation">Code</a></li>
+<li><u>Qiming Bao</u>, Alex Peng, Zhenyun Deng, Wanjun Zhong, Gaël Gendron, Neşet Tan, Nathan Young, Yang Chen, Yonghua Zhu, Michael Witbrock, Jiamou Liu. <em>Abstract Meaning Representation-Based Logic-Driven Data Augmentation for Logical Reasoning</em>, <b>Findings of ACL 2024</b>. #1 on the ReClor leaderboard. <a href="https://aclanthology.org/2024.findings-acl.353/">Paper</a>, <a href="https://github.com/Strong-AI-Lab/Logical-Equivalence-driven-AMR-Data-Augmentation-for-Representation-Learning">Code</a>, <a href="https://eval.ai/web/challenges/challenge-page/503/leaderboard/1347">Leaderboard</a></li>
+<li>Gaël Gendron, <u>Qiming Bao</u>, Michael Witbrock, Gillian Dobbie. <em>Large Language Models Are Not Strong Abstract Reasoners</em>, <b>IJCAI 2024</b>. <a href="https://www.ijcai.org/proceedings/2024/693">Paper</a>, <a href="https://github.com/Strong-AI-Lab/Logical-and-abstract-reasoning">Code</a></li>
+<li><u>Qiming Bao</u>, Gaël Gendron, Alex Peng, Neset Tan, Michael Witbrock, Jiamou Liu. <em>Assessing and Enhancing the Robustness of Large Language Models with Task Structure Variations for Logical Reasoning</em>, <b>ICONIP 2024</b>. <a href="https://arxiv.org/abs/2310.09430">Paper</a>, <a href="https://github.com/Strong-AI-Lab/Logical-and-abstract-reasoning">Code</a></li>
+<li>Qianqian Qi, <u>Qiming Bao</u>*, Alex Yuxuan Peng, Jiamou Liu, Michael Witbrock. <em>Enhancing Data Augmentation with Knowledge-Enriched Data Generation via Dynamic Prompt-Tuning Method</em>, <b>IJCNN 2024</b>. <a href="https://ieeexplore.ieee.org/abstract/document/10651072/">Paper</a></li>
+<li>Zhongsheng Wang, Jiamou Liu, <u>Qiming Bao</u>, Hongfei Rong, Jingfeng Zhang. <em>ChatLogic: Integrating Logic Programming with Large Language Models for Multi-step Reasoning</em>, <b>IJCNN 2024</b>. <a href="https://ieeexplore.ieee.org/document/10650138">Paper</a>, <a href="https://github.com/Strong-AI-Lab/ChatLogic">Code</a></li>
+<li>Neset Tan, Trung Nguyen, Josh Bensemann, Alex Peng, <u>Qiming Bao</u>, Yang Chen, Mark Gahegan, Michael Witbrock. <em>Multi2Claim: Generating Scientific Claims from Multi-Choice Questions for Scientific Fact-Checking</em>, <b>EACL 2023</b>. <a href="https://aclanthology.org/2023.eacl-main.194/">Paper</a></li>
+<li><u>Qiming Bao</u>, Alex Peng, Tim Hartill, Neset Tan, Zhenyun Deng, Michael Witbrock, Jiamou Liu. <em>Multi-Step Deductive Reasoning Over Natural Language: An Empirical Study on Out-of-Distribution Generalisation</em>, <b>IJCLR-NeSy 2022</b>. <a href="https://arxiv.org/abs/2207.14000">Paper</a>, <a href="https://github.com/Strong-AI-Lab/Multi-Step-Deductive-Reasoning-Over-Natural-Language">Code and data</a>, <a href="http://ilp.doc.ic.ac.uk/ijclr22_videos/NeSy%20Session%205%20-%20Thursday%2029th%20-%2014_40%20-%2015_50%20(BST)%20includes%20NeSy%20Invited%20Talk%20William%20Cohen.mp4">Recording</a></li>
+<li>Nathan Young, <u>Qiming Bao</u>, Joshua Ljudo Bensemann, Michael J. Witbrock. <em>AbductionRules: Training Transformers to Explain Unexpected Inputs</em>, <b>Findings of ACL 2022</b>. <a href="https://aclanthology.org/2022.findings-acl.19/">Paper</a>, <a href="https://github.com/Strong-AI-Lab/AbductionRules">Code</a></li>
+<li>Lin Ni, <u>Qiming Bao</u>, Xiaoxuan Li, Qianqian Qi, Paul Denny, Jim Warren, Michael Witbrock, Jiamou Liu. <em>DeepQR: Neural-based Quality Ratings for Learnersourced Multiple-Choice Questions</em>, <b>AAAI 2022</b>. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/21562">Paper</a></li>
+</ul>
+<p><b>Other papers and preprints</b></p>
+<ul class="tight">
+<li>Jing An*, <u>Qiming Bao</u>*, Jinhua Su (*equal contribution). <em>Zero-Shot Cross-Lingual Japanese Voice Cloning to Dub Chinese Short Dramas: A Four-System Benchmark with Human Evaluation</em>, <b>Information 17(10), 1044 (2026)</b>. <a href="https://www.mdpi.com/2078-2489/17/10/1044">Paper</a></li>
+<li><u>Qiming Bao</u>, Agnieszka Mensfelt, Michael Witbrock, Kostas Stathis. <em>Not What You Meant: Can LLMs Follow a Specified Negation Semantics?</em>, <b>arXiv (2026)</b>. <a href="https://arxiv.org/abs/2609.27517">Paper</a></li>
+<li><u>Qiming Bao</u>, Xiaoxuan Fu, Michael Witbrock. <em>Conflict-Aware Fusion: Mitigating Logic Inertia in Large Language Models via Structured Cognitive Priors</em>, <b>arXiv (2025)</b>. <a href="https://arxiv.org/abs/2512.06393">Paper</a></li>
+<li>Contributor to the collaborative benchmarks <em>Humanity's Last Exam</em> (<a href="https://arxiv.org/abs/2501.14249">2025</a>) and <em>Agents' Last Exam</em> (<a href="https://arxiv.org/abs/2606.05405">2026</a>).</li>
+<li>Neset Tan, Alex Peng, Joshua Bensemann, <u>Qiming Bao</u>, Tim Hartill, Mark Gahegan, Michael Witbrock. <em>Input-length-shortening and text generation via attention values</em>, <b>AAAI-EMC<sup>2</sup> (2023)</b>. <a href="https://doi.org/10.48550/arXiv.2303.07585">Paper</a></li>
+<li><u>Qiming Bao</u>, Lin Ni, Jiamou Liu. <em>HHH: An Online Medical Chatbot System based on Knowledge Graph and Hierarchical Bi-Directional Attention</em>, <b>ACSW (2020)</b>. <a href="https://doi.org/10.1145/3373017.3373049">Paper</a></li>
+</ul>
+</div>
 </div>
 
-<!-- Invited Speaker (kept – 你原本很长，这里不删；如需我把你原版完整粘回也可以) -->
 <div class="section">
-<h2>Invited Speaker/Visiting Scholar</h2>
-<li>Microsoft Research Asia Invited Talk 2022 invited by Dr. Bei Chen (<A href="https://14h034160212.github.io/Invited_Letter_for_MSRA_Group.pdf">Invitation Letter</A>) <A href="https://14h034160212.github.io/Presentation_Slide_MSRA_Group.pdf">(Presentation Slide)</A> (<A href="https://youtu.be/nfNbSZPY4EU">Recording</A>)</li>
-<li>Samsung AI Center Cambridge UK Invited Talk 2022 invited by Dr. Cristina Cornelio<A href="https://14h034160212.github.io/Samsung_AI_Center_Cambridge_UK_Guest_Talk_Invitation_Letter.pdf">(Invitation Letter)</A> <A href="https://14h034160212.github.io/Multi_Step_Deductive_Reasoning_Over_Natural_Language_An_Empirical_Study_on_Out_of_Distribution_Generalisation_Updated_Version_Samsung.pdf">(Presentation Slide)</A> <a href="https://youtu.be/0ZkayBD3WVY">(Recording)</a></li>
-<li>IEEE Vehicular Technology Society (VTS) New Zealand North Chapter and IEEE New Zealand North Section SIGHT Group 2022 invited by Dr. William Liu <a href="https://14h034160212.github.io/IEEE_VTS_invited_talk.jpg">(Invitation Letter)</a> <a href="https://14h034160212.github.io/Qiming_Bao_IEEE_VTS_Natural_Language_Processing_Reasoning_Invited_Talk_Final.pdf">(Presentation Slide)</a> <a href="https://youtu.be/ZzCpq5gXQto">(Recording)</a></li>
-<li>ZJU-NLP Group, Zhejiang University 2023 invited by Prof. Huajun Chen and Prof. Ningyu Zhang</li>
-<li>NLP Group, The University of Melbourne Invited Talk 2023 invited by Mr. Ming-Bin Chen and Dr. Jey Han Lau <a href="https://14h034160212.github.io/Invitation_UoM_NLP_Reading_Group.pdf">(Invitation Letter)</a> <a href="https://14h034160212.github.io/University_of_Melbourne_Qiming_Bao_Invited_Talk_Natural_Language_Processing_and_Reasoning.pdf">(Presentation Slide)</a></li>
-<li>Institute of Automation, Chinese Academy of Sciences Invited Talk 2023 <a href="https://14h034160212.github.io/Invitation_letter_institute_of_automation_chinese_academy_of_science.png">(Invitation Letter)</a> <a href="https://14h034160212.github.io/包启明-中国科学院自动化所“第一届紫东青年学者论坛分论坛：AI基础理论与创新应用”.pdf">(Presentation Slide)</a></li>
-<li>University of Massachusetts - Amherst Invited Talk 2024 invited by Prof. Andrew Lan <a href="https://14h034160212.github.io/UMass_Andrew_Lan_Invited_Talk.pdf">(Invitation Letter)</a> <a href="https://14h034160212.github.io/UMass_Invited_talk_Qiming_Bao.pdf">(Presentation Slide)</a></li>
-<li>Penn State University & University of Auckland Online Workshop 2024 Day 1 Session 2 Children's Future, Intercultural Learning <a href="https://14h034160212.github.io/Presentation_Confirmation_Penn_State_University_University_of_Auckland_Online_Workshop.pdf">(Invitation Letter)</a> <a href="https://14h034160212.github.io/Exploring_Iterative_Enhancement_for_Improving_Learnersourced_Multiple_Choice_Question_Explanations_with_Large_Language_Models.pdf">(Presentation Slide)</a> <a href="https://www.youtube.com/watch?v=J4YC1C2adek&list=PLVolm8QvWETzlNGRhTkx4zbm7sas0zq-5&index=3&ab_channel=PennStateGlobal">(Recording)</a></li>
-<li>Logic and AI Seminar 2025 (Tsinghua University & Peking University) invited by Prof. Fenrong Liu and A/Prof. Haoxuan Li <a href="https://14h034160212.github.io/Tsinghua_Baoqiming_invitation.pdf">(Invitation Letter)</a></li>
-<li>Max Planck Institute For Software Systems invited by Prof. Adish Singla <a href="https://14h034160212.github.io/QimingBao_invitation_MPISWS_signed.pdf">(Invitation Letter)</a> <a href="https://14h034160212.github.io/Qiming_Bao_DAAD_Presentation.pdf">(Presentation Slide)</a></li>
-<li>Technical University of Munich invited by Dr. Stefan Fuchs and Prof. Dr.-Ing. André Borrmann <a href="https://14h034160212.github.io/Invitation_Qiming_Bao_TUM.pdf">(Invitation Letter)</a></li>
+<h2>Awards and Grants</h2>
+<div class="section_sub">
+<ul class="tight">
+  <li>1st place and outstanding team, MER2026 Challenge Track 2, ACM MM 2026 (<a href="https://14h034160212.github.io/acmmm_multimer.pdf">certificate</a>)</li>
+  <li>1st place in subtasks 1 and 2, NTCIR-19 SciClaimEval, 2026 (<a href="https://14h034160212.github.io/NTCIR19_SciClaimEval_Best_Performance_Certificate.jpg">certificate</a>)</li>
+  <li>Best Oral Presentation Award, NTCIR-19, 2026 (<a href="https://14h034160212.github.io/NTCIR19_Best_Oral_Presentation_Award.jpg">certificate</a>)</li>
+  <li>OpenMined Ensembles and Routing research grant, 2026 to 2027: US$2,000 stipend and up to US$5,000 of compute</li>
+  <li><a href="https://www.daad.de/en/the-daad/postdocnet/fellows/fellows/#BaoQiming">DAAD AInet Fellow</a> in natural language processing, 2025</li>
+  <li>AAAI 2025 Travel Award</li>
+  <li>PhD Research Project Scholarship and Outstanding PhD Mentor, University of Auckland</li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<h2>Talks and Visits</h2>
+<div class="section_sub">
+<ul class="tight">
+  <li><strong>Cohere Labs Open Science Community (Multimodal AI)</strong>, 2026. From logical reasoning to reliable AI: bridging research benchmarks and real-world applications. <a href="https://luma.com/0ewlkptx">Event</a></li>
+  <li><strong>NTCIR-19, Tokyo</strong>, 2026. Oral presentation of SciTrue, Best Oral Presentation Award. <a href="https://14h034160212.github.io/NTCIR19_Best_Oral_Presentation_Award.jpg">Certificate</a></li>
+  <li><strong>ML4H Symposium, Sydney</strong>, 2026. Surrogate substitution and PHI detectability.</li>
+  <li><strong>Alibaba ModelScope</strong>, 2026. From reasoning to discovery: autonomous AI scientists with open LLMs. <a href="https://modelscope.cn/profile/qbao775">Talk page</a></li>
+  <li><strong>Vector Institute (online)</strong>, 2026. From logical reasoning to grounded and verifiable document intelligence, 22 October 2026.</li>
+  <li><strong>Zhejiang University</strong>, 2026. Invited talk. <a href="https://14h034160212.github.io/ZJU_invitation_link_2026.pdf">Invitation</a></li>
+  <li><strong>Technical University of Munich</strong>, 2025. Host: Dr. Stefan Fuchs and Prof. André Borrmann. <a href="https://14h034160212.github.io/Invitation_Qiming_Bao_TUM.pdf">Invitation</a></li>
+  <li><strong>Max Planck Institute for Software Systems</strong>, 2025. Host: Prof. Adish Singla. <a href="https://14h034160212.github.io/QimingBao_invitation_MPISWS_signed.pdf">Invitation</a>, <a href="https://14h034160212.github.io/Qiming_Bao_DAAD_Presentation.pdf">Slides</a></li>
+  <li><strong>Logic and AI Seminar, Tsinghua and Peking University</strong>, 2025. Host: Prof. Fenrong Liu and A/Prof. Haoxuan Li. <a href="https://14h034160212.github.io/Tsinghua_Baoqiming_invitation.pdf">Invitation</a></li>
+  <li><strong>Penn State and University of Auckland workshop</strong>, 2024. Children’s future, intercultural learning. <a href="https://14h034160212.github.io/Presentation_Confirmation_Penn_State_University_University_of_Auckland_Online_Workshop.pdf">Invitation</a>, <a href="https://14h034160212.github.io/Exploring_Iterative_Enhancement_for_Improving_Learnersourced_Multiple_Choice_Question_Explanations_with_Large_Language_Models.pdf">Slides</a>, <a href="https://www.youtube.com/watch?v=J4YC1C2adek&amp;list=PLVolm8QvWETzlNGRhTkx4zbm7sas0zq-5&amp;index=3&amp;ab_channel=PennStateGlobal">Recording</a></li>
+  <li><strong>University of Massachusetts Amherst</strong>, 2024. Host: Prof. Andrew Lan. <a href="https://14h034160212.github.io/UMass_Andrew_Lan_Invited_Talk.pdf">Invitation</a>, <a href="https://14h034160212.github.io/UMass_Invited_talk_Qiming_Bao.pdf">Slides</a></li>
+  <li><strong>Shenzhen MSU-BIT University</strong>, 2024. Invited talk. <a href="https://14h034160212.github.io/%E5%9B%BD%E9%99%85%E9%9D%92%E5%B9%B4%E5%AD%A6%E8%80%85%E8%AE%BA%E5%9D%9B%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%A0%94%E7%A9%B6%E9%99%A2%E5%88%86%E8%AE%BA%E5%9D%9B%E6%97%B6%E9%97%B4%E8%A1%A8.pdf">Invitation</a>, <a href="https://14h034160212.github.io/%5B%E6%B7%B1%E5%9C%B3%E5%8C%97%E7%90%86%E8%8E%AB%E6%96%AF%E7%A7%91%E5%A4%A7%E5%AD%A6%5D%20%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80%E5%A4%84%E7%90%86%E5%92%8C%E9%80%BB%E8%BE%91%E6%8E%A8%E7%90%86_20240123144811.pdf">Slides</a></li>
+  <li><strong>Institute of Automation, Chinese Academy of Sciences</strong>, 2023. Invited talk. <a href="https://14h034160212.github.io/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%89%80_20240104152009.png">Poster</a>, <a href="https://14h034160212.github.io/%E5%8C%85%E5%90%AF%E6%98%8E-%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E8%87%AA%E5%8A%A8%E5%8C%96%E6%89%80%E2%80%9C%E7%AC%AC%E4%B8%80%E5%B1%8A%E7%B4%AB%E4%B8%9C%E9%9D%92%E5%B9%B4%E5%AD%A6%E8%80%85%E8%AE%BA%E5%9D%9B%E5%88%86%E8%AE%BA%E5%9D%9B%EF%BC%9AAI%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA%E4%B8%8E%E5%88%9B%E6%96%B0%E5%BA%94%E7%94%A8%E2%80%9D.pdf">Slides</a></li>
+  <li><strong>NLP Group, University of Melbourne</strong>, 2023. Host: Ming-Bin Chen and Dr. Jey Han Lau. <a href="https://14h034160212.github.io/Invitation_UoM_NLP_Reading_Group.pdf">Invitation</a>, <a href="https://14h034160212.github.io/University_of_Melbourne_Qiming_Bao_Invited_Talk_Natural_Language_Processing_and_Reasoning.pdf">Slides</a></li>
+  <li><strong>Shanghai AI Lab</strong>, 2023. Host: Dr. Shuyue Hu and Dr. Yang Chen.</li>
+  <li><strong>ZJU-NLP, Zhejiang University</strong>, 2023. Host: Prof. Huajun Chen and Prof. Ningyu Zhang.</li>
+  <li><strong>IEEE VTS New Zealand North</strong>, 2022. Host: Dr. William Liu. <a href="https://14h034160212.github.io/IEEE_VTS_invited_talk.jpg">Invitation</a>, <a href="https://14h034160212.github.io/Qiming_Bao_IEEE_VTS_Natural_Language_Processing_Reasoning_Invited_Talk_Final.pdf">Slides</a>, <a href="https://youtu.be/ZzCpq5gXQto">Recording</a></li>
+  <li><strong>Samsung AI Center Cambridge</strong>, 2022. Host: Dr. Cristina Cornelio. <a href="https://14h034160212.github.io/Samsung_AI_Center_Cambridge_UK_Guest_Talk_Invitation_Letter.pdf">Invitation</a>, <a href="https://14h034160212.github.io/Multi_Step_Deductive_Reasoning_Over_Natural_Language_An_Empirical_Study_on_Out_of_Distribution_Generalisation_Updated_Version_Samsung.pdf">Slides</a>, <a href="https://youtu.be/0ZkayBD3WVY">Recording</a></li>
+  <li><strong>Microsoft Research Asia</strong>, 2022. Host: Dr. Bei Chen. <a href="https://14h034160212.github.io/Invited_Letter_for_MSRA_Group.pdf">Invitation</a>, <a href="https://14h034160212.github.io/Presentation_Slide_MSRA_Group.pdf">Slides</a>, <a href="https://youtu.be/nfNbSZPY4EU">Recording</a></li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<h2>Academic Service</h2>
+<div class="section_sub">
+<ul class="tight">
+  <li><strong>Area chair</strong>: COLM Lifelong Agent Workshop 2026.</li>
+  <li><strong>Program committee or reviewer</strong>: ICLR 2027; NeurIPS 2026; AAAI 2026, 2027; AAMAS 2027; ML4H 2026; EMNLP 2025; COLM 2025; NAACL 2024; ACL 2022; ECAI 2023; ICONIP 2024 to 2026; IJCLR 2024; NLPCC 2021 to 2023.</li>
+  <li><strong>Journal reviewer</strong>: AI Open, Information, Autonomous Agents and Multi-Agent Systems, Knowledge-Based Systems, International Journal of AI in Education, IEEE/ACM TCBB.</li>
+  <li><strong>Early Career Editorial Board Member</strong>: Green and Low-Carbon Economy, 2026 to 2027.</li>
+</ul>
+</div>
 </div>
 
 </div><!-- content -->
 </div><!-- container -->
 
-<img src="https://jobminestats.appspot.com/Ping/ag5zfmpvYm1pbmVzdGF0c3IMCxIFUGl4ZWwY0Q8M.gif" height="0" width="0" />
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
-<script type="text/javascript">
-  var _gaq = _gaq || [];
-  _gaq.push(['_setAccount', 'UA-17445820-1']);
-  _gaq.push(['_setDomainName', '.stephenholiday.com']);
-  _gaq.push(['_trackPageview']);
-  (function() {
-    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-  })();
-</script>
 <script src="https://ajax.cloudflare.com/cdn-cgi/scripts/a2bd7673/cloudflare-static/rocket-loader.min.js" defer=""></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f43772ecd78438d9ade207fb7d7ffdf"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
