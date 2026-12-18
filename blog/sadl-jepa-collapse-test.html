@@ -161,7 +161,7 @@ img { max-width:100%; height:auto; }
 </tbody>
 </table>
 <ul>
-<li><strong>LeWM with one image per clip takes a shortcut.</strong> The background doesn't change within a clip, so an encoder that outputs only the background is easy to predict. That is what all six runs do. My first explanation was right for LeWM.</li>
+<li><strong>LeWM with one image per clip takes a shortcut.</strong> The background doesn't change within a clip, so an encoder that outputs only the background is easy to predict. That is what all six runs do. My first explanation was right for LeWM. The effect itself is known: <a href="https://arxiv.org/abs/2211.10831">Sobal et al. (2022)</a> showed that JEPAs trained with VICReg or SimCLR fail when the noise behind a moving dot is fixed over time, and <a href="https://arxiv.org/abs/2606.07770">Gulati and Nemenman (2026)</a> removed the shortcut in contrastive training by taking negatives from the same trajectory. What I add is a test with SADL and natural images.</li>
 <li><strong>INTACT keeps a small part for the agent.</strong> Only 2–3% of the variance comes from the frame, but the position can be read from it almost perfectly. This also fits the drop from 98% to about 33% when the goal has a different background: the other 97% of the output changes with the image. I haven't tested that link directly.</li>
 <li><strong>The runs that handle any background barely encode it.</strong> In the three that reached 86% or more in every test, about 99% of the variance comes from the frame.</li>
 <li><strong>This failure isn't collapse.</strong> The six LeWM per-clip runs have f<sub>H</sub> between 0.74 and 0.997, far above the 5% line. Preventing collapse makes the encoder output vary. It doesn't decide what the variation is about.</li>
