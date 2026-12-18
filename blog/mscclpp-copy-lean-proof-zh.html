@@ -30,7 +30,7 @@ pre code { padding: 0; }
 <main>
 <p class="meta"><a href="../index.html">包启明 Qiming Bao</a> · 博客 · 2026 年 12 月 12 日 · <a href="mscclpp-copy-lean-proof.html">English</a> / 中文</p>
 <h1>一行 GPU 修复：用 Lean 4 证明它对任意地址和长度都正确</h1>
-<p><a href="https://github.com/microsoft/mscclpp/pull/989">microsoft/mscclpp#989</a> 修复了 <code>mscclpp::copy</code> 的一个越界写。<code>mscclpp::copy</code> 是 MSCCL++ 在集合通信内部使用的拷贝函数，修复本身只有一行。PR 里的 GPU 测试覆盖了 0 到 12 字节的目标偏移和最多 32 个字的拷贝长度。我想确认这一行对所有地址、所有长度都对，于是把拷贝的下标计算写成 Lean 4 并做了证明。证明和检查脚本在 <a href="https://github.com/14H034160212/mscclpp-copy-proof">14H034160212/mscclpp-copy-proof</a>。</p>
+<p><a href="https://github.com/microsoft/mscclpp/pull/989">microsoft/mscclpp#989</a>（2026 年 12 月 18 日已合并）修复了 <code>mscclpp::copy</code> 的一个越界写。<code>mscclpp::copy</code> 是 MSCCL++ 在集合通信内部使用的拷贝函数，修复本身只有一行。PR 里的 GPU 测试覆盖了 0 到 12 字节的目标偏移和最多 32 个字的拷贝长度。我想确认这一行对所有地址、所有长度都对，于是把拷贝的下标计算写成 Lean 4 并做了证明。证明和检查脚本在 <a href="https://github.com/14H034160212/mscclpp-copy-proof">14H034160212/mscclpp-copy-proof</a>。</p>
 
 <h2>bug 是什么</h2>
 <p><code>copyHelper</code> 分三段拷贝：先按 4 字节逐个拷到下一个按元素大小对齐的地址（<code>longlong2</code> 是 16 字节），再按整个元素拷，最后拷剩下的字：</p>

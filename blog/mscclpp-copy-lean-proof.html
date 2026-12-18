@@ -30,7 +30,7 @@ pre code { padding: 0; }
 <main>
 <p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 12 December 2026 · English / <a href="mscclpp-copy-lean-proof-zh.html">中文</a></p>
 <h1>A one-line GPU fix, proved for every address and size in Lean 4</h1>
-<p><a href="https://github.com/microsoft/mscclpp/pull/989">microsoft/mscclpp#989</a> fixes an out-of-bounds write in <code>mscclpp::copy</code>, the copy routine MSCCL++ uses inside its collectives. The fix is one line. Its GPU test covers destination offsets of 0 to 12 bytes and copies of up to 32 words. I wanted to know that the line is right for every address and every size, so I wrote the copy's index arithmetic in Lean 4 and proved it. The proof and a checker are at <a href="https://github.com/14H034160212/mscclpp-copy-proof">14H034160212/mscclpp-copy-proof</a>.</p>
+<p><a href="https://github.com/microsoft/mscclpp/pull/989">microsoft/mscclpp#989</a> (merged on 18 December 2026) fixes an out-of-bounds write in <code>mscclpp::copy</code>, the copy routine MSCCL++ uses inside its collectives. The fix is one line. Its GPU test covers destination offsets of 0 to 12 bytes and copies of up to 32 words. I wanted to know that the line is right for every address and every size, so I wrote the copy's index arithmetic in Lean 4 and proved it. The proof and a checker are at <a href="https://github.com/14H034160212/mscclpp-copy-proof">14H034160212/mscclpp-copy-proof</a>.</p>
 
 <h2>The bug</h2>
 <p><code>copyHelper</code> copies in three parts. It first copies single 4-byte words up to the next address aligned to the element size (16 bytes for <code>longlong2</code>), then whole elements, then the leftover words:</p>

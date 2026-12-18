@@ -90,7 +90,7 @@ code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-size:
 </ul>
 
 <h2>局限</h2>
-<p>以上全部是 2 个 rank、一对用 NVLink 连接的 A100 上测的。换成 4 或 8 个 rank，门槛可能会变；只走 PCIe 的 GPU 没有测过。缓冲区不是 16 字节对齐时的 allreduce，对这些原生算法来说仍是一个开放问题（main 在 1 MB 以内本来就会失败），我已经问了维护者希望怎么处理。写作时 7 个 PR 都还在审查中。</p>
+<p>以上全部是 2 个 rank、一对用 NVLink 连接的 A100 上测的。换成 4 或 8 个 rank，门槛可能会变；只走 PCIe 的 GPU 没有测过。缓冲区不是 16 字节对齐时的 allreduce，对这些原生算法来说仍是一个开放问题（main 在 1 MB 以内本来就会失败），我已经问了维护者希望怎么处理。2026 年 12 月 18 日更新：#991 和 #989 已合并，#985 由我关闭。写作时 7 个 PR 都还在审查中。</p>
 <p><em>我用 Claude（Anthropic）协助排查问题、编写补丁和起草本文，测量数据由我自己运行和核对。</em></p>
 </main>
 <script async defer src="https://buttons.github.io/buttons.js"></script>

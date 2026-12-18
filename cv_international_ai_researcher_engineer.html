@@ -123,7 +123,7 @@
         <p>
           AI Researcher/Engineer and Ph.D. graduate from the University of Auckland, focused on LLM post-training,
           alignment, logical reasoning, reward modeling, and agentic reinforcement learning. Recent work includes
-          RLearner-LLM / Hybrid-DPO, which combines NLI signals with verifier-based rewards to reduce verbosity bias,
+          RLearner-LLM (ICLR 2027), which uses entailment scores as label-free preferences for educational explanations,
           and Conflict-Aware Fusion, which addresses logic inertia in contradiction-heavy reasoning settings. Strong
           engineering experience in PyTorch, PEFT/LoRA, FlashAttention2, vLLM, quantization, multimodal/document AI,
           and reproducible evaluation pipelines, with publications in ACL Findings, AAAI, IJCAI, and related venues.
@@ -136,11 +136,11 @@
       <h2>Core Skills</h2>
       <div class="section_sub">
         <ul>
-          <li><em>LLM Post-Training & Alignment</em>: SFT, DPO, Hybrid-DPO, RLHF/PPO, GRPO, reward models, NLI-as-reward, preference data synthesis.</li>
+          <li><em>LLM Post-Training & Alignment</em>: SFT, DPO, SimPO, RLHF/PPO, GRPO, reward models, NLI-as-reward, preference data synthesis.</li>
           <li><em>Reasoning & Data</em>: Logical reasoning, AMR, data augmentation, OOD generalization, Chain-of-Thought, multi-turn decision trajectory synthesis.</li>
           <li><em>Training & Inference Engineering</em>: PyTorch, PEFT/LoRA, FlashAttention2, DeepSpeed, vLLM, Megatron, FP16, GPTQ/int4 quantization, single-GPU 7B-class training.</li>
           <li><em>Agentic & Simulation Systems</em>: LLM agents, tool use, RL simulation environments, PPO reward alignment, financial AI agents, multi-step execution trajectories.</li>
-          <li><em>Multimodal & Document AI</em>: Qwen3.5-9B, Qwen3-VL, Gemma 4, InternVL2, LayoutLMv3, ERNIE-LayoutX, OCR/VLM pipelines, long-sequence expansion to 4096.</li>
+          <li><em>Multimodal & Document AI</em>: Qwen3.5-9B, Qwen3-VL, Gemma 4, InternVL2, LayoutLMv3, OCR/VLM pipelines, long-sequence expansion to 4096.</li>
           <li><em>Programming & Platforms</em>: Python, Golang, Java, SQL; Linux; Git; Neo4j, MySQL, SQL Server; MLflow, Weights & Biases; AWS/GCP/Azure.</li>
         </ul>
       </div>
@@ -160,11 +160,11 @@
           <li>Continually trained and evaluated open vision-language models using PEFT/LoRA, FlashAttention2, and int4 quantization for multimodal/document workloads.</li>
           <li>Built medical PII redaction benchmarks for Custodian Labs; evaluated open-source and frontier models, including Qwen3.5-9B, Gemma 4, and GPT-5, under a privacy-preserving extraction/redaction setting.</li>
           <li>Integrated FlashAttention2 into self-attention modules, reducing peak FP16 training GPU memory by up to approximately 50%; enabled full training workflows on a single GPU with limited memory using int4 quantization where applicable.</li>
-          <li>Extended effective max sequence length for LayoutLMv3 and ERNIE-LayoutX from 512 to 4096 using sliding-window attention and Longformer-style global attention masks, improving token classification and relation extraction on XFUND, FUNSD, and internal datasets without significant GPU memory growth.</li>
+          <li>Extended the maximum sequence length of layout-aware models from 512 to 4096 using sliding-window attention and Longformer-style global attention masks, improving token classification and relation extraction on the public XFUND and FUNSD datasets without significant GPU memory growth.</li>
           <li>LayoutLMv3 pre-training and long documents: independent open-source implementation of the MLM, MIM and WPA objectives, whose code Microsoft did not release, with fine-tuning on pages of up to 4,096 tokens (2.6 GB of GPU memory for training at 2,048). Microsoft's LayoutLMv3 README links to it (<a href="https://github.com/14H034160212/layoutlmv3-pretraining">code</a>, <a href="https://github.com/microsoft/unilm/pull/1763">unilm#1763</a>).</li>
           <li>Improved document alignment robustness through affine-transform data augmentation and training-time perturbations.</li>
           <li>Successfully prepared and supported Callaghan Innovation R&D Tax Incentive (RDTI) applications for 2022/2023.</li>
-          <li>Developed a synthetic bounding box generation approach for automatic line extraction, enabling a 200M-parameter encoder model to extract columns with missing values in the first row of bank statements.</li>
+          <li>Developed a synthetic bounding box generation approach for automatic line extraction, enabling the model to extract columns with missing values in the first row of bank statements.</li>
           <li>Developed an agent-based pipeline to automatically review ground-truth data quality, identifying labeling issues in approximately 10% of 12,000 bank statement documents.</li>
         </ul>
       </div>
@@ -176,7 +176,7 @@
         <span class="activity_header activity_header_sub">Research Project Leader / Developer</span>
         <span class="date">02/2020 – 09/2025</span>
         <ul>
-          <li><strong>RLearner-LLM / Hybrid-DPO</strong>: Designed an automated preference pipeline combining DeBERTa-v3 NLI signals with verifier LLM rewards to reduce verbosity bias; validated across LLaMA-2-13B, Qwen3-8B, and Gemma 4, achieving up to 6x NLI-alignment improvement and 95% pairwise win rate for Qwen3-8B. <a href="https://arxiv.org/abs/2605.04539">arXiv 2605.04539</a></li>
+          <li><strong>RLearner-LLM (ICLR 2027)</strong>: Trained explanation models with DPO on entailment scores, without human labels, and proposed an answer-masking test that checks whether a gain is more than restating the answer. The gain passes the test in all 10 model&ndash;course cells on LLaMA-2-13B and Gemma-4-E4B, with shorter outputs; Qwen3-8B shows no reliable change. <a href="https://arxiv.org/abs/2605.04539">arXiv 2605.04539</a></li>
           <li><strong>Conflict-Aware Fusion / Logic Inertia</strong>: Defined and quantified logic inertia in rule-conflict reasoning, then proposed a dual-process architecture separating premise verification from logical deduction; reached 100% accuracy under contradiction-injection and base-task stress tests. <a href="https://arxiv.org/abs/2512.06393">arXiv 2512.06393</a></li>
           <li><strong>AMR-LDA</strong>: Developed AMR logical-equivalence data augmentation with GPT-4 prompt augmentation; ranked #1 on the NUS ReClor LSAT-style reasoning competition and became the first team above 90% hidden-test accuracy. <a href="https://aclanthology.org/2024.findings-acl.353/">ACL Findings 2024</a></li>
           <li><strong>OOD Logical Reasoning Evaluation</strong>: Designed structural perturbation stress tests including rule deletion, contradiction injection, logic-preserving rewriting, and multi-rule equivalence stacking; showed large robustness drops under small input-structure changes.</li>
@@ -279,7 +279,7 @@
       <h2>Selected Publications</h2>
       <div class="section_sub">
         <ul>
-          <li><u>Qiming Bao</u> et al. <em>RLearner-LLM: Balancing Logical Grounding and Fluency in Large Language Models via Hybrid Direct Preference Optimization</em>, <b>arXiv 2605.04539 (2026)</b>.</li>
+          <li><u>Qiming Bao</u>, Juho Leinonen, Paul Denny, Jiamou Liu, Michael J. Witbrock. <em>RLearner-LLM: Entailment-Based Direct Preference Optimization for Educational Explanation Generation</em>, <b>ICLR 2027</b>.</li>
           <li><u>Qiming Bao</u>, Xiaoxuan Fu, Michael Witbrock. <em>Conflict-Aware Fusion: Mitigating Logic Inertia in LLMs via Structured Cognitive Priors</em>, <b>arXiv 2512.06393 (2025/2026)</b>.</li>
           <li><u>Qiming Bao</u>, Alex Peng, Zhenyun Deng, Wanjun Zhong, Gaël Gendron, Neşet Tan, Nathan Young, Yang Chen, Yonghua Zhu, Michael Witbrock, Jiamou Liu. <em>Abstract Meaning Representation-Based Logic-Driven Data Augmentation for Logical Reasoning</em>, <b>Findings of ACL (2024)</b>.</li>
           <li><u>Qiming Bao</u>, Juho Leinonen, Alex Yuxuan Peng, Wanjun Zhong, Tim Pistotti, Alice Huang, Paul Denny, Michael Witbrock, Jiamou Liu. <em>Exploring Iterative Enhancement for Improving Learnersourced Multiple-Choice Question Explanations with Large Language Models</em>, <b>AAAI (2025)</b>.</li>

@@ -193,7 +193,6 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
 	      "Intelligent Document Processing",
 	      "Long Context Modeling",
 	      "LayoutLMv3",
-	      "ERNIE-LayoutX",
 	      "Qwen-VL"
 	    ],
 	    "sameAs": [
@@ -272,7 +271,7 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
     <div class="part-body about">
       <div>
         <h3>At Xtracta</h3>
-        <p>He adapts vision-language and layout models to multi-page business documents: longer context for LayoutLMv3 and ERNIE-LayoutX, continued pre-training, and efficient fine-tuning and serving.</p>
+        <p>He adapts vision-language and layout models to multi-page business documents: longer context for layout-aware models, continued pre-training, and efficient fine-tuning and serving.</p>
       </div>
       <div>
         <h3>PhD research</h3>
@@ -320,7 +319,7 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
 <tr><th scope="row">PyTorch</th><td><a href="https://github.com/pytorch/pytorch/pull/203941">pytorch#203941</a> boolean <code>a + b</code> exports to ONNX as <code>Or</code> (<a href="https://github.com/pytorch/pytorch/commit/0a6c4dfe00cc387a16b817f2f5f17df4de2a5199">merged as 0a6c4df</a>)</td></tr>
 <tr><th scope="row">Hugging Face Transformers</th><td><a href="https://github.com/huggingface/transformers/pull/50688">transformers#50688</a> LayoutLMv3 on SDPA and flex attention (2048-token training: out of memory to 7 GiB); <a href="https://github.com/huggingface/transformers/pull/50455">#50455</a> first-subword labels in LayoutXLM, LayoutLMv2 and MarkupLM tokenizers; <a href="https://github.com/huggingface/transformers/pull/51995">#51995</a> trainable relative position bias for LayoutLMv2/v3</td></tr>
 <tr><th scope="row">vLLM</th><td><a href="https://github.com/vllm-project/vllm/pull/70015">vllm#70015</a> import failure on Python 3.11; <a href="https://github.com/vllm-project/humming/pull/225">humming#225</a> SM80 evict-first hint kept with the decode tile</td></tr>
-<tr><th scope="row">Microsoft MSCCL++</th><td><a href="https://github.com/microsoft/mscclpp/pull/991">mscclpp#991</a> NCCL shim falls back on unsupported data types and ops instead of aborting</td></tr>
+<tr><th scope="row">Microsoft MSCCL++</th><td><a href="https://github.com/microsoft/mscclpp/pull/991">mscclpp#991</a> NCCL shim falls back on unsupported data types and ops instead of aborting; <a href="https://github.com/microsoft/mscclpp/pull/989">#989</a> out-of-bounds write in the GPU copy kernel</td></tr>
 <tr><th scope="row">Microsoft UniLM</th><td><a href="https://github.com/microsoft/unilm/pull/1763">unilm#1763</a> the LayoutLMv3 README links to my <a href="https://github.com/14H034160212/layoutlmv3-pretraining">pre-training and long-page fine-tuning code</a></td></tr>
 <tr><th scope="row">Microsoft ONNX Runtime GenAI</th><td><a href="https://github.com/microsoft/onnxruntime-genai/pull/2884">onnxruntime-genai#2884</a> Gemma 3 RoPE; <a href="https://github.com/microsoft/onnxruntime-genai/pull/2866">#2866</a> sliding window; <a href="https://github.com/microsoft/onnxruntime-genai/pull/2943">#2943</a> sliding-window follow-up</td></tr>
 <tr><th scope="row">Microsoft PyRIT</th><td><a href="https://github.com/microsoft/PyRIT/pull/5117">PyRIT#5117</a> keyword-only helper in seed decomposition; <a href="https://github.com/microsoft/PyRIT/pull/4240">#4240</a> <code>analytics_sql</code> migration; <a href="https://github.com/microsoft/PyRIT/pull/3960">#3960</a> static keyword-only check</td></tr>
@@ -338,7 +337,7 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
       </tbody></table>
       <h3>In review</h3>
       <table><tbody>
-<tr><th scope="row">Microsoft MSCCL++</th><td><a href="https://github.com/microsoft/mscclpp/pull/993">mscclpp#993</a> native allreduce without NVLS, 1.2 to 2.4× NCCL; <a href="https://github.com/microsoft/mscclpp/pull/990">#990</a> allgather up to 5×; <a href="https://github.com/microsoft/mscclpp/pull/992">#992</a> grid-barrier deadlock; <a href="https://github.com/microsoft/mscclpp/pull/986">#986</a> context leak; <a href="https://github.com/microsoft/mscclpp/pull/989">#989</a> unaligned copies</td></tr>
+<tr><th scope="row">Microsoft MSCCL++</th><td><a href="https://github.com/microsoft/mscclpp/pull/993">mscclpp#993</a> native allreduce without NVLS, 1.2 to 2.4× NCCL; <a href="https://github.com/microsoft/mscclpp/pull/990">#990</a> allgather up to 5×; <a href="https://github.com/microsoft/mscclpp/pull/992">#992</a> grid-barrier deadlock; <a href="https://github.com/microsoft/mscclpp/pull/986">#986</a> context leak</td></tr>
 <tr><th scope="row">Microsoft ONNX Runtime</th><td><a href="https://github.com/microsoft/onnxruntime/pull/34515">onnxruntime#34515</a> quantization axis checked before QDQ fusion; <a href="https://github.com/microsoft/onnxruntime/pull/34516">#34516</a> MatMulNBits zeros with runtime scales</td></tr>
 <tr><th scope="row">vLLM</th><td><a href="https://github.com/vllm-project/vllm/pull/69177">vllm#69177</a> weight-only FP8 lm_head with Humming (approved); <a href="https://github.com/vllm-project/vllm/pull/69242">#69242</a> online FP8 without FP8 GEMMs; <a href="https://github.com/vllm-project/vllm/pull/69231">#69231</a> Marlin K-split cap; <a href="https://github.com/vllm-project/vllm/pull/67484">#67484</a> strided FP8 RMSNorm; <a href="https://github.com/vllm-project/vllm/pull/68804">#68804</a> DocVQA benchmark; <a href="https://github.com/vllm-project/vllm/pull/72129">#72129</a> docs: resize images before sending, 1.97× throughput in my test; <a href="https://github.com/vllm-project/humming/pull/229">humming#229</a> SM80 decode tiles, 1.10×; <a href="https://github.com/vllm-project/humming/pull/235">#235</a> INT3 Stream-K, up to 1.31×</td></tr>
 <tr><th scope="row">Hugging Face Transformers</th><td><a href="https://github.com/huggingface/transformers/pull/51788">transformers#51788</a> default position-embedding resize</td></tr>
@@ -354,7 +353,7 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
     <div class="part-body">
       <h3>Long multimodal documents, Xtracta <span class="venue">AI researcher and engineer, 07/2022 to present</span></h3>
       <ul class="plain">
-        <li>Extended LayoutLMv3 and ERNIE-LayoutX from 512 to 4,096 tokens with sliding-window and global attention, raising F1 on XFUND, FUNSD and internal data.</li>
+        <li>Extended layout-aware models from 512 to 4,096 tokens with sliding-window and global attention, raising F1 on the public XFUND and FUNSD datasets.</li>
         <li>Re-implemented LayoutLMv3 pre-training (MLM, MIM, WPA), which Microsoft never released: <a href="https://github.com/14H034160212/layoutlmv3-pretraining">layoutlmv3-pretraining</a>, now linked from Microsoft's LayoutLMv3 README (<a href="https://github.com/microsoft/unilm/pull/1763">unilm#1763</a>).</li>
         <li>Cut training memory up to 50% with FlashAttention 2, added DeepSpeed and adapters, and added page embeddings that lift fields repeated on every page by over 15%.</li>
         <li>Synthetic bounding boxes for line extraction, and an agent that found label issues in about 10% of 12,000 bank statements.</li>

@@ -92,7 +92,7 @@ pre code { padding: 0; }
 </ul>
 
 <h2>Caveats</h2>
-<p>Everything above was measured with 2 ranks on one pair of NVLink-connected A100s. Thresholds may move with 4 or 8 ranks, and PCIe-only GPUs are untested. Allreduce on buffers that are not 16-byte aligned is still an open question for the native paths (main already fails at ≤ 1 MB), and I asked the maintainers how they would like it handled. All seven PRs were still under review when this was written.</p>
+<p>Everything above was measured with 2 ranks on one pair of NVLink-connected A100s. Thresholds may move with 4 or 8 ranks, and PCIe-only GPUs are untested. Allreduce on buffers that are not 16-byte aligned is still an open question for the native paths (main already fails at ≤ 1 MB), and I asked the maintainers how they would like it handled. Update, 18 December 2026: #991 and #989 are merged, and I closed #985. All seven PRs were still under review when this was written.</p>
 <p><em>I used Claude (Anthropic) to help investigate, write the patches and draft this post. I ran and checked the measurements myself.</em></p>
 </main>
 <script async defer src="https://buttons.github.io/buttons.js"></script>
