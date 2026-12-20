@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GPU 有 70% 的时间在空转：在 vLLM 上剖析 Qwen3.5 文档 tagger | Qiming Bao</title>
-<meta name="description" content="在 A100 上剖析用 vLLM 部署的微调 Qwen3.5 token 分类器：CPU 缩放图片让 GPU 有 70% 的时间空转；在客户端按处理器的精确目标尺寸预缩放，输入逐位相同，吞吐翻倍。另外还有 INT8 W8A8 的取舍、GPU 时间的分布，以及和手写引擎 llm.asm 对比后对小批量矩阵乘的认识。">
+<title>GPU 有一半以上的时间在空转：在 vLLM 上剖析 Qwen3.5 文档 tagger | Qiming Bao</title>
+<meta name="description" content="在 A100 上剖析用 vLLM 部署的微调 Qwen3.5 token 分类器：CPU 缩放图片让 GPU 有一半以上的时间空转；在客户端按处理器的精确目标尺寸预缩放，输入逐位相同，吞吐翻倍。另外还有 INT8 W8A8 的取舍、GPU 时间的分布，以及和手写引擎 llm.asm 对比后对小批量矩阵乘的认识。">
 <link rel="canonical" href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu-zh.html">
 <link rel="alternate" hreflang="en" href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu.html">
 <link rel="alternate" hreflang="zh-CN" href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu-zh.html">
@@ -30,7 +30,7 @@ pre code { padding: 0; }
 <main>
 <p class="meta"><a href="../index.html">Qiming Bao</a> · 博客 · 2026 年 12 月 7 日 · <a href="qwen-tagger-vllm-idle-gpu.html">English</a> / 中文 · <a href="https://hits.sh/14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu-zh/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu-zh.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 
-<h1>GPU 有 70% 的时间在空转：在 vLLM 上剖析 Qwen3.5 文档 tagger</h1>
+<h1>GPU 有一半以上的时间在空转：在 vLLM 上剖析 Qwen3.5 文档 tagger</h1>
 <p>在<a href="qwen-document-extraction-vllm-zh.html">之前一篇文章</a>里，我把 Qwen3.5 微调成一次前向就完成的 token 分类器做文档抽取，用 vLLM 的 pooling runner 部署。这次我给它做了 profile。起因是 <a href="https://github.com/alesha-pro/llm.asm">llm.asm</a>：一个手写的推理引擎，宣称单条请求的生成速度超过 llama.cpp。我没有借鉴它的汇编，而是借鉴了它的习惯：改任何东西之前，先把每一步的时间测清楚。结果最大的问题根本不在模型里。</p>
 
 <h2>结果</h2>
@@ -44,8 +44,9 @@ pre code { padding: 0; }
 </table>
 <p>实验设置：公开的 <a href="https://huggingface.co/datasets/nanonets/nn-auto-bench-ds">nn-auto-bench</a> 文档（199 页测试集，包括发票、收据、银行流水和护照，很多是 500 万到 2000 万像素的扫描件），tagger 在另外 801 页上微调；<code>max_pixels=1048576</code>，离线 <code>LLM.encode</code>，<code>max_num_seqs=16</code>，一张 A100-SXM4-80GB。每个配置至少跑两遍，重复结果相差在 1% 以内。</p>
 
-<h2>1. profile 显示：GPU 只有 30% 的时间在干活</h2>
-<p>用 nsys 看 0.8B tagger 处理这 199 页：9.8 秒里只有 2.97 秒有 kernel 在跑。另外 6.7 秒是 21 个超过 10 毫秒的空隙，每个都夹在两个引擎步骤之间，引擎在等新的请求。文档是以原始分辨率传进来的，最大 1950 万像素，Qwen 的图片处理器要在一个 CPU 线程上把每张图缩到约 100 万像素，每张要 20 到 120 毫秒，加起来正好是这些空隙。</p>
+<h2>1. profile 显示：GPU 干活的时间不到一半</h2>
+<p><strong>更正（2026 年 12 月 20 日）：</strong>本文最初写的是 GPU 有 70% 的时间空转。那是开着追踪时的结果，追踪把运行从 6.9 秒拖慢到约 10 秒。按同样的 2.97 秒 kernel 时间算，正常运行时 GPU 约有 57% 的时间空转。吞吐量是在不开追踪时测的，不受影响。</p>
+<p>用 nsys 看 0.8B tagger 处理这 199 页：开着追踪时，9.8 秒里只有 2.97 秒有 kernel 在跑。另外 6.7 秒是 21 个超过 10 毫秒的空隙，每个都夹在两个引擎步骤之间，引擎在等新的请求。文档是以原始分辨率传进来的，最大 1950 万像素，Qwen 的图片处理器要在一个 CPU 线程上把每张图缩到约 100 万像素，每张要 20 到 120 毫秒，加起来正好是这些空隙。</p>
 <p>两个最直接的办法都不行。同一个实例里跑着语言模型时，vLLM 会拒绝 <code>mm_processor_kwargs={"device": "cuda"}</code>：这是故意的，因为图片变换会和模型抢 GPU 时间，还会占用没被计入的显存。把 <code>max_num_seqs</code> 提到 32 也只会更慢。</p>
 
 <h2>2. 在客户端缩放，而且要和处理器的尺寸完全一致</h2>
@@ -88,7 +89,7 @@ pre code { padding: 0; }
 
 <h2>值得再做一次的</h2>
 <ul>
-<li>动 kernel 之前先看 GPU 时间线。这次有 70% 的时间根本没有 kernel 在跑。</li>
+<li>动 kernel 之前先看 GPU 时间线。这次有一半以上的时间根本没有 kernel 在跑。</li>
 <li>把工作从库里挪出来时，要做到逐位一致。"基本一样"的缩放让 F1 掉了 0.3。</li>
 <li>批量和单条请求要分开测。INT8 赢了一个，输了另一个。</li>
 </ul>

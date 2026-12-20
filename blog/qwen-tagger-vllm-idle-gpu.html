@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The GPU sat idle 70% of the time: profiling a Qwen3.5 document tagger in vLLM | Qiming Bao</title>
-<meta name="description" content="Profiling fine-tuned Qwen3.5 token classifiers served with vLLM on an A100: CPU image resizing left the GPU idle 70% of the time; resizing on the client to the processor's exact target doubled throughput with bit-identical inputs. Plus INT8 W8A8, where the GPU time goes, and what a comparison with the hand-written llm.asm engine taught about small-batch GEMMs.">
+<title>The GPU sat idle more than half the time: profiling a Qwen3.5 document tagger in vLLM | Qiming Bao</title>
+<meta name="description" content="Profiling fine-tuned Qwen3.5 token classifiers served with vLLM on an A100: CPU image resizing left the GPU idle more than half the time; resizing on the client to the processor's exact target doubled throughput with bit-identical inputs. Plus INT8 W8A8, where the GPU time goes, and what a comparison with the hand-written llm.asm engine taught about small-batch GEMMs.">
 <link rel="canonical" href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu.html">
 <link rel="alternate" hreflang="en" href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu.html">
 <link rel="alternate" hreflang="zh-CN" href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu-zh.html">
@@ -30,7 +30,7 @@ pre code { padding: 0; }
 <main>
 <p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 7 December 2026 · English / <a href="qwen-tagger-vllm-idle-gpu-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 
-<h1>The GPU sat idle 70% of the time: profiling a Qwen3.5 document tagger in vLLM</h1>
+<h1>The GPU sat idle more than half the time: profiling a Qwen3.5 document tagger in vLLM</h1>
 <p>In an <a href="qwen-document-extraction-vllm.html">earlier post</a> I fine-tuned Qwen3.5 as a one-pass token classifier for document extraction and served it with vLLM's pooling runner. This time I profiled it, prompted by <a href="https://github.com/alesha-pro/llm.asm">llm.asm</a>, a hand-written engine that reports faster single-stream decode than llama.cpp. I didn't take its assembly; I took its habit of timing every stage before changing anything. The biggest problem turned out not to be in the model at all.</p>
 
 <h2>Results</h2>
@@ -44,8 +44,9 @@ pre code { padding: 0; }
 </table>
 <p>Setup: the public <a href="https://huggingface.co/datasets/nanonets/nn-auto-bench-ds">nn-auto-bench</a> documents (199 test pages: invoices, receipts, bank statements, passports; many are 5&ndash;20 MP scans), taggers fine-tuned on the other 801, <code>max_pixels=1048576</code>, offline <code>LLM.encode</code> with <code>max_num_seqs=16</code>, one A100-SXM4-80GB. Each configuration was run at least twice; the repeats agreed within 1%.</p>
 
-<h2>1. A profile: the GPU was busy 30% of the time</h2>
-<p>nsys on the 0.8B tagger over the 199 pages: 2.97 s of kernel time in a 9.8 s span. 6.7 s were 21 gaps longer than 10 ms, each between two engine steps, while the engine waited for new requests. The documents arrive as full-resolution images, up to 19.5 MP, and the Qwen image processor resizes each one to about 1 MP on one CPU thread. That takes 20&ndash;120 ms per image, which adds up to the gaps.</p>
+<h2>1. A profile: the GPU was busy less than half the time</h2>
+<p><strong>Correction (20 December 2026):</strong> this post first said the GPU was idle 70% of the time. That was the traced run, which tracing slowed from 6.9 s to about 10 s. With the same 2.97 s of kernel time, the GPU was idle for about 57% of a normal run. The throughput numbers were measured without tracing and don't change.</p>
+<p>nsys on the 0.8B tagger over the 199 pages: 2.97 s of kernel time in a 9.8 s span, with tracing on. 6.7 s were 21 gaps longer than 10 ms, each between two engine steps, while the engine waited for new requests. The documents arrive as full-resolution images, up to 19.5 MP, and the Qwen image processor resizes each one to about 1 MP on one CPU thread. That takes 20&ndash;120 ms per image, which adds up to the gaps.</p>
 <p>Two obvious fixes are out. vLLM refuses <code>mm_processor_kwargs={"device": "cuda"}</code> when the same instance runs the language model (on purpose: the transform would compete with the model for GPU time and unprofiled memory). And raising <code>max_num_seqs</code> to 32 made the batch slower, not faster.</p>
 
 <h2>2. Resize on the client, to exactly the processor's size</h2>
@@ -88,7 +89,7 @@ pre code { padding: 0; }
 
 <h2>What I would do again</h2>
 <ul>
-<li>Look at the GPU timeline before touching kernels. Here, 70% of the run had no kernel at all.</li>
+<li>Look at the GPU timeline before touching kernels. Here, more than half of the run had no kernel at all.</li>
 <li>When you move work out of a library, match it bit for bit. A resize that is "basically the same" cost 0.3 F1.</li>
 <li>Measure batch and single-request separately. INT8 won one and lost the other.</li>
 </ul>
