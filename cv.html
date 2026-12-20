@@ -1,7 +1,7 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"><head>
-<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
-<link href='https://fonts.googleapis.com/css?family=Open+Sans:300' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300&amp;display=swap' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Open+Sans:300&amp;display=swap' rel='stylesheet' type='text/css'>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <title>Qiming Bao | CV</title>
 <link rel="icon" type="image/jpeg" href="./qiming.jpg">
@@ -38,6 +38,9 @@
       line-height: 0pt;
       letter-spacing:1px;
       text-align: center;
+      white-space:nowrap;
+      margin-left:-80px;
+      margin-right:-80px;
     }
     h2{
       font-family: 'Open Sans', sans-serif;
@@ -47,6 +50,7 @@
       font-size:14pt;
       color: black;
       font-weight: 900;
+      break-after:avoid;
     }
     ul{ margin-top:1pt; margin-bottom:6pt; }
     li{ margin-top:0.2em; }
@@ -119,7 +123,7 @@ Email: <a href="mailto:bqmbill714@gmail.com">bqmbill714@gmail.com</a><br>
 <div class="section">
 <h2>Summary</h2>
 <div class="section_sub">
-<p>AI researcher and engineer working on reasoning in language models, preference-based post-training, and document AI, with upstream contributions to the systems that train and serve these models. PhD in Computer Science, University of Auckland (2025). First- or co-first-author papers at ICLR 2027, ACM MM 2026, ML4H 2026, AAAI 2025 and Findings of ACL 2024. Merged code in PyTorch, Hugging Face Transformers, vLLM, Microsoft MSCCL++, ONNX Runtime GenAI and Agent Framework.</p>
+<p>AI researcher and engineer working on reasoning in language models, preference-based post-training, document AI and GPU inference, with upstream contributions to the systems that train and serve these models. PhD in Computer Science, University of Auckland (2025). First- or co-first-author papers at ICLR 2027, ACM MM 2026, ML4H 2026, AAAI 2025 and Findings of ACL 2024. Merged code in PyTorch, Hugging Face Transformers, vLLM, Microsoft MSCCL++, ONNX Runtime GenAI and Agent Framework.</p>
 </div>
 </div>
 
@@ -131,6 +135,7 @@ Email: <a href="mailto:bqmbill714@gmail.com">bqmbill714@gmail.com</a><br>
   <li><strong>1st place</strong>, MER2026 Challenge Track 2 (fine-grained emotion recognition), ACM Multimedia 2026.</li>
   <li><strong>1st place</strong> in both NTCIR-19 SciClaimEval subtasks, and the <strong>Best Oral Presentation Award</strong>, 2026.</li>
   <li><strong>#1 on the ReClor</strong> logical reasoning leaderboard, the first team above 90% on the hidden test set.</li>
+  <li><strong>2&times; throughput in vLLM</strong> for a 0.8B document model on an A100 (28.7 to 56.5 documents/s, same accuracy, public data), after profiling showed the GPU idle 70% of the time. <a href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu.html">write-up</a>, <a href="https://github.com/vllm-project/vllm/pull/72129">docs PR in review</a>.</li>
   <li>Microsoft's LayoutLMv3 README links to my open-source pre-training and long-page fine-tuning code (<a href="https://github.com/microsoft/unilm/pull/1763">unilm#1763</a>).</li>
 </ul>
 </div>
@@ -142,7 +147,7 @@ Email: <a href="mailto:bqmbill714@gmail.com">bqmbill714@gmail.com</a><br>
 <ul class="tight">
   <li><strong>Post-training</strong>: SFT, DPO, SimPO, PPO, GRPO, reward design, NLI-based rewards, preference data synthesis.</li>
   <li><strong>Reasoning and evaluation</strong>: logical reasoning, abstract meaning representation (AMR), data augmentation, out-of-distribution tests, benchmark design.</li>
-  <li><strong>Training and inference systems</strong>: PyTorch, PEFT/LoRA, DeepSpeed, FlashAttention 2, vLLM, ONNX Runtime, MSCCL++, CUDA, FP8/INT8/INT4 quantisation, GPU profiling.</li>
+  <li><strong>Training and inference systems</strong>: PyTorch, PEFT/LoRA, DeepSpeed, FlashAttention 2, vLLM, ONNX Runtime, MSCCL++, CUDA, FP8/INT8/INT4 quantisation, GPU profiling with Nsight Systems.</li>
   <li><strong>Agents and simulation</strong>: LLM agents, tool use, RL environments, multi-step execution traces.</li>
   <li><strong>Multimodal and document AI</strong>: vision-language models, layout-aware models, OCR, long multi-page documents.</li>
 </ul>
@@ -253,13 +258,27 @@ Email: <a href="mailto:bqmbill714@gmail.com">bqmbill714@gmail.com</a><br>
 <h2>Open Source</h2>
 <div class="section_sub">
 <ul class="tight">
+  <li><strong>vLLM and Humming (LLM inference)</strong>: <a href="https://github.com/vllm-project/vllm/pull/70015">#70015</a> import failure on Python 3.11; <a href="https://github.com/vllm-project/humming/pull/225">humming#225</a> restored a lost cache hint in kernel tuning for A100. In review, measured on an A100: <a href="https://github.com/vllm-project/vllm/pull/69177">#69177</a> weight-only FP8 output layers that failed to load (two approvals); <a href="https://github.com/vllm-project/vllm/pull/69242">#69242</a> faster online FP8 on GPUs without FP8 hardware, 1.09 to 1.20&times; tokens/s in 8 of 9 test cases; <a href="https://github.com/vllm-project/vllm/pull/69231">#69231</a> about 4&times; faster kernels for very narrow layers; <a href="https://github.com/vllm-project/humming/pull/229">humming#229</a> small-batch decode kernels, median 1.10&times;; <a href="https://github.com/vllm-project/humming/pull/235">humming#235</a> INT3 kernels, up to 1.31&times;.</li>
   <li><strong>PyTorch</strong>: <a href="https://github.com/pytorch/pytorch/pull/203941">#203941</a> boolean <code>a + b</code> exports to ONNX as Or (merged as 0a6c4df).</li>
   <li><strong>Hugging Face Transformers</strong>: <a href="https://github.com/huggingface/transformers/pull/50688">#50688</a> LayoutLMv3 on SDPA and flex attention, taking 2,048-token training from out of memory to 7 GiB; <a href="https://github.com/huggingface/transformers/pull/50455">#50455</a>; <a href="https://github.com/huggingface/transformers/pull/51995">#51995</a>.</li>
-  <li><strong>vLLM</strong>: <a href="https://github.com/vllm-project/vllm/pull/70015">#70015</a> import failure on Python 3.11; <a href="https://github.com/vllm-project/humming/pull/225">humming#225</a> kernel tuning for A100.</li>
   <li><strong>Microsoft MSCCL++</strong>: <a href="https://github.com/microsoft/mscclpp/pull/991">#991</a> NCCL interface falls back on unsupported data types and operations instead of aborting; <a href="https://github.com/microsoft/mscclpp/pull/989">#989</a> out-of-bounds write in the GPU copy kernel, with a <a href="https://github.com/14H034160212/mscclpp-copy-proof">Lean 4 proof</a> of the fix. In review: <a href="https://github.com/microsoft/mscclpp/pull/993">#993</a> allreduce 1.2 to 2.4&times; as fast as NCCL, and <a href="https://github.com/microsoft/mscclpp/pull/990">#990</a> small allgathers up to 5&times; faster, both measured on two A100s.</li>
   <li><strong>Microsoft ONNX Runtime GenAI, Agent Framework, Semantic Kernel, PyRIT and Azure SDK</strong>: <a href="https://github.com/microsoft/onnxruntime-genai/pull/2884">genai#2884</a>, <a href="https://github.com/microsoft/agent-framework/pull/10383">agent-framework#10383</a>, <a href="https://github.com/microsoft/semantic-kernel/pull/14738">semantic-kernel#14738</a>, <a href="https://github.com/microsoft/PyRIT/pull/5117">PyRIT#5117</a>, <a href="https://github.com/Azure/azure-sdk-for-python/pull/49880">azure-sdk#49880</a> and others.</li>
   <li><strong>LayoutLMv3 pre-training</strong>: an independent implementation of the MLM, MIM and WPA objectives, whose code was never released, with fine-tuning on pages of up to 4,096 tokens. <a href="https://github.com/14H034160212/layoutlmv3-pretraining">code</a>.</li>
   <li><strong>Benchmarks and teaching</strong>: a Terminal-Bench Science 2.0 task (<a href="https://github.com/harbor-framework/terminal-bench-science/pull/2141">#2141</a>); the Mini AI Scientist chapter of the ModelScope Cookbook (<a href="https://github.com/modelscope/ms-cookbook/pull/12">#12</a>).</li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<h2>Technical Writing</h2>
+<div class="section_sub">
+<p>More than 20 posts since November 2026, most in English and Chinese, with measurements. Full list on the <a href="https://14h034160212.github.io/">homepage</a>.</p>
+<ul class="tight">
+  <li><a href="https://14h034160212.github.io/blog/qwen-vllm-decode-first-principles.html">Making Qwen3.5 decode faster on vLLM, starting from the bytes</a></li>
+  <li><a href="https://14h034160212.github.io/blog/mscclpp-a100-nccl-shim.html">Two days inside MSCCL++ on an A100: allgather, allreduce and a deadlock</a></li>
+  <li><a href="https://14h034160212.github.io/blog/fp8-int8-diffusion-ampere.html">FP8 halves the memory and slows diffusion down on an A100. Int8 does not</a></li>
+  <li><a href="https://14h034160212.github.io/blog/inference-runtime-wrong-results.html">Three inference-runtime bugs that return wrong numbers instead of errors</a></li>
+  <li><a href="https://14h034160212.github.io/blog/mscclpp-copy-lean-proof.html">A one-line GPU fix, proved for every address and size in Lean 4</a></li>
 </ul>
 </div>
 </div>
@@ -303,7 +322,7 @@ Email: <a href="mailto:bqmbill714@gmail.com">bqmbill714@gmail.com</a><br>
 <ul class="tight">
 <li><u>Qiming Bao</u>, Juho Leinonen, Paul Denny, Jiamou Liu, Michael J. Witbrock. <em>RLearner-LLM: Entailment-Based Direct Preference Optimization for Educational Explanation Generation</em>, <b>ICLR 2027</b>. <a href="https://arxiv.org/abs/2605.04539">Paper</a>, <a href="https://github.com/14H034160212/Explanation-Generation">Code</a></li>
 <li><u>Qiming Bao</u>*, Chenyuan Zhang*, Libo Qin, Min Zhang (*equal contribution). <em>MultiMER: Vocabulary-Aligned Multi-Model Ensemble for Fine-grained Emotion Recognition</em>, <b>ACM MM 2026</b>. 1st place, MER2026 Track 2. <a href="https://dl.acm.org/doi/abs/10.1145/3767308.3838611">Paper</a>, <a href="https://github.com/14H034160212/MultiMER">Code</a>, <a href="https://14h034160212.github.io/acmmm_multimer.pdf">Certificate</a></li>
-<li><u>Qiming Bao</u>, Sherry J. H. Feng, Kim Chester Eugenio, Meng Fon. <em>Surrogate Substitution Preserves PHI Detectability: A Multi-Detector Equivalence Study</em>, <b>PMLR (ML4H 2026)</b>. <a href="https://arxiv.org/abs/2608.03172">Paper</a>, <a href="https://github.com/Custodian-Labs/guardian-layer-phi-benchmark">Code</a></li>
+<li><u>Qiming Bao</u>, Sherry J. H. Feng, Kim Chester Eugenio, Meng Fon. <em>Surrogate Substitution Preserves PHI Detectability: A Multi-Detector Equivalence Study</em>, <b>ML4H 2026</b> (PMLR 346, to appear). <a href="https://arxiv.org/abs/2608.03172">Paper</a>, <a href="https://github.com/Custodian-Labs/guardian-layer-phi-benchmark">Code</a></li>
 <li><u>Qiming Bao</u>, Neşet Özkan Tan, Siyuan Wang, Mark Gahegan. <em>SciTrue: Reliable Scientific Claim Validation with Frontier and Open Language Models at the NTCIR SciClaimEval Task</em>, <b>NTCIR-19</b>. 1st in both SciClaimEval subtasks; Best Oral Presentation Award. <a href="https://arxiv.org/abs/2609.00654">Paper</a>, <a href="https://sciclaimeval.github.io/">Task</a>, <a href="https://14h034160212.github.io/NTCIR19_Best_Oral_Presentation_Award.jpg">Award</a></li>
 <li><u>Qiming Bao</u>, Juho Leinonen, Alex Yuxuan Peng, Wanjun Zhong, Tim Pistotti, Alice Huang, Paul Denny, Michael Witbrock, Jiamou Liu. <em>Exploring Iterative Enhancement for Improving Learnersourced Multiple-Choice Question Explanations with Large Language Models</em>, <b>AAAI 2025</b>. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/35164">Paper</a>, <a href="https://github.com/Strong-AI-Lab/Explanation-Generation">Code</a></li>
 <li><u>Qiming Bao</u>, Alex Peng, Zhenyun Deng, Wanjun Zhong, Gaël Gendron, Neşet Tan, Nathan Young, Yang Chen, Yonghua Zhu, Michael Witbrock, Jiamou Liu. <em>Abstract Meaning Representation-Based Logic-Driven Data Augmentation for Logical Reasoning</em>, <b>Findings of ACL 2024</b>. #1 on the ReClor leaderboard. <a href="https://aclanthology.org/2024.findings-acl.353/">Paper</a>, <a href="https://github.com/Strong-AI-Lab/Logical-Equivalence-driven-AMR-Data-Augmentation-for-Representation-Learning">Code</a>, <a href="https://eval.ai/web/challenges/challenge-page/503/leaderboard/1347">Leaderboard</a></li>
