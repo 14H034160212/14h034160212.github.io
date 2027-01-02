@@ -30,7 +30,7 @@ pre code { padding: 0; }
 <main>
 <p class="meta"><a href="../index.html">Qiming Bao</a> · Blog · 19 November 2026 · English / <a href="qwen-document-extraction-vllm-zh.html">中文</a> · <a href="https://hits.sh/14h034160212.github.io/blog/qwen-document-extraction-vllm/" title="View statistics"><img src="https://hits.sh/14h034160212.github.io/blog/qwen-document-extraction-vllm.svg?label=views&color=0969da" alt="views" style="vertical-align:middle;height:20px"></a> <a class="github-button" href="https://github.com/14H034160212" data-show-count="true" aria-label="Follow @14H034160212 on GitHub">Follow @14H034160212</a></p>
 <h1>Qwen3.5 for document extraction on vLLM: classify, don't generate</h1>
-<p>Layout models such as ERNIE-Layout and LayoutLMv3 are small and fast. On an A100, ERNIE-Layout labels an invoice page in about 7.5 ms. Vision-language models such as Qwen3.5 read documents much better, but they are typically used generatively: you ask for the fields and they write JSON. I wanted to know how close Qwen3.5 can get to ERNIE-Layout's speed for key-information extraction, and what it takes.</p>
+<p>Layout models such as ERNIE-Layout and LayoutLMv3 are small and fast. On an A100, ERNIE-Layout labels an invoice page in about 7.5 ms. Vision-language models such as Qwen3.5 read documents much better, but they are typically used generatively: you ask for the fields and they write JSON. This benchmark measures how close Qwen3.5 comes to the speed of a fine-tuned layout model on key-information extraction, and what it takes. ERNIE-Layout serves as the public reference baseline.</p>
 <p>All experiments use the public <a href="https://github.com/IndicoDataSolutions/RealKIE">RealKIE</a> FCC invoices (CC BY-NC 4.0): 11 fields including 5 line-item fields, 368 test pages, scored with seqeval entity F1 over every word. Speeds are on one A100 shared with other jobs, with requests batched by vLLM.</p>
 
 <h2>Generation is the bottleneck</h2>
@@ -45,10 +45,10 @@ pre code { padding: 0; }
 <tr><td>Qwen3.5-9B FP8, prefill only</td><td>107</td><td>1</td><td>n/a</td></tr>
 </tbody>
 </table>
-<p>Reading the page (prefill) takes 47 ms for the 4B model. Writing about 740 tokens of JSON takes the other 300 ms. The usual decode tricks helped less than I expected at batch 64: Qwen3.5's own MTP speculative decoding made the 4B model 7% faster and the 9B FP8 model slower, because a full batch is already compute-bound. N-gram speculation did halve the time when the OCR text was in the prompt, since answers copy that text. A more compact output format saved tokens but lost accuracy. Processing one page at a time instead of a batch took 2.3 s per page.</p>
+<p>Reading the page (prefill) takes 47 ms for the 4B model. Writing about 740 tokens of JSON takes the other 300 ms. The usual decode tricks helped less than expected at batch 64: Qwen3.5's own MTP speculative decoding made the 4B model 7% faster and the 9B FP8 model slower, because a full batch is already compute-bound. N-gram speculation did halve the time when the OCR text was in the prompt, since answers copy that text. A more compact output format saved tokens but lost accuracy. Processing one page at a time instead of a batch took 2.3 s per page.</p>
 
 <h2>Classify instead</h2>
-<p>ERNIE-Layout is fast because it never generates: one forward pass tags every word. Qwen3.5 can do the same. Each page goes in as the image followed by its OCR words, and a linear head on the first sub-token of every word predicts the BIO tag. I trained LoRA adapters on the language model and the head (vision tower frozen), 2,000 steps, the same budget as the ERNIE-Layout baseline. The 0.8B model trains in 30 minutes on 3 GB of GPU memory, the 4B model in 70 minutes on 12 GB.</p>
+<p>ERNIE-Layout is fast because it never generates: one forward pass tags every word. Qwen3.5 can do the same. Each page goes in as the image followed by its OCR words, and a linear head on the first sub-token of every word predicts the BIO tag. LoRA adapters were trained on the language model, together with the head (vision tower frozen), 2,000 steps, the same budget as the ERNIE-Layout baseline. The 0.8B model trains in 30 minutes on 3 GB of GPU memory, the 4B model in 70 minutes on 12 GB.</p>
 <p>One wrinkle: Qwen3.5 is causal, so a word only sees the words before it (and the whole image). Feeding the words twice and reading the labels from the second copy ("echo") lets every word see the whole page's text, at the cost of twice the text tokens.</p>
 
 <h2>Results</h2>
@@ -73,10 +73,10 @@ pre code { padding: 0; }
 <li>Quartering it (about 200 image tokens, measured with echo): 40.8 to 30.4 ms, -2.5 F1.</li>
 <li>vLLM's opt-in encoder CUDA graphs and FlashInfer encoder autotuning: no change. At about 3,000 patches per page the encoder is compute-bound, not launch-bound.</li>
 </ul>
-<p>What is left is set by parameters times tokens. ERNIE-Layout has about 0.3B parameters and reads 512-token windows; Qwen3.5-0.8B reads about 2,000 tokens per page. Matching ERNIE-Layout exactly would need fewer tokens or cheaper arithmetic (FP8 on GPUs that support it), not a faster serving engine.</p>
+<p>What is left is set by parameters times tokens. ERNIE-Layout has about 0.3B parameters and reads 512-token windows; Qwen3.5-0.8B reads about 2,000 tokens per page. Closing the remaining gap to the layout-model baseline would need fewer tokens or cheaper arithmetic (FP8 on GPUs that support it), not a faster serving engine.</p>
 
 <h2>Serving it with vLLM</h2>
-<p>vLLM can already run any supported model as a token classifier: <code>convert="classify"</code> adds a <code>score</code> head and the pooling runner returns per-token probabilities. After merging the LoRA weights, I saved the head as <code>score.weight</code> and <code>score.bias</code> next to the model weights. vLLM's F1 matched the training code (0.6785 vs 0.6790 for 0.8B, 0.6979 vs 0.6976 for 4B).</p>
+<p>vLLM can already run any supported model as a token classifier: <code>convert="classify"</code> adds a <code>score</code> head and the pooling runner returns per-token probabilities. After the LoRA weights are merged, the head is saved as <code>score.weight</code> and <code>score.bias</code> next to the model weights. vLLM's F1 matched the training code (0.6785 vs 0.6790 for 0.8B, 0.6979 vs 0.6976 for 4B).</p>
 <pre><code>from vllm import LLM
 
 llm = LLM(model="path/to/merged-qwen3.5-classifier",
@@ -87,14 +87,14 @@ llm = LLM(model="path/to/merged-qwen3.5-classifier",
 out = llm.encode([{"prompt_token_ids": ids, "multi_modal_data": {"image": page}}],
                  pooling_task="token_classify")
 probs = out[0].outputs.data          # (num_tokens, num_labels)</code></pre>
-<p>Two traps cost me time:</p>
+<p>Two traps cost time:</p>
 <ul>
 <li>Set the pooler task. Without <code>pooler_config={"task": "token_classify"}</code>, the entrypoint picks <code>classify</code> (one label per sequence) and <code>encode(..., pooling_task="token_classify")</code> is rejected.</li>
 <li>Pass a single image placeholder. If <code>prompt_token_ids</code> already contain the expanded image pads that the Hugging Face processor produces, vLLM expands them again: a 3,663-token page became 4,406 tokens and every label shifted, with no error (F1 0.02). Maintainers consider correct placeholders the client's job (see <a href="https://github.com/vllm-project/vllm/issues/57740">#57740</a>).</li>
 </ul>
 
 <h2>Cheaper GPUs</h2>
-<p>The 0.8B classifier needs about 3 GB at inference, so it fits a 3090 or 4090 easily. Older cards take more work. Current vLLM releases ship CUDA 13 wheels only, and vLLM dropped Volta (V100) from its official builds in April 2026. To run current <code>main</code> on CUDA 12, I built it from source against <code>torch==2.14.1+cu126</code> (which still includes sm70) with GCC 13, and removed the CUDA-13-only optional dependencies. The build then failed at startup for every model because a MiniMax-M3 warmup module is imported unconditionally and needs one of them; that is <a href="https://github.com/vllm-project/vllm/issues/49920">#49920</a>, with a fix in <a href="https://github.com/vllm-project/vllm/pull/49933">#49933</a>. In fp16 (the only half precision a V100 has), Qwen3-VL-2B gave the same speed and accuracy as bf16 on these pages.</p>
+<p>The 0.8B classifier needs about 3 GB at inference, so it fits easily on a consumer GPU with 8 GB of memory. Older cards take more work. Current vLLM releases ship CUDA 13 wheels only, and vLLM dropped Volta (V100) from its official builds in April 2026. To run current <code>main</code> on CUDA 12, it was built from source against <code>torch==2.14.1+cu126</code> (which still includes sm70) with GCC 13, and removed the CUDA-13-only optional dependencies. The build then failed at startup for every model because a MiniMax-M3 warmup module is imported unconditionally and needs one of them; that is <a href="https://github.com/vllm-project/vllm/issues/49920">#49920</a>, with a fix in <a href="https://github.com/vllm-project/vllm/pull/49933">#49933</a>. In fp16 (the only half precision a V100 has), Qwen3-VL-2B gave the same speed and accuracy as bf16 on these pages.</p>
 
 <h2>Contributed upstream</h2>
 <ul>
@@ -105,7 +105,7 @@ probs = out[0].outputs.data          # (num_tokens, num_labels)</code></pre>
 <h2>Caveats</h2>
 <p>This is one dataset of one document type, and every page is processed on its own. The A100 was shared, so treat times as relative. Accuracy comparisons use Welch's t-test over seeds; the 4B model has 3 seeds.</p>
 
-<p>I used an AI coding assistant (Claude) to help write the code, run the experiments and draft this post, and I checked the results myself.</p>
+<p>An AI coding assistant (Claude) was used to write the code, run the experiments and draft this post.</p>
 </main>
 <script async defer src="https://buttons.github.io/buttons.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f43772ecd78438d9ade207fb7d7ffdf"}'></script><!-- End Cloudflare Web Analytics -->

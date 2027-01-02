@@ -86,7 +86,7 @@ with torch.no_grad():
 
 <p><em>Update, 18 November 2026:</em> a second fix in the same family was merged the next day. <a href="https://github.com/huggingface/transformers/pull/50455">huggingface/transformers#50455</a> fixes <code>only_label_first_subword</code> in the LayoutLMv2, LayoutXLM and MarkupLM tokenizers. With <code>stride</code> and overflowing windows, a window can start in the middle of a word, and that word's continuation pieces were labelled as if they were first subwords. A token is now labelled only if it starts a new word and its offset is 0.</p>
 
-<p>I used an AI coding assistant (Claude) to help write the code, tests and benchmarks, and I checked the results myself.</p>
+<p>I used an AI coding assistant (Claude) to help write the code, tests and benchmarks.</p>
 </main>
 <script async defer src="https://buttons.github.io/buttons.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f43772ecd78438d9ade207fb7d7ffdf"}'></script><!-- End Cloudflare Web Analytics -->
