@@ -148,12 +148,16 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
   td.num { width: 4.5rem; }
   .conf td:nth-child(n+4), .conf thead th:nth-child(n+4) { display: none; }
 }
+details.more { margin-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); }
+details.more > summary { cursor: pointer; padding-block: var(--space-sm); font: 500 var(--text-sm)/1.3 var(--font-display); color: var(--color-ink-2); }
+details.more > summary:hover { color: var(--color-accent); }
+details.more h4 { margin: var(--space-md) 0 var(--space-xs); font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); }
 </style>
 <script type="application/ld+json">
 	{
 	  "@context": "https://schema.org",
 	  "@type": "ProfilePage",
-	  "dateModified": "2026-12-31",
+	  "dateModified": "2027-01-02",
 	  "mainEntity": {
 	    "@type": "Person",
 	    "name": "Qiming Bao",
@@ -314,36 +318,53 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
   <div class="container">
     <div class="part-head"><h2 id="os-h">Open source</h2><p>Fixes and features upstream, mostly in inference runtimes and model libraries.</p></div>
     <div class="part-body">
-      <h3>Merged</h3>
+      <h3>Merged: highlights</h3>
       <table><tbody>
 <tr><th scope="row">PyTorch</th><td><a href="https://github.com/pytorch/pytorch/pull/203941">pytorch#203941</a> boolean <code>a + b</code> exports to ONNX as <code>Or</code> (<a href="https://github.com/pytorch/pytorch/commit/0a6c4dfe00cc387a16b817f2f5f17df4de2a5199">merged as 0a6c4df</a>)</td></tr>
 <tr><th scope="row">Hugging Face Transformers</th><td><a href="https://github.com/huggingface/transformers/pull/50688">transformers#50688</a> LayoutLMv3 on SDPA and flex attention (2048-token training: out of memory to 7 GiB); <a href="https://github.com/huggingface/transformers/pull/50455">#50455</a> first-subword labels in LayoutXLM, LayoutLMv2 and MarkupLM tokenizers; <a href="https://github.com/huggingface/transformers/pull/51995">#51995</a> trainable relative position bias for LayoutLMv2/v3</td></tr>
 <tr><th scope="row">vLLM</th><td><a href="https://github.com/vllm-project/vllm/pull/69177">vllm#69177</a> weight-only FP8 lm_head with Humming; <a href="https://github.com/vllm-project/vllm/pull/70015">#70015</a> import failure on Python 3.11; <a href="https://github.com/vllm-project/humming/pull/225">humming#225</a> SM80 evict-first hint kept with the decode tile</td></tr>
 <tr><th scope="row">Microsoft MSCCL++</th><td><a href="https://github.com/microsoft/mscclpp/pull/991">mscclpp#991</a> NCCL shim falls back on unsupported data types and ops instead of aborting; <a href="https://github.com/microsoft/mscclpp/pull/989">#989</a> out-of-bounds write in the GPU copy kernel</td></tr>
-<tr><th scope="row">Microsoft UniLM</th><td><a href="https://github.com/microsoft/unilm/pull/1763">unilm#1763</a> the LayoutLMv3 README links to my <a href="https://github.com/14H034160212/layoutlmv3-pretraining">pre-training and long-page fine-tuning code</a></td></tr>
 <tr><th scope="row">Microsoft ONNX Runtime GenAI</th><td><a href="https://github.com/microsoft/onnxruntime-genai/pull/2884">onnxruntime-genai#2884</a> Gemma 3 RoPE; <a href="https://github.com/microsoft/onnxruntime-genai/pull/2866">#2866</a> sliding window; <a href="https://github.com/microsoft/onnxruntime-genai/pull/2943">#2943</a> sliding-window follow-up</td></tr>
+<tr><th scope="row">H-JEPA</th><td><a href="https://github.com/kevinghst/H-JEPA/pull/18">H-JEPA#18</a> stops GPU memory growing every training step in the hierarchical world model code of Zhang, LeCun, Balestriero et al.; the maintainers measured memory held between steps fall from 5.77 to 0.37 GiB</td></tr>
+<tr><th scope="row">Microsoft UniLM</th><td><a href="https://github.com/microsoft/unilm/pull/1763">unilm#1763</a> the LayoutLMv3 README links to my <a href="https://github.com/14H034160212/layoutlmv3-pretraining">pre-training and long-page fine-tuning code</a></td></tr>
+      </tbody></table>
+      <details class="more">
+        <summary>More merged pull requests, by area (12 projects)</summary>
+        <h4>Research and model code</h4>
+      <table><tbody>
+<tr><th scope="row">ERNIE-Layout-Pytorch</th><td><a href="https://github.com/NormXU/ERNIE-Layout-Pytorch/pull/27">ERNIE-Layout-Pytorch#27</a> pixels kept in 0 to 255</td></tr>
+<tr><th scope="row">SADL</th><td><a href="https://github.com/zju3dv/SADL/pull/7">SADL#7</a> evaluation loads checkpoints that ship only <code>config.yaml</code></td></tr>
+<tr><th scope="row">AI Alliance Tapestry</th><td><a href="https://github.com/The-AI-Alliance/tapestry/pull/163">tapestry#163</a> conflict-aware fusion; <a href="https://github.com/The-AI-Alliance/tapestry/pull/164">#164</a> DPO/PPO explanation training</td></tr>
+      </tbody></table>
+        <h4>Agents, SDKs and security tools</h4>
+      <table><tbody>
 <tr><th scope="row">Microsoft PyRIT</th><td><a href="https://github.com/microsoft/PyRIT/pull/5117">PyRIT#5117</a> keyword-only helper in seed decomposition; <a href="https://github.com/microsoft/PyRIT/pull/4240">#4240</a> <code>analytics_sql</code> migration; <a href="https://github.com/microsoft/PyRIT/pull/3960">#3960</a> static keyword-only check</td></tr>
 <tr><th scope="row">Microsoft Agent Framework</th><td><a href="https://github.com/microsoft/agent-framework/pull/10383">agent-framework#10383</a> local evaluator keeps numeric scores instead of reducing them to pass or fail</td></tr>
 <tr><th scope="row">Microsoft Semantic Kernel</th><td><a href="https://github.com/microsoft/semantic-kernel/pull/14738">semantic-kernel#14738</a> ONNX GenAI; <a href="https://github.com/microsoft/semantic-kernel/pull/14741">#14741</a> Mistral AI; <a href="https://github.com/microsoft/semantic-kernel/pull/14742">#14742</a> Google AI parameter ranges</td></tr>
-<tr><th scope="row">Microsoft PhiCookBook</th><td><a href="https://github.com/microsoft/PhiCookBook/pull/604">PhiCookBook#604</a> reasoning evaluation for Phi-4-mini-reasoning; <a href="https://github.com/microsoft/PhiCookBook/pull/605">#605</a> off the retired GitHub Models endpoint</td></tr>
-<tr><th scope="row">Microsoft courses</th><td><a href="https://github.com/microsoft/ai-agents-for-beginners/pull/797">ai-agents-for-beginners#797</a>; <a href="https://github.com/microsoft/ai-agents-for-beginners/pull/798">#798</a>; <a href="https://github.com/microsoft/generative-ai-for-beginners/pull/1440">generative-ai-for-beginners#1440</a>; <a href="https://github.com/microsoft/generative-ai-for-beginners/pull/1441">#1441</a></td></tr>
-<tr><th scope="row">Azure SDK for Python</th><td><a href="https://github.com/Azure/azure-sdk-for-python/pull/49880">azure-sdk-for-python#49880</a> VoiceLive WebSocket close handling</td></tr>
 <tr><th scope="row">Strands Agents</th><td><a href="https://github.com/strands-agents/harness-sdk/pull/6202">harness-sdk#6202</a> Gemini on Vertex AI with only built-in tools</td></tr>
+<tr><th scope="row">Azure SDK for Python</th><td><a href="https://github.com/Azure/azure-sdk-for-python/pull/49880">azure-sdk-for-python#49880</a> VoiceLive WebSocket close handling</td></tr>
+      </tbody></table>
+        <h4>Benchmarks, cookbooks and courses</h4>
+      <table><tbody>
 <tr><th scope="row">Benchmarks</th><td><a href="https://github.com/harbor-framework/terminal-bench-science/pull/2141">terminal-bench-science#2141</a> Terminal-Bench Science 2.0 task; <a href="https://github.com/openai/evals/pull/648">openai/evals#648</a>; <a href="https://github.com/openai/evals/pull/651">#651</a></td></tr>
 <tr><th scope="row">ModelScope Cookbook</th><td><a href="https://github.com/modelscope/ms-cookbook/pull/12">ms-cookbook#12</a> Mini AI Scientist chapter; <a href="https://github.com/modelscope/ms-cookbook/pull/33">#33</a> classroom notebook</td></tr>
-<tr><th scope="row">AI Alliance Tapestry</th><td><a href="https://github.com/The-AI-Alliance/tapestry/pull/163">tapestry#163</a> conflict-aware fusion; <a href="https://github.com/The-AI-Alliance/tapestry/pull/164">#164</a> DPO/PPO explanation training</td></tr>
-<tr><th scope="row">ERNIE-Layout-Pytorch</th><td><a href="https://github.com/NormXU/ERNIE-Layout-Pytorch/pull/27">ERNIE-Layout-Pytorch#27</a> pixels kept in 0 to 255</td></tr>
-<tr><th scope="row">H-JEPA</th><td><a href="https://github.com/kevinghst/H-JEPA/pull/18">H-JEPA#18</a> stops GPU memory growing every training step in the hierarchical world model code of Zhang, LeCun, Balestriero et al.; the maintainers measured memory held between steps fall from 5.77 to 0.37 GiB</td></tr>
-<tr><th scope="row">SADL</th><td><a href="https://github.com/zju3dv/SADL/pull/7">SADL#7</a> evaluation loads checkpoints that ship only <code>config.yaml</code></td></tr>
+<tr><th scope="row">Microsoft PhiCookBook</th><td><a href="https://github.com/microsoft/PhiCookBook/pull/604">PhiCookBook#604</a> reasoning evaluation for Phi-4-mini-reasoning; <a href="https://github.com/microsoft/PhiCookBook/pull/605">#605</a> off the retired GitHub Models endpoint</td></tr>
+<tr><th scope="row">Microsoft courses</th><td><a href="https://github.com/microsoft/ai-agents-for-beginners/pull/797">ai-agents-for-beginners#797</a>; <a href="https://github.com/microsoft/ai-agents-for-beginners/pull/798">#798</a>; <a href="https://github.com/microsoft/generative-ai-for-beginners/pull/1440">generative-ai-for-beginners#1440</a>; <a href="https://github.com/microsoft/generative-ai-for-beginners/pull/1441">#1441</a></td></tr>
       </tbody></table>
+      </details>
       <h3>In review</h3>
       <table><tbody>
 <tr><th scope="row">Microsoft MSCCL++</th><td><a href="https://github.com/microsoft/mscclpp/pull/993">mscclpp#993</a> native allreduce without NVLS, 1.2 to 2.4× NCCL; <a href="https://github.com/microsoft/mscclpp/pull/990">#990</a> allgather up to 5×; <a href="https://github.com/microsoft/mscclpp/pull/992">#992</a> grid-barrier deadlock; <a href="https://github.com/microsoft/mscclpp/pull/986">#986</a> context leak</td></tr>
-<tr><th scope="row">Microsoft ONNX Runtime</th><td><a href="https://github.com/microsoft/onnxruntime/pull/34515">onnxruntime#34515</a> quantization axis checked before QDQ fusion; <a href="https://github.com/microsoft/onnxruntime/pull/34516">#34516</a> MatMulNBits zeros with runtime scales</td></tr>
 <tr><th scope="row">vLLM</th><td><a href="https://github.com/vllm-project/vllm/pull/69242">vllm#69242</a> online FP8 without FP8 GEMMs; <a href="https://github.com/vllm-project/vllm/pull/69231">#69231</a> Marlin K-split cap; <a href="https://github.com/vllm-project/vllm/pull/67484">#67484</a> strided FP8 RMSNorm; <a href="https://github.com/vllm-project/vllm/pull/68804">#68804</a> DocVQA benchmark; <a href="https://github.com/vllm-project/vllm/pull/72129">#72129</a> docs: resize images before sending, 1.97× throughput in my test; <a href="https://github.com/vllm-project/humming/pull/229">humming#229</a> SM80 decode tiles, 1.10×; <a href="https://github.com/vllm-project/humming/pull/235">#235</a> INT3 Stream-K, up to 1.31×</td></tr>
+      </tbody></table>
+      <details class="more">
+        <summary>Smaller pull requests in review (3 projects)</summary>
+      <table><tbody>
+<tr><th scope="row">Microsoft ONNX Runtime</th><td><a href="https://github.com/microsoft/onnxruntime/pull/34515">onnxruntime#34515</a> quantization axis checked before QDQ fusion; <a href="https://github.com/microsoft/onnxruntime/pull/34516">#34516</a> MatMulNBits zeros with runtime scales</td></tr>
 <tr><th scope="row">Hugging Face Transformers</th><td><a href="https://github.com/huggingface/transformers/pull/51788">transformers#51788</a> default position-embedding resize</td></tr>
 <tr><th scope="row">PyTorch</th><td><a href="https://github.com/pytorch/pytorch/pull/204040">pytorch#204040</a> float64 epsilon in ONNX <code>rms_norm</code></td></tr>
       </tbody></table>
+      </details>
     </div>
   </div>
 </section>
@@ -385,30 +406,49 @@ ul.plain li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid
   <div class="container">
     <div class="part-head"><h2 id="wr-h">Writing</h2><p>Notes from the work above, most with a Chinese version.</p></div>
     <div class="part-body">
+      <h3>Featured</h3>
       <table><tbody>
 <tr><td class="num">2026-12-28</td><td><a href="https://14h034160212.github.io/blog/ai-support-agent-breached-identity.html">After the Woolworths breach: name and address are no longer proof of identity, for people or for AI agents</a> <a class="tag" href="https://14h034160212.github.io/blog/ai-support-agent-breached-identity-zh.html" lang="zh">中文</a> <a class="tag" href="https://github.com/14H034160212/agent-breach-identity-test">Code</a></td></tr>
-<tr><td class="num">2026-12-16</td><td><a href="https://14h034160212.github.io/blog/ernie-layout-long-pages-memory.html">ERNIE-Layout on 2048-token pages with almost the memory of 512</a> <a class="tag" href="https://14h034160212.github.io/blog/ernie-layout-long-pages-memory-zh.html" lang="zh">中文</a></td></tr>
 <tr><td class="num">2026-12-15</td><td><a href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test.html">SADL fixes JEPA collapse on one task. With natural backgrounds, the encoder can learn the background instead</a> <a class="tag" href="https://14h034160212.github.io/blog/sadl-jepa-collapse-test-zh.html" lang="zh">中文</a> <a class="tag" href="https://github.com/14H034160212/SADL/tree/randbg-experiments/experiments/randbg">Code</a></td></tr>
 <tr><td class="num">2026-12-12</td><td><a href="https://14h034160212.github.io/blog/mscclpp-copy-lean-proof.html">A one-line GPU fix, proved for every address and size in Lean 4</a> <a class="tag" href="https://14h034160212.github.io/blog/mscclpp-copy-lean-proof-zh.html" lang="zh">中文</a> <a class="tag" href="https://github.com/14H034160212/mscclpp-copy-proof">Proof</a></td></tr>
-<tr><td class="num">2026-12-07</td><td><a href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu.html">The GPU sat idle more than half the time: profiling a Qwen3.5 document tagger in vLLM</a> <a class="tag" href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu-zh.html" lang="zh">中文</a></td></tr>
 <tr><td class="num">2026-12-02</td><td><a href="https://14h034160212.github.io/blog/mscclpp-a100-nccl-shim.html">Two days inside MSCCL++ on an A100: 5× allgather, 2.4× allreduce, and a deadlock</a> <a class="tag" href="https://14h034160212.github.io/blog/mscclpp-a100-nccl-shim-zh.html" lang="zh">中文</a></td></tr>
-<tr><td class="num">2026-12-01</td><td><a href="https://14h034160212.github.io/blog/fp8-int8-diffusion-ampere.html">FP8 halves the memory and slows diffusion down on an A100. Int8 does not</a> <a class="tag" href="https://14h034160212.github.io/blog/fp8-int8-diffusion-ampere-zh.html" lang="zh">中文</a></td></tr>
-<tr><td class="num">2026-11-24</td><td><a href="https://14h034160212.github.io/blog/qwen-tag-or-generate-fair-comparison.html">Tag or generate? Fine-tuning both on the same documents</a> <a class="tag" href="https://14h034160212.github.io/blog/qwen-tag-or-generate-fair-comparison-zh.html" lang="zh">中文</a></td></tr>
-<tr><td class="num">2026-11-23</td><td><a href="https://14h034160212.github.io/blog/qwen-vllm-decode-first-principles.html">Making Qwen3.5 decode faster on vLLM, starting from the bytes</a> <a class="tag" href="https://14h034160212.github.io/blog/qwen-vllm-decode-first-principles-zh.html" lang="zh">中文</a></td></tr>
-<tr><td class="num">2026-11-19</td><td><a href="https://14h034160212.github.io/blog/qwen-document-extraction-vllm.html">Qwen3.5 for document extraction on vLLM: classify, don’t generate</a> <a class="tag" href="https://14h034160212.github.io/blog/qwen-document-extraction-vllm-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-13</td><td><a href="https://14h034160212.github.io/blog/long-documents-layoutlmv3-16gb.html">Long documents with LayoutLMv3 on a 16 GB GPU, without pre-training</a> <a class="tag" href="https://14h034160212.github.io/blog/long-documents-layoutlmv3-16gb-zh.html" lang="zh">中文</a> <a class="tag" href="https://huggingface.co/spaces/qbao775/whole-page-layoutlmv3">Demo</a></td></tr>
+      </tbody></table>
+      <details class="more">
+        <summary>All other posts, by topic (17)</summary>
+        <h4>Document AI: layout models and long pages</h4>
+      <table><tbody>
+<tr><td class="num">2026-12-16</td><td><a href="https://14h034160212.github.io/blog/ernie-layout-long-pages-memory.html">ERNIE-Layout on 2048-token pages with almost the memory of 512</a> <a class="tag" href="https://14h034160212.github.io/blog/ernie-layout-long-pages-memory-zh.html" lang="zh">中文</a></td></tr>
 <tr><td class="num">2026-11-19</td><td><a href="https://14h034160212.github.io/blog/table-headers-long-documents.html">Do layout models need the table header? A negative result</a> <a class="tag" href="https://14h034160212.github.io/blog/table-headers-long-documents-zh.html" lang="zh">中文</a></td></tr>
 <tr><td class="num">2026-11-17</td><td><a href="https://14h034160212.github.io/blog/layoutlmv3-sdpa-transformers.html">LayoutLMv3 now runs on SDPA in Transformers</a> <a class="tag" href="https://14h034160212.github.io/blog/layoutlmv3-sdpa-transformers-zh.html" lang="zh">中文</a></td></tr>
-<tr><td class="num">2026-11-14</td><td><a href="https://14h034160212.github.io/blog/inference-runtime-wrong-results.html">Three inference-runtime bugs that return wrong numbers instead of errors</a> <a class="tag" href="https://14h034160212.github.io/blog/inference-runtime-wrong-results-zh.html" lang="zh">中文</a></td></tr>
-<tr><td class="num">2026-11-13</td><td><a href="https://14h034160212.github.io/blog/long-documents-layoutlmv3-16gb.html">Long documents with LayoutLMv3 on a 16 GB GPU, without pre-training</a> <a class="tag" href="https://14h034160212.github.io/blog/long-documents-layoutlmv3-16gb-zh.html" lang="zh">中文</a> <a class="tag" href="https://huggingface.co/spaces/qbao775/whole-page-layoutlmv3">Demo</a></td></tr>
 <tr><td class="num">2026-11-13</td><td><a href="https://14h034160212.github.io/blog/layout-model-silent-bugs.html">Three silent bugs in fine-tuning LayoutLMv3 and ERNIE-Layout</a> <a class="tag" href="https://14h034160212.github.io/blog/layout-model-silent-bugs-zh.html" lang="zh">中文</a></td></tr>
 <tr><td class="num">2026-11-12</td><td><a href="https://14h034160212.github.io/blog/layoutlmv3-continued-pretraining.html">Re-implementing LayoutLMv3 pre-training</a> <a class="tag" href="https://14h034160212.github.io/blog/layoutlmv3-continued-pretraining-zh.html" lang="zh">中文</a></td></tr>
-<tr><td class="num">2026-11-12</td><td><a href="https://14h034160212.github.io/blog/onnx-graph-edge-cases.html">Three ONNX graph details that tools get wrong</a> <a class="tag" href="https://14h034160212.github.io/blog/onnx-graph-edge-cases-zh.html" lang="zh">中文</a></td></tr>
+      </tbody></table>
+        <h4>Vision-language models for documents</h4>
+      <table><tbody>
+<tr><td class="num">2026-12-07</td><td><a href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu.html">The GPU sat idle more than half the time: profiling a Qwen3.5 document tagger in vLLM</a> <a class="tag" href="https://14h034160212.github.io/blog/qwen-tagger-vllm-idle-gpu-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-24</td><td><a href="https://14h034160212.github.io/blog/qwen-tag-or-generate-fair-comparison.html">Tag or generate? Fine-tuning both on the same documents</a> <a class="tag" href="https://14h034160212.github.io/blog/qwen-tag-or-generate-fair-comparison-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-19</td><td><a href="https://14h034160212.github.io/blog/qwen-document-extraction-vllm.html">Qwen3.5 for document extraction on vLLM: classify, don’t generate</a> <a class="tag" href="https://14h034160212.github.io/blog/qwen-document-extraction-vllm-zh.html" lang="zh">中文</a></td></tr>
+      </tbody></table>
+        <h4>Inference speed and GPU kernels</h4>
+      <table><tbody>
+<tr><td class="num">2026-12-01</td><td><a href="https://14h034160212.github.io/blog/fp8-int8-diffusion-ampere.html">FP8 halves the memory and slows diffusion down on an A100. Int8 does not</a> <a class="tag" href="https://14h034160212.github.io/blog/fp8-int8-diffusion-ampere-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-23</td><td><a href="https://14h034160212.github.io/blog/qwen-vllm-decode-first-principles.html">Making Qwen3.5 decode faster on vLLM, starting from the bytes</a> <a class="tag" href="https://14h034160212.github.io/blog/qwen-vllm-decode-first-principles-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-14</td><td><a href="https://14h034160212.github.io/blog/inference-runtime-wrong-results.html">Three inference-runtime bugs that return wrong numbers instead of errors</a> <a class="tag" href="https://14h034160212.github.io/blog/inference-runtime-wrong-results-zh.html" lang="zh">中文</a></td></tr>
+      </tbody></table>
+        <h4>ONNX export and runtime bugs</h4>
+      <table><tbody>
 <tr><td class="num">2026-11-12</td><td><a href="https://14h034160212.github.io/blog/onnx-dynamic-shape-specialization.html">Your ONNX model says its inputs are dynamic. Some of them aren’t</a> <a class="tag" href="https://14h034160212.github.io/blog/onnx-dynamic-shape-specialization-zh.html" lang="zh">中文</a></td></tr>
-<tr><td class="num">2026-11-11</td><td><a href="https://14h034160212.github.io/blog/onnx-exporter-differential-fuzzing.html">Finding ONNX exporter bugs with differential testing</a> <a class="tag" href="https://14h034160212.github.io/blog/onnx-exporter-differential-fuzzing-zh.html" lang="zh">中文</a></td></tr>
-<tr><td class="num">2026-11-11</td><td><a href="https://14h034160212.github.io/blog/swin-onnx-export-sdpa-stride.html">Why Swin and BEiT fail to export to ONNX</a> <a class="tag" href="https://14h034160212.github.io/blog/swin-onnx-export-sdpa-stride-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-12</td><td><a href="https://14h034160212.github.io/blog/onnx-graph-edge-cases.html">Three ONNX graph details that tools get wrong</a> <a class="tag" href="https://14h034160212.github.io/blog/onnx-graph-edge-cases-zh.html" lang="zh">中文</a></td></tr>
 <tr><td class="num">2026-11-11</td><td><a href="https://14h034160212.github.io/blog/gemma-onnx-export-debugging.html">Three bugs behind one garbage-output report: Gemma exports in ONNX Runtime GenAI</a> <a class="tag" href="https://14h034160212.github.io/blog/gemma-onnx-export-debugging-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-11</td><td><a href="https://14h034160212.github.io/blog/swin-onnx-export-sdpa-stride.html">Why Swin and BEiT fail to export to ONNX</a> <a class="tag" href="https://14h034160212.github.io/blog/swin-onnx-export-sdpa-stride-zh.html" lang="zh">中文</a></td></tr>
+<tr><td class="num">2026-11-11</td><td><a href="https://14h034160212.github.io/blog/onnx-exporter-differential-fuzzing.html">Finding ONNX exporter bugs with differential testing</a> <a class="tag" href="https://14h034160212.github.io/blog/onnx-exporter-differential-fuzzing-zh.html" lang="zh">中文</a></td></tr>
+      </tbody></table>
+        <h4>Reasoning</h4>
+      <table><tbody>
 <tr><td class="num">2026-11-04</td><td><a href="https://14h034160212.github.io/blog/phi4-mini-reasoning-logical-reasoning.html">Where does a 3.8B reasoning model break? Phi-4-mini-reasoning on deduction and abduction</a></td></tr>
       </tbody></table>
+      </details>
     </div>
   </div>
 </section>
